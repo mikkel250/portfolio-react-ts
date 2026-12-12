@@ -15,7 +15,7 @@ export const Hero = () => {
         technical expertise and leadership experience to every project.
       </p>
       <div className="mt-8 text-zinc-300 text-sm md:text-base max-w-2xl leading-loose tracking-wide">
-        Recently worked on{" "}
+        Recently worked on the{" "}
         <LinkPreview
           className={
             "text-zinc-50 font-bold hover:text-cyan-500 transition duration-150 outline-none"
@@ -24,16 +24,7 @@ export const Hero = () => {
         >
           SFMOMA Ticketing Platform
         </LinkPreview>{" "}
-        and a {" "}
-        <LinkPreview
-          className={
-            "text-zinc-50 font-bold hover:text-cyan-500 transition duration-150"
-          }
-          url="https://freelancersmartcontract.netlify.app"
-        >
-          Smart Contract Project
-        </LinkPreview>{" "}
-        , and currently working on iterating on the AI Recruiting Assistant, is integrated into this very portfolio website (accessible via the chat widget in the bottom right corner)!
+        and an <span className="text-zinc-50 font-bold hover:text-cyan-500 transition duration-150 outline-none">LLM-powered BI Project</span>, and currently working on several founder projects, like iterating on the AI Recruiting Assistant, which is integrated into this very portfolio website (accessible via the chat widget in the bottom right corner)!
       </div>
     </div>
   );
