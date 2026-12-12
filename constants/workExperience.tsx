@@ -1,4 +1,59 @@
-export const workExperience = [
+export type WorkExperienceSubrole = {
+  heading: string;
+  bullets: string[];
+};
+
+export type WorkExperienceEntry = {
+  company: string;
+  role: string;
+  startDate: string;
+  endDate: string;
+  location: string;
+  logo: string;
+  description?: string[];
+  blurb?: string;
+  subroles?: WorkExperienceSubrole[];
+};
+
+export const workExperience: WorkExperienceEntry[] = [
+  {
+    company: "Stealth Startups",
+    role: "Software Engineer (Contract)",
+    startDate: "2025-05-01",
+    endDate: "present",
+    location: "Remote",
+    logo: "/images/logos/stealth.png",
+    blurb:
+      "Contract engineering for early-stage, bootstrapped startups while building an independent founder project; work below is organized by engagement.",
+    subroles: [
+      {
+        heading: "AI Assistant — Founder Project",
+        bullets: [
+          "Built an AI résumé assistant on portfolio site (Next.js/React, serverless API routes, multi-provider LLM fallback across Anthropic, OpenAI, and Gemini, LangSmith/Langfuse observability) as a live founder project; the architecture caught the attention of a bootstrapped startup CEO, who contracted a more sophisticated version for their BI use case — becoming the platform below.",
+        ],
+      },
+      {
+        heading:
+          "NL-to-SQL Analytics Platform — contracted engagement for a profitable stealth startup client",
+        bullets: [
+          "Architected and built a full-stack, multi-tenant conversational BI platform as sole engineer — React frontend, FastAPI/Vanna agent backend with tool-calling text-to-SQL against ClickHouse, ChromaDB for optional few-shot pattern retrieval, and always-on schema via deterministic prompt injection — for a stealth client serving customers with $10M-$100M+ in annual revenue.",
+          "Implemented real-time SQL error detection and correction with schema-aware validation for LLM-generated queries, iterating on output quality through execution feedback loops.",
+          "Built a Pytest evaluation harness for LLM-generated ClickHouse SQL — pre-execution syntax validation, structured checks (execution success, schema/tenant constraints, returned data), and benchmark-style runs across dozens of parametrized NL-to-SQL cases with optional multi-model comparison.",
+          "Built a 4-tier LLM router (Haiku through Opus) with complexity-based routing and error-driven escalation, validated with a 103-query benchmark suite and 86 SQL accuracy tests.",
+          "Escalated only ~12% of calls above the base tier, cutting cost by ~73% vs. an all-Opus baseline, while reaching 100% SQL execution success before release through a combination of automated testing and targeted prompt engineering.",
+          "Evaluated 15-20 open-source and commercial LLMs on SQL quality, instruction following, latency, and hosting tradeoffs; recommended managed APIs after cost/ops analysis ruled out self-hosting at production scale.",
+          "Delivered production-grade POC on scope and on contract, handing off a fully documented architecture to the client's engineering team.",
+          "Ran Lighthouse and Axe accessibility checks as standard practice throughout frontend development.",
+        ],
+      },
+      {
+        heading: "DeFi Analytics Dashboards — delivered to a stealth startup",
+        bullets: [
+          "Shipped 4 Dune Analytics dashboards for a second client: complex SQL pipelines over large on-chain datasets supporting real-time financial analysis.",
+        ],
+      },
+    ],
+  },
   {
     company: "San Francisco Museum of Modern Art",
     role: "Software Engineer - Full Stack",

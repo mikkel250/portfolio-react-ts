@@ -8,6 +8,13 @@ import moment from "moment";
 import { BsCheck2 } from "react-icons/bs";
 import Image from "next/image";
 
+function formatExperienceEndDate(endDate: string): string {
+  if (endDate.toLowerCase() === "present") {
+    return "Present";
+  }
+  return moment(endDate).format("MMM YYYY");
+}
+
 export const Experience = () => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [activeWorkExperience, setActiveWorkExperience] = useState(
@@ -103,22 +110,47 @@ export const Experience = () => {
 
                 <div className="text-zinc-300 text-sm tracking-widest">
                   {moment(activeWorkExperience?.startDate).format("MMM YYYY")} -{" "}
-                  {moment(activeWorkExperience?.endDate).format("MMM YYYY")}
+                  {formatExperienceEndDate(activeWorkExperience?.endDate ?? "")}
                 </div>
                 <p className="text-zinc-300 text-sm">
                   {activeWorkExperience?.location}
                 </p>
 
+                {activeWorkExperience?.blurb ? (
+                  <p className="text-zinc-400 text-sm leading-relaxed mt-2">
+                    {activeWorkExperience.blurb}
+                  </p>
+                ) : null}
+
                 <div>
-                  {activeWorkExperience?.description.map((bullet, idx) => (
-                    <div
-                      key={`bullet-${idx}`}
-                      className="flex flex-row space-x-2 items-start my-2"
-                    >
-                      <BsCheck2 className="text-cyan-500 mt-[3px] flex-shrink-0" />
-                      <span className="text-zinc-300 text-sm">{bullet}</span>
-                    </div>
-                  ))}
+                  {activeWorkExperience?.subroles?.length
+                    ? activeWorkExperience.subroles.map((subrole, subIdx) => (
+                        <div key={`subrole-${subIdx}`} className="mt-6 first:mt-2">
+                          <h2 className="text-zinc-200 text-sm font-semibold leading-snug mb-2">
+                            {subrole.heading}
+                          </h2>
+                          {subrole.bullets.map((bullet, idx) => (
+                            <div
+                              key={`subrole-${subIdx}-bullet-${idx}`}
+                              className="flex flex-row space-x-2 items-start my-2"
+                            >
+                              <BsCheck2 className="text-cyan-500 mt-[3px] flex-shrink-0" />
+                              <span className="text-zinc-300 text-sm">
+                                {bullet}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      ))
+                    : activeWorkExperience?.description?.map((bullet, idx) => (
+                        <div
+                          key={`bullet-${idx}`}
+                          className="flex flex-row space-x-2 items-start my-2"
+                        >
+                          <BsCheck2 className="text-cyan-500 mt-[3px] flex-shrink-0" />
+                          <span className="text-zinc-300 text-sm">{bullet}</span>
+                        </div>
+                      ))}
                 </div>
               </motion.div>
             </AnimatePresence>
