@@ -7,13 +7,7 @@ import Beam from "./Beam/Beam";
 import moment from "moment";
 import { BsCheck2 } from "react-icons/bs";
 import Image from "next/image";
-
-function formatExperienceEndDate(endDate: string): string {
-  if (endDate.toLowerCase() === "present") {
-    return "Present";
-  }
-  return moment(endDate).format("MMM YYYY");
-}
+import { formatExperienceEndDate } from "@/lib/formatExperienceEndDate";
 
 export const Experience = () => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
