@@ -1,13 +1,13 @@
 export const uses = [
   {
-    name: "React, Next.js, & TypeScript",
+    name: "React, Next.js, React Router v7 & TypeScript",
     description:
       "My go-to stack for frontend development. Used React across 3 professional roles (~3 years), TypeScript in 100k+ line production codebases. Next.js used professionally for React project scaffolding and currently in portfolio. React for UI components, Next.js with app router for server-side rendering, routing, API routes, and deployment. TypeScript provides type safety across codebases and better developer experience.",
   },
   {
     name: "JavaScript & HTML5/CSS3/SCSS",
     description:
-      "Core web technologies used across all 5 professional roles over ~6 years. JavaScript (ES6+), semantic HTML5, modern CSS3 (flexbox, grid, animations), SCSS with BEM methodology. Responsive design expertise with mobile-first approach in every professional project.",
+      "Core web technologies used in every professional role over 6+ years. JavaScript (ES6+), semantic HTML5, modern CSS3 (flexbox, grid, animations), SCSS with BEM methodology. Responsive design expertise with mobile-first approach in every professional project.",
   },
   {
     name: "Angular",
@@ -45,6 +45,21 @@ export const uses = [
       "Current Projects: Production AI integration built for this portfolio site! Google Gemini, DeepSeek, Anthropic Claude, and OpenAI sit behind one chat function. Includes keyword retrieval over markdown and prompt engineering. Completions return in full. Actively developing and using LLM skills through this personal project.",
   },
   {
+    name: "AI Agents, Model Routing & Evals",
+    description:
+      "LLM agents, multi-tier model routing, evals and text-to-SQL, used in a contract NL-to-SQL analytics proof of concept. LangSmith and Langfuse for tracing and observability on this portfolio's AI assistant.",
+  },
+  {
+    name: "Python & FastAPI",
+    description:
+      "Back end for a contract NL-to-SQL analytics proof of concept, with Pytest for the benchmark and SQL accuracy cases.",
+  },
+  {
+    name: "Coding Agents: Cursor & Pi",
+    description:
+      "Used daily. Custom Cursor commands send routine tasks to a cheap model and hard ones to a stronger one, with tests first and my sign-off on anything difficult.",
+  },
+  {
     name: "Vercel",
     description:
       "My favorite platform for serverless functions and deployment. Current Projects: Extensive personal project deployment experience. Perfect for Next.js projects with edge computing, serverless functions, and optimized performance. This portfolio uses Vercel's serverless functions to power the AI recruiting assistant.",
@@ -67,17 +82,17 @@ export const uses = [
   {
     name: "Git & GitHub",
     description:
-      "Version control used across all 5 professional roles over ~6 years. Advanced Git workflows, branching strategies, and PR reviews. Modernized development workflows for multiple teams. Also experienced with GitLab, Bitbucket, and Google Piper (Intrinsic/Google).",
+      "Version control used in every professional role over 6+ years. Advanced Git workflows, branching strategies, and PR reviews. Modernized development workflows for multiple teams. Also experienced with GitLab, Bitbucket, and Google Piper (Intrinsic/Google).",
   },
   {
     name: "CI/CD & DevOps",
     description:
-      "Built CI/CD pipelines from scratch at Jefferson Health, automated testing and deployment workflows. Professional experience with GitHub Actions, Azure DevOps, and deployment automation across multiple roles. Kubernetes exposure at Intrinsic (Google infrastructure).",
+      "Built CI/CD pipelines from scratch at Jefferson Health, automated testing and deployment workflows. Professional experience with GitHub Actions, Azure DevOps, and deployment automation across multiple roles. Docker for containers. Kubernetes exposure at Intrinsic (Google infrastructure).",
   },
   {
-    name: "Jest & Testing",
+    name: "Jest, Vitest, Playwright & Pytest",
     description:
-      "Testing frameworks used across multiple companies. Set up Jest test infrastructure from scratch at SFMOMA, including CI/CD integration with npm test commands.",
+      "Testing frameworks used across multiple companies. Set up Jest test infrastructure from scratch at SFMOMA, including CI/CD integration with npm test commands. Vitest and Playwright run in CI for this portfolio, and Pytest covered a contract analytics proof of concept.",
   },
   {
     name: "Performance Optimization",
@@ -90,9 +105,9 @@ export const uses = [
       "Led accessibility compliance initiative at SFMOMA with zero critical defects. Expertise in semantic HTML, ARIA attributes, screen reader testing, and keyboard navigation. Building inclusive experiences from the start.",
   },
   {
-    name: "PostgreSQL & SQL Server",
+    name: "SQL: PostgreSQL, SQL Server, ClickHouse & Dune",
     description:
-      "Database experience across multiple professional roles.",
+      "Database experience across multiple professional roles. ClickHouse for a contract analytics proof of concept, and Dune for four paid DeFi dashboards. D3.js for data visualization.",
   },
   {
     name: "Design Tools: Figma & Adobe XD",

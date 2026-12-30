@@ -41,8 +41,7 @@ Demonstrates full-stack + AI integration capabilities to potential employers whi
 
 ## NL-to-SQL Analytics Proof of Concept
 **Type:** Paid Contract  
-**Status:** Proof of concept, delivered on scope and on contract; ran on a staging server  
-**Listed on this site as:** NL-to-SQL Business Intelligence Platform
+**Status:** Proof of concept, delivered on scope and on contract; ran on a staging server
 
 ### Description
 A proof of concept Mikkel built as sole engineer, on contract, for a profitable, bootstrapped startup. A business user asks a question about sales data in plain English and gets a table, a short written answer and, on request, a chart. It ran on a staging server, inside the client's existing React Router app.

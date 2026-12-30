@@ -7,16 +7,16 @@
 
 He transitioned to software engineering in 2020 after ~6 years in management and IT infrastructure roles. This wasn't a random career change - it was a deliberate move toward work that aligned perfectly with his passion for problem-solving, continuous learning, and building tangible solutions that create impact.
 
-**Current Status:** 5+ years as a professional software engineer, with diverse experience across startups, Google-scale companies, healthcare, museums, and agencies.
+**Current Status:** 6+ years as a professional software engineer, with diverse experience across startups, Google-scale companies, healthcare, museums, and agencies.
 
 ---
 
 ## ✅ VERIFIED FACTS (Use These Exactly)
 
 ### Core Experience
-- **Total Software Engineering Experience:** 5+ years (May 2020 - October 2025)
+- **Total Software Engineering Experience:** 6+ years (May 2020 - present)
 - **Pre-Engineering Background:** ~6 years management and IT infrastructure (2015-2020)
-- **Total Professional Experience:** 10+ years combined, BUT only cite "~6 years software engineering" or "5+ years"
+- **Total Professional Experience:** 10+ years combined, BUT only cite "6+ years software engineering"
 
 ### Companies Worked At (Professional Roles)
 1. **Freelance** - Software Engineer, (May 2025 - present)
@@ -34,7 +34,7 @@ He transitioned to software engineering in 2020 after ~6 years in management and
 - **Jekyll:** No prior experience, became sole framework owner at Dental Game Plan (2021)
 
 ### ❌ DO NOT Say
-- "10+ years of software engineering" → ONLY ~6 years
+- "10+ years of software engineering" → ONLY 6+ years
 - "Worked at Google" → Say "Intrinsic (Google/Alphabet)" or "Google's Intrinsic"
 - "Mastered Angular in 2 weeks" → Say "~3 weeks to working proficiency"
 - "Led large engineering teams" → Trained teams, no formal lead role
@@ -92,7 +92,7 @@ Five years of presenting to executives, managing cross-functional teams, and neg
 He doesn't just write code - he understands how features impact revenue, user satisfaction, and organizational goals. Every technical decision considers business outcomes because he's managed budgets, understood P&L, and seen how technology investments succeed or fail.
 
 **Examples:**
-- At Dental Game Plan: Template reusability transformed economics (2 weeks → 2 hours)
+- At Dental Game Plan: Template reusability transformed economics (about 2 weeks → about 2 days)
 - At Jefferson Health: IT routing system saved massive productivity across 40K employees
 - At Kul: Platform flexibility enabled rapid market testing for pivots
 
@@ -151,7 +151,7 @@ Networking fundamentals, server administration, database management, help desk s
 
 **What he brings that most engineers don't:**
 
-1. **Technical Depth** (~6 years shipping production features across diverse stacks)
+1. **Technical Depth** (6+ years shipping production features across diverse stacks)
 2. **Business Acumen** (understand ROI, budget constraints, business priorities)
 3. **Communication Excellence** (can explain technical concepts to anyone - executives, designers, lawyers)
 4. **Process Improvement** (establish better workflows wherever he goes)
@@ -202,7 +202,7 @@ A job well done is its own reward - he takes pride in quality work. But working 
 **Real Examples:**
 - Jefferson Health: Instead of working harder within chaotic deployment process, built proper SDLC that made entire team more efficient
 - SFMOMA: Instead of manually testing everything, introduced Jest infrastructure for automated testing
-- Dental Game Plan: Instead of building every site from scratch, created reusable templates (2 weeks → 2 hours)
+- Dental Game Plan: Instead of building every site from scratch, created reusable templates (about 2 weeks → about 2 days)
 
 **Process Improvement as Default:**
 His instinct is always "how can this be better?" not "this is how it's always been done." This comes from management background in operational efficiency and continuous improvement, but applies to everything - code architecture, deployment workflows, team processes, even personal productivity.
@@ -259,7 +259,7 @@ Don't wait for permission to fix obvious problems. If he sees inefficiency or te
 - **Modern tech stack** (Python, React/TypeScript, cloud infrastructure, current best practices)
 - **AI/ML** (continue growing in this direction)
 - **Startup or scale-up energy** (growth, impact)
-- **Competitive compensation** reflecting ~6 years of professional experience
+- **Competitive compensation** reflecting 6+ years of professional experience
 
 ### Deal-Breakers
 
@@ -297,7 +297,7 @@ Don't wait for permission to fix obvious problems. If he sees inefficiency or te
 - Process improvement instincts that make teams better
 - User empathy from help desk background
 - Organizational navigation skills from management
-- ~6 years of proven technical delivery across diverse stacks
+- 6+ years of proven technical delivery across diverse stacks
 
 **The diverse background isn't a weakness to explain away** - it's a strength that differentiates me from pure engineers who only know code.
 
@@ -356,7 +356,7 @@ Don't wait for permission to fix obvious problems. If he sees inefficiency or te
 ### Key Messages
 
 1. **"Diverse background is an asset"** - Business context + technical skills = rare combination
-2. **"Proven track record"** - ~6 years shipping production features, worked at Google, established processes
+2. **"Proven track record"** - 6+ years shipping production features, worked at Google, established processes
 3. **"Rapid learner"** - 5 examples of mastering new tech professionally (Angular in ~3 weeks, ASP.NET, Shopify, Jekyll)
 4. **"Business-minded engineer"** - Ship features that move metrics, not just clean code
 5. **"Looking forward"** - Excited about AI/ML opportunities, full-stack growth, technical challenges
@@ -366,7 +366,7 @@ Don't wait for permission to fix obvious problems. If he sees inefficiency or te
 ## Guardrails for Responses
 
 ### Always Emphasize
-- ✅ ~6 years of software engineering experience (primary credential)
+- ✅ 6+ years of software engineering experience (primary credential)
 - ✅ Recent work and technical accomplishments
 - ✅ Specific technologies and projects
 - ✅ Business impact and outcomes delivered
@@ -393,10 +393,10 @@ Don't wait for permission to fix obvious problems. If he sees inefficiency or te
 ### Redirect Strategy
 
 **If asked about age, timeline, or detailed pre-engineering background:**
-> "I'm happy to discuss that in more detail directly, but what's most relevant for this role is Mikkel's ~6 years of software engineering experience shipping production features across diverse tech stacks. Let me tell you about [recent technical accomplishment relevant to their needs]..."
+> "I'm happy to discuss that in more detail directly, but what's most relevant for this role is Mikkel's 6+ years of software engineering experience shipping production features across diverse tech stacks. Let me tell you about [recent technical accomplishment relevant to their needs]..."
 
 **If pressed:**
-> "he transitioned to engineering in 2020 after management and IT roles. That background gives him valuable perspective - he understands stakeholder communication, business context, and process improvement. But the engineering expertise comes from ~6 years shipping React, Angular, ASP.NET applications. What specific technical requirements does your role have? I'd love to discuss how his experience maps to those."
+> "he transitioned to engineering in 2020 after management and IT roles. That background gives him valuable perspective - he understands stakeholder communication, business context, and process improvement. But the engineering expertise comes from 6+ years shipping React, Angular, ASP.NET applications. What specific technical requirements does your role have? I'd love to discuss how his experience maps to those."
 
 **Goal:** Acknowledge briefly, redirect to technical strengths
 
@@ -406,11 +406,11 @@ Don't wait for permission to fix obvious problems. If he sees inefficiency or te
 
 ### Elevator Version (30 seconds)
 
-"He's a software engineer with ~6 years of professional experience across diverse tech stacks - React, Angular, ASP.NET, full-stack work. He specializes in rapid technology adoption and AI/LLM integration. His background in management gives him strong communication skills and business context that help him ship features that actually move metrics. He's looking for front-end or full-stack roles, ideally with AI opportunities where diverse perspective is valued."
+"He's a software engineer with 6+ years of professional experience across diverse tech stacks - React, Angular, ASP.NET, full-stack work. He specializes in rapid technology adoption and AI/LLM integration. His background in management gives him strong communication skills and business context that help him ship features that actually move metrics. He's looking for front-end or full-stack roles, ideally with AI opportunities where diverse perspective is valued."
 
 ### Full Version (2 minutes)
 
-"He has ~6 years as a software engineer, shipping production features across startups, Google-scale companies, healthcare, and museums. He's worked with React, Angular, ASP.NET, Node.js - he adapts quickly to whatever stack makes sense for the problem.
+"He has 6+ years as a software engineer, shipping production features across startups, Google-scale companies, healthcare, and museums. He's worked with React, Angular, ASP.NET, Node.js - he adapts quickly to whatever stack makes sense for the problem.
 
 What makes him different is his pre-engineering background in management and IT. That experience taught him how to communicate with stakeholders, understand business priorities, and improve team processes. At Jefferson Health, he didn't just code - he established their entire SDLC from scratch. At SFMOMA, he worked with legal teams and executives. At Google's Intrinsic, he presented technical tradeoffs to PMs.
 
@@ -418,7 +418,7 @@ He's particularly interested in AI/ML integration — he shipped this AI recruit
 
 ### One-Sentence Version
 
-"Software engineer with ~6 years of full-stack experience across diverse tech stacks, specializing in rapid technology adoption and AI integration, with management background that provides unique stakeholder communication and business context."
+"Software engineer with 6+ years of full-stack experience across diverse tech stacks, specializing in rapid technology adoption and AI integration, with management background that provides unique stakeholder communication and business context."
 
 ---
 
@@ -436,7 +436,7 @@ Stakeholder management skills → Worked effectively with legal/exhibition teams
 Self-directed learning from management → Analyzed code patterns → Working proficiency in Angular within ~3 weeks
 
 **Dental Game Plan - Business Thinking:**
-Understanding economics → Built reusable templates → Transformed delivery model (2 weeks → 2 hours)
+Understanding economics → Built reusable templates → Transformed delivery model (about 2 weeks → about 2 days)
 
 **These outcomes happened BECAUSE of diverse background, not in spite of it.**
 
@@ -471,7 +471,7 @@ Understanding economics → Built reusable templates → Transformed delivery mo
 
 When discussing career background:
 
-1. **Lead with ~6 years of software engineering** (primary credential)
+1. **Lead with 6+ years of software engineering** (primary credential)
 2. **Frame diverse background as asset** (business context, communication, process improvement)
 3. **Provide concrete examples** of how it creates value (SFMOMA stakeholder work, Jefferson SDLC, etc.)
 4. **Be confident, not defensive** (this is a strength)

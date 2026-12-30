@@ -29,7 +29,7 @@ export const workExperience: WorkExperienceEntry[] = [
       {
         heading: "AI Assistant — Founder Project",
         bullets: [
-          "Built an AI résumé assistant on portfolio site (Next.js/React, serverless API routes, multi-provider LLM fallback across Anthropic, OpenAI, and Gemini, LangSmith/Langfuse observability) as a live founder project; the architecture caught the attention of a bootstrapped startup CEO, who contracted a more sophisticated version for their BI use case — becoming the platform below.",
+          "Built an AI résumé assistant on portfolio site (Next.js/React, serverless API routes, multi-provider LLM fallback across Anthropic, OpenAI, and Gemini, LangSmith/Langfuse observability) as a live founder project; the architecture caught the attention of a bootstrapped startup CEO, who contracted a more sophisticated version for their BI use case — becoming the proof of concept below.",
         ],
       },
       {
@@ -105,7 +105,7 @@ export const workExperience: WorkExperienceEntry[] = [
     description: [
       "Regularly shipped React/TypeScript/Next.js landing pages for various clients during tenure",
       "Shipped 6 Jekyll Static Site Generator sites for healthcare clients; updated and optimized existing client sites",
-      "Extended custom SSG framework architecture; reduced developer time 50% for future site launches",
+      "Extended custom SSG framework architecture with reusable templates, cutting a typical site build from about 2 weeks to about 2 days",
     ],
     location: "Remote",
     logo: "/images/logos/dgp.png",

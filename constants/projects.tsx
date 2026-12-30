@@ -2,7 +2,7 @@ import { stack } from "./stack";
 
 export const projects = [
   {
-    title: "NL-to-SQL Business Intelligence Platform ",
+    title: "NL-to-SQL Analytics Proof of Concept",
     description:
       "Proof of concept that lets business users ask questions about sales data in plain English and get back a table, a short answer and a chart. Python and FastAPI back end, Vanna agent framework, ClickHouse, Claude models and a React chat panel. Includes SQL checks before each query, error recovery, a model router that moves to a stronger model after an error, and a 103-question benchmark.",
     image: "/images/projects/placeholder.png",

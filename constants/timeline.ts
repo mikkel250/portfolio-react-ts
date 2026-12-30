@@ -42,7 +42,7 @@ export const timeline = [
       "Built React/TypeScript IT support ticket routing tool at Jefferson Health",
       "Improved support ticket response times by 3X through enhanced routing efficiency",
       "Shipped 6 Jekyll Static Site Generator sites for healthcare clients at Dental Game Plan",
-      "Created custom template library for Jekyll SSG framework, reducing developer time by from weeks to hours for future launches using the same template",
+      "Created custom template library for Jekyll SSG framework, cutting a typical site build from about 2 weeks to about 2 days",
       "Updated and optimized sites for accessibility using Axe and performance using PageSpeed",
     ],
   },
