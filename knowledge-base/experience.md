@@ -35,23 +35,25 @@ Software Engineer with ~6 years of hands-on experience shipping production-ready
 **Location:** San Francisco, CA
 
 ### Context
-After shipping the AI Recruiting Assistant (portfolio chat), a profitable bootstrapped stealth startup hired Mikkel on a time-based contract to deliver a working NL-to-SQL BI MVP with a similar conversational pattern — executives querying analytics in plain English with validated SQL-backed answers. He also continues multi-agent tooling and the recruiting assistant itself. See `projects.md` for the full BI platform write-up.
+After shipping the AI Recruiting Assistant (portfolio chat), a profitable bootstrapped stealth startup hired Mikkel on contract to build a natural-language-to-SQL analytics proof of concept: a business user asks a question about sales data in plain English and gets a table, a short written answer and, on request, a chart. He also continues multi-agent tooling and the recruiting assistant itself. See `projects.md` for the full write-up.
 
 ### Key Accomplishments 
 -	Designed a multi-agent orchestration system for routing coding tasks across frontier models based on task shape, risk, and cost/output tradeoffs — informed by sustained use of AI coding agents in both production and freelance work.
--	Independently built and delivered a full-stack NL-to-SQL analytics MVP (Python/FastAPI, Remix/React/TypeScript, ClickHouse, PostgreSQL, ChromaDB RAG, Vanna, Docker on Vercel) that lets non-technical executives converse naturally and receive validated, SQL-backed answers — including real-time SQL error detection/correction and schema-aware validation with execution feedback loops.
--	Evaluated 15–20 open-source and commercial models on SQL quality, instruction following, tool-use reliability, latency, and hosting tradeoffs; recommended managed APIs over self-hosting after cost/ops analysis showed production-viable OSS would need substantial GPU and infra.
--	Built a Pytest evaluation harness for LLM-generated ClickHouse SQL: pre-execution syntax validation, structured checks (execution success, schema/tenant constraints, returned data), and benchmark-style runs across dozens of parametrized NL→SQL cases with optional multi-model comparison.
+-	Built a natural-language-to-SQL analytics proof of concept as sole engineer (Python, FastAPI, Vanna, ClickHouse, Claude models, React, TypeScript). It ran on a staging server, inside the client's existing React Router app.
+-	Built its schema and prompt layer for two organizations (each routed to its own database), checks that run before each query, error recovery, a chart tool with 10 chart types, usage logging, the chat panel, and the server-side proxy and role permissions in the client's app. Vanna supplied the agent loop and chat endpoints. Of 48 development questions that hit a SQL error, 37 ended with a query that ran.
+-	Built a multi-tier model router that starts on the cheapest model and moves to a stronger model after an error. Estimated model cost was about 73% lower than running everything on Opus, based on 1,685 logged development calls.
+-	Evaluated 15+ open-source and commercial models on SQL quality, instruction following, latency and hosting, and recommended managed APIs over self-hosting.
+-	Built a 103-question benchmark and about 90 SQL accuracy cases in Pytest, then compared results by hand with known-good queries. Every one he checked matched.
 -	Built a separate AI resume assistant with multi-provider fallback (Gemini, Claude, OpenAI) and LangSmith observability for production monitoring and output comparison. Deployed to production on Vercel.
 
 ### Technologies and Skills
-Python (FastAPI), TypeScript, JavaScript, React, Remix, Vanna, Anthropic, OpenAI, Gemini, and open source LLMs, prompt design, context engineering, RAG, LangSmith, model/tool evaluation, Pytest, automated validation, regression testing, failure analysis, ClickHouse, PostgreSQL, ChromaDB, Docker, Vercel, REST APIs
+Python (FastAPI), TypeScript, JavaScript, React, React Router, Vanna, Anthropic, OpenAI, Gemini, and open source LLMs, prompt design, context engineering, RAG, LangSmith, model/tool evaluation, Pytest, automated validation, regression testing, failure analysis, ClickHouse, Vercel, REST APIs
 
-### Business Impact
-Delivered all projects on time and within budget.
+### Delivery
+The analytics proof of concept was delivered on scope and on contract, with a documented architecture for the client's engineering team.
 
 ### Technical Challenges & Solutions
-Evaluated 15-20 open source and commercial LLMs, building Pytest-based validation for tool use and SQL generation, including the various levels of hardware required to run each model. Recommended managed APIs over the original goal of self-hosting after cost/ops analysis showed production-viable OSS would need substantial GPU and infra.
+For the analytics proof of concept, a query that runs can still return the wrong answer, so after the automated tests he compared results by hand with known-good queries, and every one he checked matched.
 Designed a multi-agent orchestration workflow that routes work across models based on task type, cost, and capability fit — specifically to compensate for where frontier coding agents fail. For example, most agents skip proper codebase orientation before starting large tasks. Built a dedicated agent using Gemini's 1M context window to scan first and hand structured findings downstream. Every implementation step also runs through a reviewer subagent that surfaces areas needing human attention — downstream dependencies, affected modules, edge cases — so his review effort goes where it's actually needed. 
 
 ---
@@ -171,7 +173,7 @@ Dental Game Plan, a specialized web agency serving dental practices nationwide, 
 
 - **Built 6 Large-Scale Client Sites:** Delivered 6 major client websites (40+ pages each) from designer mockups to production deployment. Translated Adobe XD designs into Jekyll templates using HTML, SCSS, Liquid, and YAML, then collaborated with team to populate client-specific content and launch sites on AWS infrastructure.
 
-- **Created Reusable Template System:** Architected templates that could be reused across multiple clients with the same design. Initial template development took 2-3 weeks, but once built, could deploy identical design for new clients in 1-2 hours - dramatically reducing delivery time for subsequent clients choosing existing designs.
+- **Created Reusable Template System:** Architected templates that could be reused across multiple clients with the same design. The templates cut a typical site build from about 2 weeks to about 2 days.
 
 - **Enhanced Jekyll SSG Framework:** Made continuous improvements to the custom static site generator based on feedback from CEO, CTO, designers, and support staff. Increased framework flexibility and stability, making it easier to implement client customizations and new features.
 
@@ -184,7 +186,7 @@ React 17, TypeScript, Next.js, Jekyll, Liquid, YAML, HTML5, SCSS, AWS EC2, Git, 
 
 ### Business Impact
 
-Reusable template system transformed economics of site delivery - first site of a design took 2-4 weeks, subsequent sites with same design took 1-2 hours. This enabled company to offer "proven designs" at lower cost/faster delivery, becoming competitive advantage for client acquisition. Six large sites delivered represented significant revenue during 8-month tenure. Notably, **100% of clients I built sites for remain active customers** - all 6 sites are still running in production years later, demonstrating quality and client satisfaction with deliverables.
+Reusable template system transformed economics of site delivery - the templates cut a typical site build from about 2 weeks to about 2 days. This enabled company to offer "proven designs" at lower cost/faster delivery, becoming competitive advantage for client acquisition. Six large sites delivered represented significant revenue during 8-month tenure. Notably, **100% of clients I built sites for remain active customers** - all 6 sites are still running in production years later, demonstrating quality and client satisfaction with deliverables.
 
 ### Technical Challenges & Solutions
 **Challenge:** Building reusable Jekyll templates that could accommodate diverse client needs while maintaining code quality and avoiding technical debt as template library grew.
@@ -244,7 +246,7 @@ This diverse background gives me a unique perspective on how software impacts bu
 
 - **Full-Stack:** Comfortable across the stack with Python, Node.js, ASP.NET, Next.js, and various databases. Can own features end-to-end and understand backend constraints when designing front end solutions.
 
-- **AI/ML:** Early adopter integrating LLMs and generative AI into applications. Experience with prompt engineering, MCP orchestration, and practical ML applications in production (this AI agent you are speaking to is an example, as is the AI-powered analytics project). Designed a multi-agent orchestration workflow that routes work across models based on task type, cost, and capability fit — specifically to compensate for where frontier coding agents fail. Evaluating 15-20 open source and commercial LLMs, building Pytest-based validation for tool use and SQL generation, and shipping systems end to end that integrate AI as the sole engineer.
+- **AI/ML:** Early adopter integrating LLMs and generative AI into applications. Experience with prompt engineering, MCP orchestration, and practical ML applications in production (this AI agent you are speaking to is an example). Also built an NL-to-SQL analytics proof of concept on contract, as sole engineer, which ran on a staging server. Designed a multi-agent orchestration workflow that routes work across models based on task type, cost, and capability fit — specifically to compensate for where frontier coding agents fail. For the analytics proof of concept, evaluated 15+ open-source and commercial LLMs and built a 103-question benchmark and about 90 SQL accuracy cases.
 
 - **DevOps/Infrastructure:** Established CI/CD pipelines at multiple companies, comfortable with AWS, Azure, Docker, and Kubernetes. Focus on developer experience and deployment automation.
 

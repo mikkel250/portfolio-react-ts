@@ -87,7 +87,7 @@ Software engineer with ~6 years of professional experience across diverse techno
 - **Communication:** Twilio (calls, SMS, webhooks)
 - **Maps & Location:** Google Maps API, directions, geocoding
 - **Machine Learning:** Clarifai API (image recognition)
-- **AI/LLM:** Google, Anthropic, OpenAI, open source models, prompt design, context engineering, RAG, LangSmith, model/tool evaluation, ChromaDB RAG, text-to-SQL
+- **AI/LLM:** Google, Anthropic, OpenAI, open source models, prompt design, context engineering, RAG, LangSmith, model/tool evaluation, text-to-SQL
 - **CRM Systems:** Tessitura CRM API (ticketing, memberships, donations)
 - **eCommerce:** Shopify APIs, Liquid templating, theme development
 
@@ -98,8 +98,9 @@ Software engineer with ~6 years of professional experience across diverse techno
 ### LLM Integration & Generative AI
 - **APIs:** Google, Anthropic, OpenAI, open source models, context engineering, model/tool evaluation
 - **Prompt Engineering:** System prompts, context injection, guardrails, few-shot examples
-- **RAG Systems:** ChromaDB RAG over schema/context, knowledge base retrieval, semantic search concepts, context management
-- **Production AI Applications:** Built AI recruiting assistant with conversational interface that is currently live in production **(Personal Project - Portfolio site)**, and independently built and delivered a full-stack analytics app using Python/FastAPI, ClickHouse, React, TypeScript, text-to-SQL, with RAG over schema/context, that uses Anthropic models. Allows non-technical users converse naturally and receive validated, SQL-backed answers.
+- **RAG Systems:** Knowledge base retrieval, semantic search concepts, context management
+- **Production AI Applications:** Built AI recruiting assistant with conversational interface that is currently live in production **(Personal Project - Portfolio site)**
+- **AI Proof of Concept (Contract):** As sole engineer, built an NL-to-SQL analytics proof of concept with Python, FastAPI, Vanna, ClickHouse, Claude models, React and TypeScript. A business user asks a question about sales data in plain English and gets a table, a short written answer and, on request, a chart. It ran on a staging server.
 - **Cost Optimization:** Model selection, rate limiting, usage monitoring
 - **Production LLM Observability:** LangSmith integration for real-time tracing, performance monitoring, and analytics
 
@@ -245,7 +246,7 @@ Software engineer with ~6 years of professional experience across diverse techno
 - **Self-Directed:** Thrives with minimal documentation by analyzing existing code
 
 ### System Architecture & Design
-- **Reusable Template Architecture:** Built template systems that transformed delivery economics - initial template took 2-3 weeks, subsequent deployments using same template took 1-2 hours (at Dental Game Plan)
+- **Reusable Template Architecture:** Built template systems that transformed delivery economics - cut a typical site build from about 2 weeks to about 2 days (at Dental Game Plan)
 - **Component Libraries:** Created reusable component systems across multiple roles
 - **Design Systems:** Implemented company-wide visual standards
 - **SDLC Establishment:** Created professional workflows from chaotic processes (GitHub integration, CI/CD, code review at Jefferson Health)
@@ -283,11 +284,11 @@ Software engineer with ~6 years of professional experience across diverse techno
 ## Experience Context by Technology
 
 ### Professional Experience (Paid Work)
-Technologies used in employment, contract work, or paid freelance projects - production environments with real users and business requirements:
+Technologies used in employment, contract work, or paid freelance projects - production environments with real users and business requirements, except Python, FastAPI and ClickHouse, which come from a contract proof of concept that ran on a staging server:
 
 **Core:** Python, React, TypeScript, JavaScript ES6+, HTML5, CSS3, SCSS, Angular, ASP.NET Razor Pages
 
-**Frameworks/Libraries:** Remix, Next.js, React Router, Redux, Material UI, Bootstrap 4, Tailwind CSS, Jekyll, Shopify Liquid
+**Frameworks/Libraries:** Next.js, React Router, Redux, Material UI, Bootstrap 4, Tailwind CSS, Jekyll, Shopify Liquid
 
 **Backend:** FastAPI, Node.js, ASP.NET Core, C#
 
@@ -322,11 +323,11 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 **Proven ability to master new technologies quickly in professional settings:**
 **Python, Pytest, and FastAPI**
 - Prior experience with Python in a learning context. 
-- Independently built and delivered a full-stack analytics app using Python/FastAPI, ClickHouse, React, TypeScript, with RAG over schema/context, and uses Anthropic models that lets non-technical users converse naturally and receive validated, SQL-backed answers.
-- Built a Pytest evaluation harness for LLM-generated ClickHouse SQL: pre-execution syntax validation, structured checks (execution success, schema/tenant constraints, returned data), and benchmark-style runs across dozens of parametrized NL→SQL cases with optional multi-model comparison.
+- Built an NL-to-SQL analytics proof of concept on contract, as sole engineer, using Python, FastAPI, Vanna, ClickHouse, Claude models, React and TypeScript.
+- Built its 103-question benchmark and about 90 SQL accuracy cases in Pytest, then compared results by hand with known-good queries. Every one he checked matched.
 
 **LLM Models:**
-- Evaluated 15–20 open-source and commercial models on SQL quality, instruction following, tool-use reliability, latency, and hosting tradeoffs
+- Evaluated 15+ open-source and commercial models on SQL quality, instruction following, latency and hosting
 
 **Angular and Google Frameworks (Intrinsic, 2023):**
 - Zero prior Angular experience
@@ -392,7 +393,7 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 **Criteria:** Professional use in production or substantial personal projects
 
 **Technologies:**
-- **Python/FastAPI:** 1 professional project, independently built and delivered a full-stack analytics app
+- **Python/FastAPI:** 1 contract project, built an NL-to-SQL analytics proof of concept as sole engineer (ran on a staging server)
 - **TypeScript:** Used across multiple professional roles and personal projects.
 - **Next.js:** Professional experience for React project scaffolding, personal projects and integrating into portfolio redesign
 - **Angular:** 1 professional role (Intrinsic/Google 2023), shipped production code in 3 weeks, 100% test coverage, Google-scale development

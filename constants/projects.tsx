@@ -4,11 +4,9 @@ export const projects = [
   {
     title: "NL-to-SQL Business Intelligence Platform ",
     description:
-      `AI-powered app that allows client executives to query BI data using plain english. Remix/React frontend, FastAPI backend, Vanna-to-ClickHouse retrieval, ChromaDB RAG for schema memory, real-time SQL error detection and correction with schema-aware validation for LLM-generated queries. Built a Pytest evaluation harness, a tiered LLM router, complexity-based routing and error-driven escalation.
-    `,
+      "Proof of concept that lets business users ask questions about sales data in plain English and get back a table, a short answer and a chart. Python and FastAPI back end, Vanna agent framework, ClickHouse, Claude models and a React chat panel. Includes SQL checks before each query, error recovery, a model router that moves to a stronger model after an error, and a 103-question benchmark.",
     image: "/images/projects/placeholder.png",
     stack: [stack.react, stack.typescript],
-    link: "https://app.budflow.com/",
   },
   {
     title: "AI Recruiting Assistant & Portfolio Website",

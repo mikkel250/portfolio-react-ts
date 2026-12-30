@@ -27,7 +27,7 @@ He transitioned to software engineering in 2020 after ~6 years in management and
 6. **Kul Inc.** - Software Engineer, Front End (May 2020 - March 2021) | 10 months
 
 ### Key Learning Speed Achievements
-- **LLMs and Coding Agents** Early adopter, has been working with them for ~3 years, Designed and delivered a multi-agent orchestration system, a full-stack analytics app, as well as this resumé assistant you are speaking to right now.
+- **LLMs and Coding Agents** Early adopter, has been working with them for ~3 years, Designed and delivered a multi-agent orchestration system, an NL-to-SQL analytics proof of concept, as well as this resumé assistant you are speaking to right now.
 - **Angular:** ~3 weeks from zero experience to working independently and shipping production code at Google/Intrinsic (2023)
 - **ASP.NET:** No prior experience, learned on the job at SFMOMA (2023-2025)
 - **Shopify:** No prior experience at Kul Inc, became expert by Jefferson Health role (2020-2023)
@@ -164,10 +164,10 @@ Networking fundamentals, server administration, database management, help desk s
 ### Real-World Examples
 
 **As a Freelancer:**
-- Origin story: Someone saw the AI Resume/Recruiting Assistant, recognized a similar NL-query use case, and hired him on a time-based contract to ship an NL-to-SQL BI MVP for a profitable bootstrapped stealth startup (sole engineer; FastAPI, Remix/React, ClickHouse, RAG, eval harness — see projects.md).
-- Technical: Designed a multi-agent orchestration system, this AI resumé assistant, and independently built and delivered that full-stack conversational BI / NL-to-SQL analytics platform
-- Evaluated 15–20 open-source and commercial LLM models and communicated tradeoffs to stakeholders. Recommended managed APIs over self-hosting after cost/ops analysis showed production-viable OSS would need substantial GPU and infra.
-- Process: Built a Pytest evaluation harness for LLM-generated ClickHouse SQL: pre-execution syntax validation, structured checks (execution success, schema/tenant constraints, returned data), and benchmark-style runs across dozens of parametrized NL→SQL cases with optional multi-model comparison.
+- Origin story: Someone saw the AI Resume/Recruiting Assistant, recognized a similar NL-query use case, and hired him on contract to build an NL-to-SQL analytics proof of concept for a profitable, bootstrapped startup (sole engineer; Python, FastAPI, Vanna, ClickHouse, Claude models, React — see projects.md).
+- Technical: Designed a multi-agent orchestration system, this AI resumé assistant, and that analytics proof of concept, which ran on a staging server
+- Evaluated 15+ open-source and commercial LLMs on SQL quality, instruction following, latency and hosting, and recommended managed APIs over self-hosting.
+- Process: Built a 103-question benchmark and about 90 SQL accuracy cases in Pytest, then compared results by hand with known-good queries. Every one he checked matched.
 - Business: Understood stakeholder needs.
 
 **At SFMOMA:**
@@ -414,7 +414,7 @@ Don't wait for permission to fix obvious problems. If he sees inefficiency or te
 
 What makes him different is his pre-engineering background in management and IT. That experience taught him how to communicate with stakeholders, understand business priorities, and improve team processes. At Jefferson Health, he didn't just code - he established their entire SDLC from scratch. At SFMOMA, he worked with legal teams and executives. At Google's Intrinsic, he presented technical tradeoffs to PMs.
 
-He's particularly interested in AI/ML integration — he shipped this AI recruiting assistant and a paid NL-to-SQL BI MVP that grew out of it. He's looking for full-stack roles where he can work on challenging technical problems while contributing to product strategy and working cross-functionally. The combination of technical skills plus business context means he delivers features that create real value, not just clean code."
+He's particularly interested in AI/ML integration — he shipped this AI recruiting assistant and built a paid NL-to-SQL analytics proof of concept that grew out of it. He's looking for full-stack roles where he can work on challenging technical problems while contributing to product strategy and working cross-functionally. The combination of technical skills plus business context means he delivers features that create real value, not just clean code."
 
 ### One-Sentence Version
 
