@@ -16,6 +16,7 @@ describe('detectProvider', () => {
 });
 
 const allProviderKeys = {
+  NODE_ENV: 'test' as const,
   GOOGLE_API_KEY: 'google-key',
   DEEPSEEK_API_KEY: 'test-key',
   ANTHROPIC_API_KEY: 'anthropic-key',
@@ -40,6 +41,7 @@ describe('buildFallbackChain', () => {
 
   it('omits DeepSeek when DEEPSEEK_API_KEY is unset', () => {
     const chain = buildFallbackChain('gemini-2.5-flash', {
+      NODE_ENV: 'test',
       GOOGLE_API_KEY: 'google-key',
       ANTHROPIC_API_KEY: 'anthropic-key',
       OPENAI_API_KEY: 'openai-key',
@@ -74,7 +76,7 @@ describe('buildFallbackChain', () => {
   });
 
   it('throws when no providers have API keys configured', () => {
-    expect(() => buildFallbackChain('gemini-2.5-flash', {})).toThrow(
+    expect(() => buildFallbackChain('gemini-2.5-flash', { NODE_ENV: 'test' })).toThrow(
       'No LLM providers configured with valid API keys'
     );
   });

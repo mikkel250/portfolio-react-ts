@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const afterMock = vi.hoisted(() => vi.fn());
-const flushLangfuse = vi.hoisted(() => vi.fn(async () => undefined));
-const flushLangsmith = vi.hoisted(() => vi.fn(async () => undefined));
+const flushLangfuse = vi.hoisted(() => vi.fn(async (): Promise<void> => undefined));
+const flushLangsmith = vi.hoisted(() => vi.fn(async (): Promise<void> => undefined));
 const langfuseEnabled = vi.hoisted(() => ({ value: false }));
 
 vi.mock('next/server', () => ({
