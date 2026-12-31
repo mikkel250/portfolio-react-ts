@@ -310,7 +310,7 @@ EVAL_DELAY_MS
 ### Multi-Provider LLM Architecture
 **Date:** October 2025
 **Context:** Need AI chat with minimal operating cost and high reliability
-**Decision:** Unified `ChatResponse` interface across Google Gemini, DeepSeek, Anthropic Claude, and OpenAI; provider selected by model name (`gemini-*` → Google, `deepseek-*` → DeepSeek, `claude-*` → Anthropic, else OpenAI). `chat()` walks `buildFallbackChain()` on retryable errors. When `AI_MODEL_FALLBACKS` is unset the extra hops are DeepSeek, then Anthropic. OpenAI is included only when listed there. Model ids stay in `app/api/lib/llm.ts` and `app/api/lib/llm-fallback-chain.ts`.
+**Decision:** Unified `ChatResponse` interface across Google Gemini, DeepSeek, Anthropic Claude, and OpenAI; provider selected by model name (`gemini-*` → Google, `deepseek-*` → DeepSeek, `claude-*` → Anthropic, else OpenAI). `chat()` walks `buildFallbackChain()` on retryable errors. Each attempt is aborted after `PROVIDER_TIMEOUT_MS` (25s, `app/api/lib/llm.ts`), which counts as retryable; `/api/chat` sets `maxDuration = 100` and the widget gives up after 90s. When `AI_MODEL_FALLBACKS` is unset the extra hops are DeepSeek, then Anthropic. OpenAI is included only when listed there. Model ids stay in `app/api/lib/llm.ts` and `app/api/lib/llm-fallback-chain.ts`.
 **Rationale:** Cost optimization (Google free tier primary), quality, reliability (graceful fallback), future-proofing
 **Tradeoffs accepted:** More complex provider abstraction layer
 **Revisit if:** Free tier limits become constraining, or a new provider offers better quality/cost
@@ -385,5 +385,5 @@ requests; clients that import the helpers avoid unsafe casts.
 
 ## Last Updated
 
-- Date: 2026-10-12
-- What changed: Corrected drift — session and transcript are React state, CI is GitHub Actions, chat completions are non-streaming, removed debug routes are no longer listed, rate limit documents IP plus session and the burst cap, tracing flushes are awaited when enabled. Model ids are documented only in `llm.ts` and `llm-fallback-chain.ts`. The widget loads maximized; compact is the desktop reopen path.
+- Date: 2026-12-31
+- What changed: Added time limits for provider attempts, the chat route and the widget request. Earlier (2026-10-12): Corrected drift — session and transcript are React state, CI is GitHub Actions, chat completions are non-streaming, removed debug routes are no longer listed, rate limit documents IP plus session and the burst cap, tracing flushes are awaited when enabled. Model ids are documented only in `llm.ts` and `llm-fallback-chain.ts`. The widget loads maximized; compact is the desktop reopen path.

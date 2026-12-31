@@ -55,6 +55,23 @@
   font-size: 1.25rem;
 }
 
+.chat-interface__loading-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0; // lets the status text wrap on narrow screens
+}
+
+.chat-interface__loading-status {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #d4d4d8; // zinc-300
+
+  &:not(:empty) {
+    margin-top: 0.5rem;
+  }
+}
+
 .chat-interface__loading-dots {
   display: flex;
   align-items: center;

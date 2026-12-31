@@ -3,6 +3,7 @@ import {
   buildFallbackChain,
   detectProvider,
   isRetryableError,
+  ProviderTimeoutError,
 } from '../llm-fallback-chain';
 
 describe('detectProvider', () => {
@@ -112,6 +113,26 @@ describe('isRetryableError', () => {
     for (const code of ['ENOTFOUND', 'ECONNREFUSED', 'ETIMEDOUT']) {
       expect(isRetryableError({ code })).toBe(true);
     }
+  });
+
+  it('advances on timeouts and aborts, even when a status 400 rule would not', () => {
+    expect(
+      isRetryableError(new ProviderTimeoutError('google', 'gemini-2.5-flash', 25_000))
+    ).toBe(true);
+    for (const name of [
+      'AbortError',
+      'TimeoutError',
+      'APIUserAbortError',
+      'APIConnectionTimeoutError',
+    ]) {
+      expect(isRetryableError({ name, status: 400 })).toBe(true);
+    }
+    // The SDK classes keep name "Error"; the class name identifies them.
+    class APIUserAbortError extends Error {
+      status = 400;
+    }
+    expect(isRetryableError(new APIUserAbortError())).toBe(true);
+    expect(isRetryableError({ name: 'Error', status: 400 })).toBe(false);
   });
 
   it('defaults unknown and non-object errors to retryable', () => {
