@@ -10,6 +10,7 @@ import {
   TbShoppingCart,
   TbDatabase,
 } from "react-icons/tb";
+import { SiDotnet, SiJekyll } from "react-icons/si";
 
 export const stack = {
   nextjs: {
@@ -41,6 +42,16 @@ export const stack = {
     name: "Shopify",
     id: "shopify",
     icon: <TbShoppingCart className="h-5 w-5 stroke-1" />,
+  },
+  aspnet: {
+    name: "ASP.NET Razor Pages",
+    id: "aspnet",
+    icon: <SiDotnet className="h-5 w-5" />,
+  },
+  jekyll: {
+    name: "Jekyll",
+    id: "jekyll",
+    icon: <SiJekyll className="h-5 w-5" />,
   },
   angular: {
     name: "Angular",

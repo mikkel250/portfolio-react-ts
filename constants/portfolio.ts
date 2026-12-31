@@ -6,7 +6,7 @@ export const portfolio = [
     description:
       "Modernized ticketing experience for the San Francisco Museum of Modern Art with an emphasis on accessibility and performance.",
     image: "/images/projects/placeholder.png",
-    stack: [stack.nextjs, stack.react],
+    stack: [stack.aspnet, stack.javascript],
     link: "https://tickets.sfmoma.org",
   },
   {
@@ -14,7 +14,7 @@ export const portfolio = [
     description:
       "Commerce platform for the Marcus Institute of Integrative Health, delivering streamlined product discovery and checkout.",
     image: "/images/projects/placeholder.png",
-    stack: [stack.nextjs, stack.shopify],
+    stack: [stack.shopify],
     link: "https://marcusstore.jeffersonhealth.org",
   },
   {
@@ -22,7 +22,7 @@ export const portfolio = [
     description:
       "Responsive marketing site highlighting services, testimonials, and patient resources for Nu Dentistry.",
     image: "/images/projects/placeholder.png",
-    stack: [stack.react, stack.tailwindcss],
+    stack: [stack.jekyll],
     link: "https://www.nudentistry.com",
   },
   {
@@ -30,7 +30,7 @@ export const portfolio = [
     description:
       "Local dental practice website optimized for mobile scheduling, patient education, and conversions.",
     image: "/images/projects/placeholder.png",
-    stack: [stack.react],
+    stack: [stack.jekyll],
     link: "https://www.goldcoastdental.com/",
   },
   {
@@ -38,7 +38,7 @@ export const portfolio = [
     description:
       "Community-focused dental site featuring service overviews, insurance info, and appointment requests.",
     image: "/images/projects/placeholder.png",
-    stack: [stack.react],
+    stack: [stack.jekyll],
     link: "https://grossepointevillagedental.com",
   },
   {
@@ -46,7 +46,7 @@ export const portfolio = [
     description:
       "Orthodontic services website with detailed treatment pages, financing options, and new patient workflows.",
     image: "/images/projects/placeholder.png",
-    stack: [stack.react],
+    stack: [stack.jekyll],
     link: "https://www.wynnortho.com",
   },
   {
@@ -54,7 +54,7 @@ export const portfolio = [
     description:
       "Brand refresh and patient acquisition site for Dentist Tree of the Heights with embedded scheduling tools.",
     image: "/images/projects/placeholder.png",
-    stack: [stack.react],
+    stack: [stack.jekyll],
     link: "https://dentisttreeheights.com",
   },
   {
@@ -62,7 +62,7 @@ export const portfolio = [
     description:
       "Multi-location healthcare site focusing on clear navigation, services, and outcomes.",
     image: "/images/projects/placeholder.png",
-    stack: [stack.react],
+    stack: [stack.jekyll],
     link: "https://aviaracenters.com",
   },
 ];

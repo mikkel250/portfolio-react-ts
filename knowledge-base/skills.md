@@ -6,14 +6,14 @@
 ## ❌ NEVER SAY (Critical - Prevent Hallucinations)
 
 - "Mikkel has extensive Kubernetes experience" → Limited exposure at Google/Intrinsic only, not deep expertise
-- "He has 10+ years of software engineering experience" → INCORRECT! 6+ years as software engineer (May 2020 - present), plus ~6 years in management/IT roles (2015-2020) in a DIFFERENT field. Use management/IT experience for TRANSFERRABLE SKILLS (stakeholder communication, process improvement) but NEVER for technical engineering experience or to inflate YOE. Focus on the 6+ years of software engineering.
+- "He has 10+ years of software engineering experience" → INCORRECT! About six years as software engineer (May 2020 - present), plus ~6 years in management/IT roles (2015-2020) in a DIFFERENT field. Use management/IT experience for TRANSFERRABLE SKILLS (stakeholder communication, process improvement) but NEVER for technical engineering experience or to inflate YOE. Focus on his software engineering experience (about six years).
 - "He led teams of 10+ engineers" → Leadership experience in pre-software career (management/IT roles), but NOT as formal team lead in software engineering roles; has mentored/trained teams
 - "He has deep backend expertise" → Strong full-stack with frontend focus, not backend specialist
 - "He's a DevOps engineer" → Has CI/CD and deployment skills, but not dedicated DevOps role
 
 ## Overview
 
-Software engineer with 6+ years of professional experience across diverse technology stacks. Deep expertise in frontend development (React ecosystem, Angular, ASP.NET) with strong full-stack capabilities. Recent focus on AI/LLM and Python. Track record of rapidly learning new technologies and shipping production-ready features.
+Software engineer with about six years of professional experience across diverse technology stacks. Deep expertise in frontend development (React ecosystem, Angular, ASP.NET) with strong full-stack capabilities. Recent focus on AI/LLM and Python. Track record of rapidly learning new technologies and shipping production-ready features.
 
 ---
 
@@ -160,7 +160,7 @@ Software engineer with 6+ years of professional experience across diverse techno
 
 ### Development Environments
 - **VS Code, Cursor:** IDE, extensions, debugging
-- **Coding Agents:** Cursor and Pi (open source) daily. Custom Cursor commands send routine tasks to a cheap model and hard ones to a stronger one, with tests first and his sign-off on anything difficult.
+- **Coding Agents:** Used daily. He designed a multi-agent workflow on Pi, an open-source tool, that picks a model for each task by difficulty and risk. Most code changes include tests, and models from different labs review each other's work.
 - **Chrome DevTools:** Debugging, performance profiling, network analysis
 - **Shopify CLI:** Theme development, local testing
 - **ThemeKit:** Shopify theme deployment
@@ -237,7 +237,6 @@ Software engineer with 6+ years of professional experience across diverse techno
 - **Techniques:** Code splitting, lazy loading, tree shaking, bundle optimization
 - **Tools:** Lighthouse, PageSpeed Insights, Chrome DevTools
 - **Metrics:** Core Web Vitals, Time to Interactive, First Contentful Paint
-- **Real-time Performance:** Handling 10K+ updates/second (from Intrinsic robotics)
 
 ### Accessibility Excellence
 - **WCAG 2.1 AA Compliance:** Led accessibility overhaul, zero critical defects
@@ -248,7 +247,7 @@ Software engineer with 6+ years of professional experience across diverse techno
 ### Rapid Technology Adoption
 - **Track Record:** Learned enough Angular to start shipping in ~3 weeks (Intrinsic), ASP.NET (no experience prior to SFMOMA), Jekyll (no experience prior to Dental Game Plan)
 - **Learning Method:** Code comprehension, pattern recognition, documentation creation
-- **Adaptability:** React → Angular → ASP.NET → Back to React across 6+ years
+- **Adaptability:** Shopify → React → Angular → ASP.NET → Back to React across about six years
 - **Self-Directed:** Thrives with minimal documentation by analyzing existing code
 
 ### System Architecture & Design
@@ -330,7 +329,7 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 **Python, Pytest, and FastAPI**
 - Prior experience with Python in a learning context. 
 - Built an NL-to-SQL analytics proof of concept on contract, as sole engineer, using Python, FastAPI, Vanna, ClickHouse, Claude models, React and TypeScript.
-- Built its 103-question benchmark and about 90 SQL accuracy cases in Pytest, then compared results by hand with known-good queries. Every one he checked matched.
+- The client's team had no questions with validated answers, so he reviewed the strongest model's SQL and used those answers as the reference for cheaper models. Automated Pytest cases checked that queries ran and used the right table and columns, which isn't the same as checking that answers were right.
 
 **LLM Models:**
 - Evaluated 15+ open-source and commercial models on SQL quality, instruction following, latency and hosting
@@ -377,10 +376,10 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 **Criteria:** Multiple professional roles, shipped significant features, can architect systems, mentor others
 
 **Technologies:**
-- **React:** 3 professional roles (Kul, Dental Game Plan, Jefferson Health) totaling ~3 years, built component libraries, state management at scale, performance optimization
-- **JavaScript:** Used in every professional role over 6+ years, from vanilla JS to TypeScript 5, strict typing in 100k+ line codebases
-- **HTML5/CSS3/SCSS:** Core of every professional role over 6+ years, accessibility expertise (WCAG 2.1 AA), responsive design mastery, BEM methodologies
-- **Git/Version Control:** Used in every professional role over 6+ years, established workflows, trained teams, advanced branching strategies
+- **React:** Used professionally since 2021: Dental Game Plan, Jefferson Health and a contract analytics project. Built component libraries, state management at scale, performance optimization
+- **JavaScript:** Used in every professional role for about six years, from vanilla JS to TypeScript 5, strict typing in 100k+ line codebases
+- **HTML5/CSS3/SCSS:** Core of every professional role for about six years, accessibility expertise (WCAG 2.1 AA), responsive design mastery, BEM methodologies
+- **Git/Version Control:** Used in every professional role for about six years, established workflows, trained teams, advanced branching strategies
 - **Performance Optimization:** Achieved 18-25% improvements across multiple professional projects, deep expertise in Lighthouse, Core Web Vitals
 - **Accessibility (WCAG 2.1 AA):** Led compliance initiative at SFMOMA with zero critical defects, screen reader testing, semantic HTML expertise
 - **Responsive Design:** Every professional project mobile-responsive, expert in breakpoints, mobile-first design
@@ -473,10 +472,10 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 
 ### Addressing the "No CS Degree" Question
 **Key Points:**
-- 6+ years of professional experience across multiple companies
+- About six years of professional experience across multiple companies
 - Bootcamp + self-taught path is increasingly common in tech (and valued for demonstrating initiative)
 - Many successful engineers are self-taught (examples: David Heinemeier Hansson, John Carmack)
-- What matters: Can you ship reliable, maintainable code? (Yes - 6+ years of evidence)
+- What matters: Can you ship reliable, maintainable code? (Yes - about six years of evidence)
 - Non-CS backgrounds bring diverse problem-solving approaches
 - Many transferrable skills acquired while working other fields
 

@@ -15,13 +15,14 @@
 //   chat(messages, systemPrompt, options)
 //     ├── buildFallbackChain(primaryModel)
 //     ├── for each provider in chain:
-//     │   ├── callProvider() → callGoogle/callOpenAI/callAnthropic/callDeepseek
+//     │   ├── callProviderWithTimeout() → callGoogle/callOpenAI/callAnthropic/callDeepseek
 //     │   ├── traceLLMCall() → LangSmith (fire-and-forget) + Langfuse (await + flush)
 //     │   ├── on success: logUsage(), return ChatResponse
 //     │   └── on failure: if isRetryableError → continue, else throw
 //     └── all providers failed → throw
 //
 // Key design decisions:
+//   - Each provider call is aborted after PROVIDER_TIMEOUT_MS
 //   - Lazy client initialization (avoids build-time errors)
 //   - Unified ChatResponse type across all providers
 //   - Provider-specific adapters handle API differences internally
@@ -39,8 +40,15 @@ import { traceLLMCall as traceLLMCallLangFuse } from './langfuse';
 import {
   buildFallbackChain,
   isRetryableError,
+  ProviderTimeoutError,
   type Provider,
 } from './llm-fallback-chain';
+
+/**
+ * Hard limit for one provider attempt, including SDK-internal retries and
+ * reading the response body.
+ */
+export const PROVIDER_TIMEOUT_MS = 25_000;
 
 // Configuration helper
 function getLLMConfig() {
@@ -155,7 +163,8 @@ function getDeepSeek(): OpenAI {
 async function callOpenAI(
   messages: Omit<ChatMessage, 'role'>[] | ChatMessage[],
   systemPrompt: string,
-  options: ChatOptions = {}
+  options: ChatOptions,
+  signal: AbortSignal
 ): Promise<ChatResponse> {
   // Default options from env or fallback values
   const { maxTokens: defaultMaxTokens, temperature: defaultTemperature } = getLLMConfig();
@@ -185,12 +194,15 @@ async function callOpenAI(
   ];
 
   // Call OpenAI API
-  const response = await getOpenAI().chat.completions.create({
-    model,
-    messages: fullMessages,
-    temperature,
-    max_tokens: maxTokens,
-  });
+  const response = await getOpenAI().chat.completions.create(
+    {
+      model,
+      messages: fullMessages,
+      temperature,
+      max_tokens: maxTokens,
+    },
+    { signal }
+  );
 
   // Extract response
   const choice = response.choices[0];
@@ -214,7 +226,8 @@ async function callOpenAI(
 async function callDeepseek(
   messages: Omit<ChatMessage, 'role'>[] | ChatMessage[],
   systemPrompt: string,
-  options: ChatOptions = {}
+  options: ChatOptions,
+  signal: AbortSignal
 ): Promise<ChatResponse> {
   const { maxTokens: defaultMaxTokens, temperature: defaultTemperature } = getLLMConfig();
   const {
@@ -257,13 +270,16 @@ async function callDeepseek(
           extra_body: { thinking: { type: 'enabled' as const } },
         };
 
-  const response = await getDeepSeek().chat.completions.create({
-    model,
-    messages: fullMessages,
-    temperature,
-    max_tokens: maxTokens,
-    ...thinkingParams,
-  } as OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming);
+  const response = await getDeepSeek().chat.completions.create(
+    {
+      model,
+      messages: fullMessages,
+      temperature,
+      max_tokens: maxTokens,
+      ...thinkingParams,
+    } as OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming,
+    { signal }
+  );
 
   const choice = response.choices[0];
   if (!choice || !choice.message) {
@@ -289,7 +305,8 @@ async function callDeepseek(
 async function callAnthropic(
   messages: Omit<ChatMessage, 'role'>[] | ChatMessage[],
   systemPrompt: string,
-  options: ChatOptions
+  options: ChatOptions,
+  signal: AbortSignal
 ): Promise<ChatResponse> {
   const { maxTokens: defaultMaxTokens, temperature: defaultTemperature } = getLLMConfig();
   const { temperature = defaultTemperature, maxTokens = defaultMaxTokens, model = 'claude-haiku-4-5-20251001' } = options;
@@ -317,13 +334,16 @@ async function callAnthropic(
     }));
 
   // call Anthropic API
-  const response = await getAnthropic().messages.create({
-    model,
-    system: systemPrompt,
-    messages: claudeMessages,
-    temperature,
-    max_tokens: maxTokens,
-  });
+  const response = await getAnthropic().messages.create(
+    {
+      model,
+      system: systemPrompt,
+      messages: claudeMessages,
+      temperature,
+      max_tokens: maxTokens,
+    },
+    { signal }
+  );
 
   // extract response (anthropic returns content as an array)
   const textContent = response.content.find(block => block.type === 'text');
@@ -347,7 +367,8 @@ async function callAnthropic(
 async function callGoogle(
   messages: Omit<ChatMessage, 'role'>[] | ChatMessage[],
   systemPrompt: string,
-  options: ChatOptions
+  options: ChatOptions,
+  signal: AbortSignal
 ): Promise<ChatResponse> {
   // Use lower temperature for Gemini Pro to reduce hallucinations
   const { maxTokens: defaultMaxTokens, temperature: defaultTemperature } = getLLMConfig();
@@ -384,6 +405,7 @@ async function callGoogle(
       systemInstruction: systemPrompt,
       temperature,
       maxOutputTokens: maxTokens,
+      abortSignal: signal,
     },
   });
 
@@ -439,7 +461,7 @@ export async function chat(
       console.log(`Attempting ${provider} (${model}) - ${reason}`);
       
       // Call provider
-      const response = await callProvider(provider, conversation, systemPrompt, { ...options, model });
+      const response = await callProviderWithTimeout(provider, model, conversation, systemPrompt, options);
       
       // Trace successful call. Await Langfuse generation so it nests under an
       // active parent span when one exists. Do not flush here — HTTP handlers
@@ -524,22 +546,55 @@ export async function chat(
   throw new Error(`All LLM providers failed. Last error: ${lastError?.message || 'Unknown error'}`);
 }
 
+/**
+ * One provider attempt, limited to PROVIDER_TIMEOUT_MS. The call is raced
+ * against the timer because an SDK may not settle after its signal aborts.
+ * Promise.race also handles a late rejection from the abandoned call.
+ */
+async function callProviderWithTimeout(
+  provider: Provider,
+  model: string,
+  messages: ChatMessage[],
+  systemPrompt: string,
+  options: ChatOptions
+): Promise<ChatResponse> {
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timedOut = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      // Reject before aborting so the timeout error wins over the SDK's abort error.
+      reject(new ProviderTimeoutError(provider, model, PROVIDER_TIMEOUT_MS));
+      controller.abort();
+    }, PROVIDER_TIMEOUT_MS);
+  });
+
+  try {
+    return await Promise.race([
+      callProvider(provider, messages, systemPrompt, { ...options, model }, controller.signal),
+      timedOut,
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // Helper function to call the appropriate provider
 async function callProvider(
   provider: Provider,
   messages: Omit<ChatMessage, 'role'>[] | ChatMessage[],
   systemPrompt: string,
-  options: ChatOptions
+  options: ChatOptions,
+  signal: AbortSignal
 ): Promise<ChatResponse> {
   switch (provider) {
     case 'openai':
-      return await callOpenAI(messages, systemPrompt, options);
+      return await callOpenAI(messages, systemPrompt, options, signal);
     case 'anthropic':
-      return await callAnthropic(messages, systemPrompt, options);
+      return await callAnthropic(messages, systemPrompt, options, signal);
     case 'google':
-      return await callGoogle(messages, systemPrompt, options);
+      return await callGoogle(messages, systemPrompt, options, signal);
     case 'deepseek':
-      return await callDeepseek(messages, systemPrompt, options);
+      return await callDeepseek(messages, systemPrompt, options, signal);
     default:
       throw new Error(`Unknown provider: ${provider}`);
   }

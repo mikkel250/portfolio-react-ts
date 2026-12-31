@@ -26,6 +26,8 @@
 // ---------------------------------------------------------------------------
 
 export const runtime = 'nodejs';
+// Seconds. Covers 3 models x 25s plus overhead; the browser gives up at 90s.
+export const maxDuration = 100;
 import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimit, resolveClientIp } from '../lib/rate-limit';
 import { getRelevantContext } from '../lib/knowledge-base';

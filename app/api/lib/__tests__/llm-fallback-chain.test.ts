@@ -3,6 +3,7 @@ import {
   buildFallbackChain,
   detectProvider,
   isRetryableError,
+  ProviderTimeoutError,
 } from '../llm-fallback-chain';
 
 describe('detectProvider', () => {
@@ -15,6 +16,7 @@ describe('detectProvider', () => {
 });
 
 const allProviderKeys = {
+  NODE_ENV: 'test' as const,
   GOOGLE_API_KEY: 'google-key',
   DEEPSEEK_API_KEY: 'test-key',
   ANTHROPIC_API_KEY: 'anthropic-key',
@@ -39,6 +41,7 @@ describe('buildFallbackChain', () => {
 
   it('omits DeepSeek when DEEPSEEK_API_KEY is unset', () => {
     const chain = buildFallbackChain('gemini-2.5-flash', {
+      NODE_ENV: 'test',
       GOOGLE_API_KEY: 'google-key',
       ANTHROPIC_API_KEY: 'anthropic-key',
       OPENAI_API_KEY: 'openai-key',
@@ -73,7 +76,7 @@ describe('buildFallbackChain', () => {
   });
 
   it('throws when no providers have API keys configured', () => {
-    expect(() => buildFallbackChain('gemini-2.5-flash', {})).toThrow(
+    expect(() => buildFallbackChain('gemini-2.5-flash', { NODE_ENV: 'test' })).toThrow(
       'No LLM providers configured with valid API keys'
     );
   });
@@ -112,6 +115,26 @@ describe('isRetryableError', () => {
     for (const code of ['ENOTFOUND', 'ECONNREFUSED', 'ETIMEDOUT']) {
       expect(isRetryableError({ code })).toBe(true);
     }
+  });
+
+  it('advances on timeouts and aborts, even when a status 400 rule would not', () => {
+    expect(
+      isRetryableError(new ProviderTimeoutError('google', 'gemini-2.5-flash', 25_000))
+    ).toBe(true);
+    for (const name of [
+      'AbortError',
+      'TimeoutError',
+      'APIUserAbortError',
+      'APIConnectionTimeoutError',
+    ]) {
+      expect(isRetryableError({ name, status: 400 })).toBe(true);
+    }
+    // The SDK classes keep name "Error"; the class name identifies them.
+    class APIUserAbortError extends Error {
+      status = 400;
+    }
+    expect(isRetryableError(new APIUserAbortError())).toBe(true);
+    expect(isRetryableError({ name: 'Error', status: 400 })).toBe(false);
   });
 
   it('defaults unknown and non-object errors to retryable', () => {

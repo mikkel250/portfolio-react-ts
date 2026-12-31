@@ -25,6 +25,27 @@ export interface FallbackChainEntry {
   reason: string;  // human-readable reason (e.g., "Primary model", "Fallback 1")
 }
 
+/** A provider call that exceeded its time limit. */
+export class ProviderTimeoutError extends Error {
+  readonly code = 'ETIMEDOUT';
+
+  constructor(provider: Provider, model: string, timeoutMs: number) {
+    super(`${provider} (${model}) did not respond within ${timeoutMs} ms`);
+    this.name = 'ProviderTimeoutError';
+  }
+}
+
+/**
+ * Abort and timeout errors by name. The openai and Anthropic SDK error classes
+ * leave `name` as "Error", so the class name is checked too.
+ */
+const TIMEOUT_OR_ABORT_ERROR_NAMES = new Set([
+  'AbortError',
+  'TimeoutError',
+  'APIUserAbortError',
+  'APIConnectionTimeoutError',
+]);
+
 /**
  * detectProvider: Maps a model name to its provider.
  *
@@ -162,6 +183,8 @@ export function buildFallbackChain(
  *   400 with API_KEY_INVALID — Gemini's invalid/expired key (not a 401)
  *   Quota exceeded, RESOURCE_EXHAUSTED, MAX_TOKENS
  *   Network errors (ENOTFOUND, ECONNREFUSED, ETIMEDOUT)
+ *   Timeouts and aborts (ProviderTimeoutError, AbortError, TimeoutError,
+ *   APIUserAbortError, APIConnectionTimeoutError)
  *   Unknown errors (default: retry to be safe)
  *
  * NON-RETRYABLE (abort immediately):
@@ -180,7 +203,21 @@ export function isRetryableError(error: unknown): boolean {
     return true;
   }
 
-  const err = error as { status?: number; message?: string; code?: string };
+  const err = error as {
+    status?: number;
+    message?: string;
+    code?: string;
+    name?: string;
+  };
+
+  // Our per-attempt limit, or an SDK's own timeout/abort: try the next provider
+  if (
+    error instanceof ProviderTimeoutError ||
+    TIMEOUT_OR_ABORT_ERROR_NAMES.has(err.name ?? '') ||
+    TIMEOUT_OR_ABORT_ERROR_NAMES.has(error.constructor?.name ?? '')
+  ) {
+    return true;
+  }
 
   // 429 Too Many Requests — provider's rate limit
   if (err.status === 429) {

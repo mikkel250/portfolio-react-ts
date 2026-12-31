@@ -40,7 +40,7 @@ export const workExperience: WorkExperienceEntry[] = [
           "Designed a schema and prompt layer that maps each organization's business terms to ClickHouse SQL, for two organizations, each routed to its own database.",
           "Built pre-execution SQL checks (ClickHouse EXPLAIN, row limits, automatic syntax repair) with read-only execution. Failed queries go back to the model with the error and a hint.",
           "Built a multi-tier LLM router that starts on the cheapest model and moves to a stronger one after an error, for an estimated 73% lower model cost than running everything on Opus (1,685 logged development calls).",
-          "Built a 103-question benchmark and about 90 SQL accuracy cases in Pytest, then compared results by hand with known-good queries. Every one checked matched.",
+          "The client had no validated answers to test against, so reviewed the strongest model's SQL and used its answers as the reference for cheaper models. Also fixed queries that ran but misled, such as comparing a partial month with a full one: proper handling of incomplete dates rose from 30% to 97% of queries.",
           "Evaluated 15+ open-source and commercial LLMs on SQL quality, instruction following, latency and hosting, and recommended managed APIs over self-hosting.",
           "Integrated the proof of concept into the client's existing React Router app on staging: chat panel, authenticated server-side proxy, role-based permissions and a chart tool with 10 chart types.",
           "Delivered it on scope and on contract, with a documented architecture for the client's engineering team.",
@@ -116,7 +116,7 @@ export const workExperience: WorkExperienceEntry[] = [
     startDate: "2020-05-01",
     endDate: "2021-03-01",
     description: [
-      "Second technical hire; owned entire Shopify storefront (Hydrogen/React, Liquid, JS) while company explored multiple revenue models",
+      "Second technical hire; owned the entire Shopify storefront (Liquid, HTML, SCSS and JavaScript) while the company explored multiple revenue models",
       "Led a full rebranding and migration over 3 weeks, with only a few minutes of downtime at cutover, during a strategic pivot",
       "Built front end for rewards system with data visualization and charts (c3.js, d3.js, Three.js)",
       "Experienced startup reality: rapid experimentation, trying multiple business models, competing priorities and rapid strategy shifts",

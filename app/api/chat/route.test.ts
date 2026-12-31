@@ -55,7 +55,7 @@ vi.mock('../lib/langsmith', () => ({
 }));
 
 vi.mock('@langfuse/tracing', () => ({
-  propagateAttributes: (...args: unknown[]) => propagateAttributesMock(...args),
+  propagateAttributes: propagateAttributesMock,
   startActiveObservation: startActiveObservationMock,
 }));
 

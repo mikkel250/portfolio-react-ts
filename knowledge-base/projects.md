@@ -57,13 +57,13 @@ Vanna supplied the agent loop and chat endpoints. Mikkel built:
 - A multi-tier model router that starts on the cheapest model and moves to a stronger model after an error
 - A chart tool with 10 chart types
 - Usage logging
-- The tests and benchmark
+- Automated tests
 - The chat panel, plus the authenticated server-side proxy and role permissions in the client's app
 
 ### Results
 - **Model cost:** Estimated at about 73% lower than running everything on Opus, based on 1,685 logged development calls. About 12% of those calls ran above the cheapest tier.
 - **Error recovery:** Of 48 development questions that hit a SQL error, 37 ended with a query that ran.
-- **Accuracy checks:** 103-question benchmark and about 90 SQL accuracy cases. After the automated tests, Mikkel compared results by hand with known-good queries, and every one he checked matched.
+- **How answers were checked:** The client's team had no questions with validated answers. So Mikkel ran the questions on the strongest model, reviewed its SQL and used those answers as the reference for cheaper models. Automated Pytest cases checked that queries ran and used the right table and columns, which isn't the same as checking that answers were right. He also fixed queries that ran but misled, such as comparing a partial month with a full one. Proper handling of incomplete dates rose from 30% to 97% of queries after a prompt change.
 - **Model evaluation:** Evaluated 15+ open-source and commercial models on SQL quality, instruction following, latency and hosting, and recommended managed APIs over self-hosting.
 
 ---

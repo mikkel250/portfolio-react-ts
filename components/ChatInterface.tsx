@@ -54,6 +54,18 @@ interface Message {
   timestamp: Date;
 }
 
+/** How long the browser waits for /api/chat, including reading the body. */
+const CHAT_REQUEST_TIMEOUT_MS = 90_000;
+const SEND_FAILED_MESSAGE = 'Failed to send message. Please try again.';
+/** Status lines shown in the loading bubble while an answer is slow. */
+const SLOW_ANSWER_STATUSES = [
+  { afterMs: 8_000, text: 'Still working on your answer...' },
+  {
+    afterMs: 25_000,
+    text: "This is taking longer than usual, but I'm still working on it.",
+  },
+];
+
 interface ChatInterfaceProps {
   className?: string;
 }
@@ -67,6 +79,9 @@ export default function ChatInterface({ className }: ChatInterfaceProps) {
   
   // Loading state - true when API call is in progress
   const [isLoading, setIsLoading] = useState(false);
+  
+  // Status text for a slow answer - empty until the first threshold
+  const [slowStatus, setSlowStatus] = useState("");
   
   // Error state - stores error message if API call fails
   const [error, setError] = useState("");
@@ -87,6 +102,9 @@ export default function ChatInterface({ className }: ChatInterfaceProps) {
   
   // Ref to track initialization - prevents welcome message from showing multiple times
   const initializedRef = useRef(false);
+
+  // Controller of the in-flight /api/chat request, cleared on unmount
+  const requestRef = useRef<AbortController | null>(null);
 
   /**
    * Effect 1: Initialize chat session
@@ -134,7 +152,7 @@ Try asking: "What's Mikkel's experience with React?" or "Tell me about his most 
    */
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages, slowStatus]);
 
   /**
    * Effect 3: Auto-focus input after message is sent
@@ -147,6 +165,29 @@ Try asking: "What's Mikkel's experience with React?" or "Tell me about his most 
       inputRef.current?.focus();
     }
   }, [isLoading]);
+
+  /**
+   * Effect 4: Update the slow-answer status while a request is in flight
+   */
+  useEffect(() => {
+    if (!isLoading) return;
+    const timers = SLOW_ANSWER_STATUSES.map(({ afterMs, text }) =>
+      setTimeout(() => setSlowStatus(text), afterMs)
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [isLoading]);
+
+  /**
+   * Effect 5: Abort the in-flight request on unmount
+   */
+  useEffect(
+    () => () => {
+      const request = requestRef.current;
+      requestRef.current = null;
+      request?.abort();
+    },
+    []
+  );
 
   /**
    * sendMessage: Main function to handle message sending
@@ -229,7 +270,12 @@ Try asking: "What's Mikkel's experience with React?" or "Tell me about his most 
     // Add user message to UI (optimistic update - shows immediately)
     setMessages((prev) => [...prev, userMessage]);
     setInput(''); // Clear input
+    setSlowStatus(''); // Each request starts without a status line
     setIsLoading(true); // Show loading indicator
+
+    const controller = new AbortController();
+    requestRef.current = controller;
+    const timeoutId = setTimeout(() => controller.abort(), CHAT_REQUEST_TIMEOUT_MS);
 
     try {
       /**
@@ -260,6 +306,7 @@ Try asking: "What's Mikkel's experience with React?" or "Tell me about his most 
           })),
           sessionId, // For rate limiting
         }),
+        signal: controller.signal, // Also aborts response.json()
       });
 
       const data = await response.json();
@@ -282,9 +329,17 @@ Try asking: "What's Mikkel's experience with React?" or "Tell me about his most 
       setRemainingMessages(data.remaining);
 
     } catch (error: any) {
+      // Aborted by unmount: nothing left to update
+      if (requestRef.current !== controller) return;
+
       // ERROR: Handle API failure
       console.error('Chat error', error);
-      setError(error.message || 'Failed to send message. Please try again.');
+      // An abort here is the time limit; its raw message means nothing to users
+      setError(
+        controller.signal.aborted
+          ? SEND_FAILED_MESSAGE
+          : error.message || SEND_FAILED_MESSAGE
+      );
 
       // Rollback: Remove the user message that failed
       // This prevents orphaned user messages without responses
@@ -293,8 +348,11 @@ Try asking: "What's Mikkel's experience with React?" or "Tell me about his most 
       // Restore input so user can retry
       setInput(userMessage.content);
     } finally {
-      // Always clear loading state (success or failure)
-      setIsLoading(false);
+      clearTimeout(timeoutId);
+      // Clear loading state (success or failure) unless unmounted
+      if (requestRef.current === controller) {
+        setIsLoading(false);
+      }
     }
   };
 
@@ -343,10 +401,20 @@ Try asking: "What's Mikkel's experience with React?" or "Tell me about his most 
         {isLoading && (
           <div className="chat-interface__loading">
             <div className="chat-interface__loading-avatar">🤖</div>
-            <div className="chat-interface__loading-dots">
-              <span></span>
-              <span></span>
-              <span></span>
+            <div className="chat-interface__loading-body">
+              <div className="chat-interface__loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              {/* Rendered empty first so the later text is announced */}
+              <div
+                className="chat-interface__loading-status"
+                role="status"
+                aria-live="polite"
+              >
+                {slowStatus}
+              </div>
             </div>
           </div>
         )}

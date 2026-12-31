@@ -221,4 +221,54 @@ test.describe('chat', () => {
     await expect(alert).toContainText(errorText);
     await expect(input).toHaveValue(FILTER_PASSING_MESSAGE);
   });
+
+  test('a request that never answers shows status text, then times out', async ({
+    page,
+  }) => {
+    const errorText = 'Failed to send message. Please try again.';
+    const stillWorking = 'Still working on your answer...';
+    const takingLonger =
+      "This is taking longer than usual, but I'm still working on it.";
+
+    // Never fulfilled: the request stays open until the page aborts it.
+    await page.route('**/api/chat', () => {});
+    await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
+    await page.goto('/');
+
+    const input = page.getByRole('textbox', { name: 'Message input' });
+    await expect(input).toBeVisible({ timeout: 15_000 });
+    await input.fill(FILTER_PASSING_MESSAGE);
+    // Freeze page time so only runFor() moves it.
+    await page.clock.pauseAt(new Date('2026-01-01T01:00:00Z'));
+    await page.getByRole('button', { name: 'Send message' }).click();
+
+    const status = page.locator('.chat-interface__loading').getByRole('status');
+    await expect(status).toHaveText('');
+    await page.clock.runFor(7_999);
+    await expect(status).toHaveText('');
+    await page.clock.runFor(1);
+    await expect(status).toHaveText(stillWorking);
+    await page.clock.runFor(16_999);
+    await expect(status).toHaveText(stillWorking);
+    await page.clock.runFor(1);
+    await expect(status).toHaveText(takingLonger);
+
+    const alert = page.getByRole('alert').filter({ hasText: errorText });
+    await page.clock.runFor(64_999);
+    await expect(status).toHaveText(takingLonger);
+    await expect(alert).toHaveCount(0);
+    await page.clock.runFor(1);
+    await expect(alert).toBeVisible();
+    await expect(alert.getByRole('button', { name: 'Retry' })).toBeVisible();
+    await expect(input).toHaveValue(FILTER_PASSING_MESSAGE);
+    await expect(
+      page
+        .getByRole('article', { name: 'Your message' })
+        .filter({ hasText: FILTER_PASSING_MESSAGE }),
+    ).toHaveCount(0);
+
+    // A retry starts again with no status text.
+    await alert.getByRole('button', { name: 'Retry' }).click();
+    await expect(status).toHaveText('');
+  });
 });

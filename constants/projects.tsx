@@ -4,14 +4,14 @@ export const projects = [
   {
     title: "NL-to-SQL Analytics Proof of Concept",
     description:
-      "Proof of concept that lets business users ask questions about sales data in plain English and get back a table, a short answer and a chart. Python and FastAPI back end, Vanna agent framework, ClickHouse, Claude models and a React chat panel. Includes SQL checks before each query, error recovery, a model router that moves to a stronger model after an error, and a 103-question benchmark.",
+      "Proof of concept that lets business users ask questions about sales data in plain English and get back a table, a short answer and a chart. Python and FastAPI back end, Vanna agent framework, ClickHouse, Claude models and a React chat panel. Includes SQL checks before each query, error recovery, and a model router that moves to a stronger model after an error.",
     image: "/images/projects/placeholder.png",
     stack: [stack.react, stack.typescript],
   },
   {
     title: "AI Recruiting Assistant & Portfolio Website",
     description:
-      "Modern portfolio site built with Next.js, TypeScript, and Tailwind CSS. Features responsive design, smooth animations, and integrated AI assistant. Added an AI chat assistant with multi-provider LLM architecture (Google Gemini, Anthropic Claude, OpenAI). Features intelligent fallback, cost optimization, and WCAG compliance. Built with Next.js, TypeScript, and serverless architecture.",
+      "Modern portfolio site built with Next.js, TypeScript, and Tailwind CSS. Features responsive design, smooth animations, and integrated AI assistant. Added an AI chat assistant with multi-provider LLM architecture (Google Gemini, DeepSeek, Anthropic Claude). Features intelligent fallback, cost optimization, and WCAG compliance. Built with Next.js, TypeScript, and serverless architecture.",
     image: "/images/projects/placeholder.png",
     stack: [stack.nextjs, stack.typescript, stack.react, stack.tailwindcss],
     link: "https://portfolio-react-ts-mocha.vercel.app/",
