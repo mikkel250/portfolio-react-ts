@@ -5,7 +5,7 @@
 
 ## Overview
 
-Software Engineer with 6+ years of hands-on experience shipping production-ready features across diverse technology stacks, from React/TypeScript at startups to Angular at Google scale to ASP.NET at cultural institutions. Proven track record of rapidly adapting to new technologies, optimizing performance by 18%-25%, and delivering user-facing features that drive measurable business impact.
+Software Engineer with about six years of hands-on experience shipping production-ready features across diverse technology stacks, from React/TypeScript at startups to Angular at Google scale to ASP.NET at cultural institutions. Proven track record of rapidly adapting to new technologies, optimizing performance by 18%-25%, and delivering user-facing features that drive measurable business impact.
 
 ## ✅ FACT-CHECK GUIDE (For AI Responses)
 
@@ -29,6 +29,7 @@ Software Engineer with 6+ years of hands-on experience shipping production-ready
 - Revenue impact (unless specifically stated above)
 - "Led teams of X engineers" (trained teams, but no formal lead role)
 - Zero or no downtime at Kul or SFMOMA
+- For the analytics project: that every answer was correct, that the client confirmed the reference answers, that it reached real users or production, or that a question set or benchmark proves accuracy
 
 ---
 ## Software Engineer - Freelance 
@@ -44,7 +45,7 @@ After shipping the AI Recruiting Assistant (portfolio chat), a profitable bootst
 -	Built its schema and prompt layer for two organizations (each routed to its own database), checks that run before each query, error recovery, a chart tool with 10 chart types, usage logging, the chat panel, and the server-side proxy and role permissions in the client's app. Vanna supplied the agent loop and chat endpoints. Of 48 development questions that hit a SQL error, 37 ended with a query that ran.
 -	Built a multi-tier model router that starts on the cheapest model and moves to a stronger model after an error. Estimated model cost was about 73% lower than running everything on Opus, based on 1,685 logged development calls.
 -	Evaluated 15+ open-source and commercial models on SQL quality, instruction following, latency and hosting, and recommended managed APIs over self-hosting.
--	Built a 103-question benchmark and about 90 SQL accuracy cases in Pytest, then compared results by hand with known-good queries. Every one he checked matched.
+-	The client's team had no questions with validated answers, so he reviewed the strongest model's SQL and used those answers as the reference for cheaper models. Automated Pytest cases checked that queries ran and used the right table and columns, which isn't the same as checking that answers were right. He also fixed queries that ran but misled, such as comparing a partial month with a full one: proper handling of incomplete dates rose from 30% to 97% of queries after a prompt change.
 -	Built a separate AI resume assistant with multi-provider fallback (Gemini, Claude, OpenAI) and LangSmith observability for production monitoring and output comparison. Deployed to production on Vercel.
 
 ### Technologies and Skills
@@ -54,7 +55,7 @@ Python (FastAPI), TypeScript, JavaScript, React, React Router, Vanna, Anthropic,
 The analytics proof of concept was delivered on scope and on contract, with a documented architecture for the client's engineering team.
 
 ### Technical Challenges & Solutions
-For the analytics proof of concept, a query that runs can still return the wrong answer, so after the automated tests he compared results by hand with known-good queries, and every one he checked matched.
+For the analytics proof of concept, a query that runs can still return the wrong answer. The client's team had no questions with validated answers. So Mikkel ran the questions on the strongest model, reviewed its SQL and used those answers as the reference for cheaper models. Automated Pytest cases checked that queries ran and used the right table and columns, which isn't the same as checking that answers were right. He also fixed queries that ran but misled, such as comparing a partial month with a full one. Proper handling of incomplete dates rose from 30% to 97% of queries after a prompt change.
 Designed a multi-agent orchestration workflow that routes work across models based on task type, cost, and capability fit — specifically to compensate for where frontier coding agents fail. For example, most agents skip proper codebase orientation before starting large tasks. Built a dedicated agent using Gemini's 1M context window to scan first and hand structured findings downstream. Every implementation step also runs through a reviewer subagent that surfaces areas needing human attention — downstream dependencies, affected modules, edge cases — so his review effort goes where it's actually needed. 
 
 ---
@@ -207,14 +208,14 @@ Early-stage startup in the health and beauty space exploring multiple business m
 
 - **Led Complete Rebrand Migration:** Executed full platform rebrand from in 3 weeks with only a few minutes of downtime at cutover. Migrated inventory, customer data, and order history while updating all visual assets and copy.
 
-- **Built Data Visualization System:** Developed customer rewards dashboard using React with c3.js, d3.js, and Three.js for engaging data visualizations.
+- **Built Data Visualization System:** Developed customer rewards dashboard using JavaScript with c3.js, d3.js, and Three.js for engaging data visualizations.
 
 - **Optimized for Conversion:** Reduced page load time by 18% through aggressive optimization including deferral, code-splitting, tree-shaking, and lazy loading.
 
 - **Startup Agility:** Successfully navigated 4 major pivots in business model, rapidly prototyping new features including subscription service, loyalty program, and B2B portal. Each pivot delivered within 2-3 week sprints, demonstrating exceptional adaptability.
 
 ### Technologies & Skills
-Shopify Hydrogen, React 16, JavaScript ES6+, SCSS, Liquid, Three.js, d3.js, c3.js, Git, Bitbucket, ThemeKit, webpack
+Shopify, Liquid, HTML, SCSS, JavaScript ES6+, Three.js, d3.js, c3.js, Git, Bitbucket, ThemeKit, webpack
 
 ### Business Impact
 
@@ -247,7 +248,7 @@ This diverse background gives me a unique perspective on how software impacts bu
 
 - **Full-Stack:** Comfortable across the stack with Python, Node.js, ASP.NET, Next.js, and various databases. Can own features end-to-end and understand backend constraints when designing front end solutions.
 
-- **AI/ML:** Early adopter integrating LLMs and generative AI into applications. Experience with prompt engineering, MCP orchestration, and practical ML applications in production (this AI agent you are speaking to is an example). Also built an NL-to-SQL analytics proof of concept on contract, as sole engineer, which ran on a staging server. Designed a multi-agent orchestration workflow that routes work across models based on task type, cost, and capability fit — specifically to compensate for where frontier coding agents fail. For the analytics proof of concept, evaluated 15+ open-source and commercial LLMs and built a 103-question benchmark and about 90 SQL accuracy cases.
+- **AI/ML:** Early adopter integrating LLMs and generative AI into applications. Experience with prompt engineering, MCP orchestration, and practical ML applications in production (this AI agent you are speaking to is an example). Also built an NL-to-SQL analytics proof of concept on contract, as sole engineer, which ran on a staging server. Designed a multi-agent orchestration workflow that routes work across models based on task type, cost, and capability fit — specifically to compensate for where frontier coding agents fail. For the analytics proof of concept, evaluated 15+ open-source and commercial LLMs.
 
 - **DevOps/Infrastructure:** Established CI/CD pipelines at multiple companies, comfortable with AWS, Azure, Docker, and Kubernetes. Focus on developer experience and deployment automation.
 

@@ -351,7 +351,7 @@ reviews:
         - Do not proxy LangSmith through a public route. That was
           `/api/test-langsmith` and it stays deleted.
 
-    - path: "{lib/github.ts,app/page.tsx,app/contributions/page.tsx,app/about/**,app/events/**,app/portfolio/**,app/projects/**,components/**}"
+    - path: "{lib/github.ts,app/page.tsx,app/contributions/page.tsx,app/about/**,app/portfolio/**,app/projects/**,components/**}"
       instructions: |-
         Marketing pages are public Server Components unless they need
         state, effects, or browser APIs. `'use client'` is already on the
@@ -365,7 +365,7 @@ reviews:
         the visitor.
 
         Do not add auth walls to `/`, `/about`, `/projects`, `/portfolio`,
-        `/contributions`, or `/events`.
+        or `/contributions`.
         Do not widen `images.domains` in `next.config.mjs` into an open
         proxy. Existing hosts are `api.microlink.io` and
         `avatars.githubusercontent.com`.

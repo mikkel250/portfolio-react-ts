@@ -1,10 +1,17 @@
 export const timeline = [
   {
+    year: 2026,
+    points: [
+      "Delivered a natural-language-to-SQL analytics proof of concept for a startup, as the only engineer",
+    ],
+  },
+  {
     year: 2025,
     points: [
-      "Continuing full-stack development at SFMOMA with focus on ticketing platform enhancements",
-      "Maintaining ADA/ARIA accessibility standards across entire platform",
-      "Supporting infrastructure upgrades and CRM migrations with minimal disruption",
+      "Left SFMOMA in May 2025 for independent and contract work",
+      "Continued full-stack development at SFMOMA with focus on ticketing platform enhancements",
+      "Maintained ADA/ARIA accessibility standards across entire platform",
+      "Supported infrastructure upgrades and CRM migrations with minimal disruption",
     ],
   },
   {
@@ -21,7 +28,7 @@ export const timeline = [
     points: [
       "Started as Software Engineer - Full Stack at San Francisco Museum of Modern Art",
       "Completed contract work at Intrinsic (Alphabet/Google X) as UI/UX Developer",
-      "Built modular UI components using Material UI, Angular.js, and TypeScript for enterprise workflow tools",
+      "Built modular UI components using Material UI, Angular, and TypeScript for enterprise workflow tools",
       "Integrated with Google's proprietary monorepo build pipeline (Piper/Bazel, Kubernetes)",
       "Delivered end-to-end features through code reviews and Agile sprint planning",
     ],
@@ -50,7 +57,7 @@ export const timeline = [
     year: 2020,
     points: [
       "Joined Kul Inc. as second technical hire, owned entire Shopify storefront",
-      "Built Shopify eCommerce site using React, TailwindCSS, SCSS, and Liquid",
+      "Built the Shopify storefront with Liquid, HTML, SCSS and JavaScript",
       "Led full rebranding and migration from Kul to QUL over 3 weeks with only a few minutes of downtime at cutover",
       "Built front end for rewards system with data visualization (c3.js, d3.js, Three.js)",
       "Installed and configured Shopify apps for advertising, reviews, and lead generation",

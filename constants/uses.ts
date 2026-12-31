@@ -2,12 +2,12 @@ export const uses = [
   {
     name: "React, Next.js, React Router v7 & TypeScript",
     description:
-      "My go-to stack for frontend development. Used React across 3 professional roles (~3 years), TypeScript in 100k+ line production codebases. Next.js used professionally for React project scaffolding and currently in portfolio. React for UI components, Next.js with app router for server-side rendering, routing, API routes, and deployment. TypeScript provides type safety across codebases and better developer experience.",
+      "My go-to stack for frontend development. React used professionally since 2021: Dental Game Plan, Jefferson Health and a contract analytics project. TypeScript in 100k+ line production codebases. Next.js used professionally for React project scaffolding and currently in portfolio. React for UI components, Next.js with app router for server-side rendering, routing, API routes, and deployment. TypeScript provides type safety across codebases and better developer experience.",
   },
   {
     name: "JavaScript & HTML5/CSS3/SCSS",
     description:
-      "Core web technologies used in every professional role over 6+ years. JavaScript (ES6+), semantic HTML5, modern CSS3 (flexbox, grid, animations), SCSS with BEM methodology. Responsive design expertise with mobile-first approach in every professional project.",
+      "Core web technologies used in every professional role for about six years. JavaScript (ES6+), semantic HTML5, modern CSS3 (flexbox, grid, animations), SCSS with BEM methodology. Responsive design expertise with mobile-first approach in every professional project.",
   },
   {
     name: "Angular",
@@ -52,12 +52,12 @@ export const uses = [
   {
     name: "Python & FastAPI",
     description:
-      "Back end for a contract NL-to-SQL analytics proof of concept, with Pytest for the benchmark and SQL accuracy cases.",
+      "Back end for a contract NL-to-SQL analytics proof of concept, with automated tests in Pytest.",
   },
   {
     name: "Coding Agents: Cursor & Pi",
     description:
-      "Used daily. Custom Cursor commands send routine tasks to a cheap model and hard ones to a stronger one, with tests first and my sign-off on anything difficult.",
+      "Used daily. I designed a multi-agent workflow on Pi, an open-source tool, that picks a model for each task by difficulty and risk. Most code changes include tests, and models from different labs review each other's work.",
   },
   {
     name: "Vercel",
@@ -82,7 +82,7 @@ export const uses = [
   {
     name: "Git & GitHub",
     description:
-      "Version control used in every professional role over 6+ years. Advanced Git workflows, branching strategies, and PR reviews. Modernized development workflows for multiple teams. Also experienced with GitLab, Bitbucket, and Google Piper (Intrinsic/Google).",
+      "Version control used in every professional role for about six years. Advanced Git workflows, branching strategies, and PR reviews. Modernized development workflows for multiple teams. Also experienced with GitLab, Bitbucket, and Google Piper (Intrinsic/Google).",
   },
   {
     name: "CI/CD & DevOps",
@@ -97,7 +97,7 @@ export const uses = [
   {
     name: "Performance Optimization",
     description:
-      "Achieved 18-25% performance improvements across multiple professional projects. Expertise in code splitting, lazy loading, bundle optimization, and Core Web Vitals. Real-time performance experience handling 10K+ updates/second at Intrinsic.",
+      "Achieved 18-25% performance improvements across multiple professional projects. Expertise in code splitting, lazy loading, bundle optimization, and Core Web Vitals.",
   },
   {
     name: "Accessibility (WCAG 2.1 AA)",

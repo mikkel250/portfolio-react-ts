@@ -79,7 +79,6 @@ app/                       — Next.js App Router pages and API routes
     chat/route.ts          — Main chat endpoint (POST)
   about/                   — About page
   contributions/           — GitHub contributions page
-  events/                  — Events page
   portfolio/               — Portfolio page
   projects/                — Projects page
 components/                — React UI (ChatWidget, ChatInterface, Navbar, etc.)
