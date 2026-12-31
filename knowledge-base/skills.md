@@ -124,7 +124,7 @@ Software engineer with 6+ years of professional experience across diverse techno
 
 ### CI/CD & Deployment
 - **CI/CD Design:** Built pipelines from scratch, automated workflows
-- **Deployment Automation:** Zero-downtime deployments, staging environments
+- **Deployment Automation:** Automated deployments, staging environments
 
 ### Cloud Platforms
 - **AWS:** EC2, S3, CloudFront, Lambda (serverless), cloud infrastructure
@@ -352,7 +352,7 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 - Hired to build Magento store, company switched to Shopify before start date
 - Learned entire Shopify ecosystem from scratch (Liquid, theme architecture, APIs)
 - Owned entire customer-facing platform through 4 business model pivots
-- Delivered rebrand migration in 3 weeks with zero downtime
+- Delivered rebrand migration in 3 weeks with only a few minutes of downtime at cutover
 
 **Shopify Advanced (Jefferson Health, 2021-2023):**
 - Built on initial Shopify knowledge to master advanced features

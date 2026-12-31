@@ -117,7 +117,7 @@ export const workExperience: WorkExperienceEntry[] = [
     endDate: "2021-03-01",
     description: [
       "Second technical hire; owned entire Shopify storefront (Hydrogen/React, Liquid, JS) while company explored multiple revenue models",
-      "Led a full rebranding and migration over 3 weeks, with zero downtime, during a strategic pivot",
+      "Led a full rebranding and migration over 3 weeks, with only a few minutes of downtime at cutover, during a strategic pivot",
       "Built front end for rewards system with data visualization and charts (c3.js, d3.js, Three.js)",
       "Experienced startup reality: rapid experimentation, trying multiple business models, competing priorities and rapid strategy shifts",
       "Optimized performance of the storefront, cutting load times by ~18% (code-splitting, lazy loading, deferral)",

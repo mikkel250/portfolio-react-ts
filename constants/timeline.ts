@@ -51,7 +51,7 @@ export const timeline = [
     points: [
       "Joined Kul Inc. as second technical hire, owned entire Shopify storefront",
       "Built Shopify eCommerce site using React, TailwindCSS, SCSS, and Liquid",
-      "Led full rebranding and migration from Kul to QUL over 3 weeks with zero downtime",
+      "Led full rebranding and migration from Kul to QUL over 3 weeks with only a few minutes of downtime at cutover",
       "Built front end for rewards system with data visualization (c3.js, d3.js, Three.js)",
       "Installed and configured Shopify apps for advertising, reviews, and lead generation",
     ],

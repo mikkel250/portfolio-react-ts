@@ -28,6 +28,7 @@ Software Engineer with 6+ years of hands-on experience shipping production-ready
 - Budget amounts (not documented)
 - Revenue impact (unless specifically stated above)
 - "Led teams of X engineers" (trained teams, but no formal lead role)
+- Zero or no downtime at Kul or SFMOMA
 
 ---
 ## Software Engineer - Freelance 
@@ -77,7 +78,7 @@ SFMOMA, one of the largest modern art museums in the US, needed to modernize the
 
 - **Enhanced Interactive Gallery Visualization Tool:** Took initiative beyond primary responsibilities to revive dormant 3D museum model sitting unused on AWS EC2. Partnered with Senior Technical Program Manager to augment model with gallery restriction overlays, implementing text annotations and color-coding system in collaboration with legal and exhibition design teams. Transformed forgotten asset into practical planning tool, eliminating need to search document archives for space constraints.
 
-- **Managed Critical System Upgrades:** Oversaw all front end preparation and post-upgrade QA for .NET Core migration and Tessitura platform upgrade, ensuring zero-downtime deployment for system processing millions in annual transactions.
+- **Managed Critical System Upgrades:** Oversaw all front end preparation and post-upgrade QA for .NET Core migration and Tessitura platform upgrade, with minimal downtime for a system processing millions in annual transactions.
 
 ### Technologies & Skills
 ASP.NET Core, Razor Pages, JavaScript ES6+, HTML5, SCSS, Tessitura CRM API, Jest, Axe DevTools, Azure DevOps, Git, Jira, Bitbucket, Gulp, Node.js, NPM, JQuery
@@ -87,7 +88,7 @@ Expanded museum accessibility to visitors with disabilities through WCAG 2.1 AA 
 
 ### Technical Challenges & Solutions
 **Challenge:** Inherited legacy system, with 400+ item backlog, while simultaneously managing critical upgrades (.NET/Tessitura migration, payment provider transition). Tessitura backend - designed for performing arts venues - required constant adaptation for museum use cases, handling ticketing, CRM, donations, and memberships through one tightly-coupled system.
-**Solution:** Balanced sprint work between backlog reduction and strategic improvements. Learned Tessitura's niche architecture to work effectively within its constraints. Prioritized high-impact items while maintaining system stability during major transitions. Successfully completed payment provider migration and .NET/Tessitura upgrade without service interruption despite system complexity.
+**Solution:** Balanced sprint work between backlog reduction and strategic improvements. Learned Tessitura's niche architecture to work effectively within its constraints. Prioritized high-impact items while maintaining system stability during major transitions. Successfully completed payment provider migration and .NET/Tessitura upgrade with minimal downtime despite system complexity.
 
 ---
 
@@ -204,7 +205,7 @@ Early-stage startup in the health and beauty space exploring multiple business m
 
 ### Key Accomplishments
 
-- **Led Complete Rebrand Migration:** Executed full platform rebrand from in 3 weeks with zero downtime. Migrated inventory, customer data, and order history while updating all visual assets and copy.
+- **Led Complete Rebrand Migration:** Executed full platform rebrand from in 3 weeks with only a few minutes of downtime at cutover. Migrated inventory, customer data, and order history while updating all visual assets and copy.
 
 - **Built Data Visualization System:** Developed customer rewards dashboard using React with c3.js, d3.js, and Three.js for engaging data visualizations.
 
@@ -217,7 +218,7 @@ Shopify Hydrogen, React 16, JavaScript ES6+, SCSS, Liquid, Three.js, d3.js, c3.j
 
 ### Business Impact
 
-Enabled company to rapidly test multiple business models through fast 2-3 week development cycles for each major pivot. Rebrand migration executed with zero downtime during critical transition period. Performance optimization (18% load time reduction) and flexible platform architecture supported business exploration across subscription service, loyalty program, and B2B portal strategies. Demonstrated ability to deliver high-quality technical work in fast-paced, high-ambiguity startup environment.
+Enabled company to rapidly test multiple business models through fast 2-3 week development cycles for each major pivot. Rebrand migration executed with only a few minutes of downtime at cutover during critical transition period. Performance optimization (18% load time reduction) and flexible platform architecture supported business exploration across subscription service, loyalty program, and B2B portal strategies. Demonstrated ability to deliver high-quality technical work in fast-paced, high-ambiguity startup environment.
 
 ### Technical Challenges & Solutions
 **Challenge:** Delivering 4 major business model pivots in under a year while maintaining code quality and avoiding technical debt from rushed implementations.
