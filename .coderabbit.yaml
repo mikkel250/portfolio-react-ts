@@ -162,7 +162,8 @@ reviews:
 
         SECURITY
         Never hardcode or log `GOOGLE_API_KEY`, `DEEPSEEK_API_KEY`,
-        `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `LANGSMITH_API_KEY`,
+        `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`,
+        `LANGSMITH_API_KEY`,
         `LANGFUSE_SECRET_KEY`, `LANGFUSE_PUBLIC_KEY`, or
         `GITHUB_PERSONAL_ACCESS_TOKEN`. Recruiter pastes and chat text are
         career PII — do not add them to client-visible error strings.
@@ -236,7 +237,8 @@ reviews:
         LLM client.
 
         PROVIDERS
-        - `detectProvider`: `gemini-*` → Google (`@google/genai`),
+        - `detectProvider`: an `openrouter/` prefix → OpenRouter (checked
+          first), `gemini-*` → Google (`@google/genai`),
           `deepseek-*` → DeepSeek (`openai` SDK with the DeepSeek base URL),
           `claude-*` → Anthropic, else OpenAI.
         - When `AI_MODEL_FALLBACKS` is unset, the extra hops are DeepSeek,

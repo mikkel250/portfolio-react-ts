@@ -13,6 +13,13 @@ describe('detectProvider', () => {
     expect(detectProvider('deepseek-v4-pro')).toBe('deepseek');
     expect(detectProvider('gpt-4o-mini')).toBe('openai');
   });
+
+  it('lets the openrouter/ prefix win over names inside the model id', () => {
+    expect(detectProvider('openrouter/anthropic/claude-test')).toBe('openrouter');
+    expect(detectProvider('openrouter/google/gemini-test')).toBe('openrouter');
+    expect(detectProvider('openrouter/deepseek/deepseek-test')).toBe('openrouter');
+    expect(detectProvider(' openrouter/qwen/test')).toBe('openrouter');
+  });
 });
 
 const allProviderKeys = {
@@ -50,6 +57,21 @@ describe('buildFallbackChain', () => {
 
     expect(chain.map((e) => e.provider)).not.toContain('deepseek');
     expect(chain).toHaveLength(2);
+  });
+
+  it('includes OpenRouter only when OPENROUTER_API_KEY is set', () => {
+    const env = {
+      DEEPSEEK_API_KEY: 'sk-test',
+      AI_MODEL_FALLBACKS: '["openrouter/qwen/test"]',
+    } as unknown as NodeJS.ProcessEnv;
+    const providers = (e: NodeJS.ProcessEnv) =>
+      buildFallbackChain('deepseek-flash', e).map((entry) => entry.provider);
+
+    expect(providers(env)).toEqual(['deepseek']);
+    expect(providers({ ...env, OPENROUTER_API_KEY: 'sk-or-test' })).toEqual([
+      'deepseek',
+      'openrouter',
+    ]);
   });
 
   it('includes DeepSeek when DEEPSEEK_API_KEY is set', () => {

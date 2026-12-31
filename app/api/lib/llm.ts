@@ -10,12 +10,13 @@
 //   - OpenAI GPT     (via openai SDK)           — Fallback
 //   - Anthropic Claude (via @anthropic-ai/sdk)  — Fallback
 //   - DeepSeek       (via OpenAI-compatible API)— Fallback
+//   - OpenRouter     (via OpenAI-compatible API)— Any `openrouter/<company>/<model>`
 //
 // Architecture:
 //   chat(messages, systemPrompt, options)
 //     ├── buildFallbackChain(primaryModel)
 //     ├── for each provider in chain:
-//     │   ├── callProviderWithTimeout() → callGoogle/callOpenAI/callAnthropic/callDeepseek
+//     │   ├── callProviderWithTimeout() → callGoogle/callOpenAI/callAnthropic/callDeepseek/callOpenRouter
 //     │   ├── traceLLMCall() → LangSmith (fire-and-forget) + Langfuse (await + flush)
 //     │   ├── on success: logUsage(), return ChatResponse
 //     │   └── on failure: if isRetryableError → continue, else throw
@@ -40,6 +41,7 @@ import { traceLLMCall as traceLLMCallLangFuse } from './langfuse';
 import {
   buildFallbackChain,
   isRetryableError,
+  OPENROUTER_PREFIX,
   ProviderTimeoutError,
   type Provider,
 } from './llm-fallback-chain';
@@ -122,6 +124,7 @@ let openai: OpenAI | null = null;
 let anthropic: Anthropic | null = null;
 let google: GoogleGenAI | null = null;
 let deepseek: OpenAI | null = null;
+let openrouter: OpenAI | null = null;
 
 function getOpenAI(): OpenAI {
   if (!openai) {
@@ -158,6 +161,16 @@ function getDeepSeek(): OpenAI {
     });
   }
   return deepseek;
+}
+
+function getOpenRouter(): OpenAI {
+  if (!openrouter) {
+    openrouter = new OpenAI({
+      baseURL: 'https://openrouter.ai/api/v1',
+      apiKey: process.env.OPENROUTER_API_KEY,
+    });
+  }
+  return openrouter;
 }
 
 async function callOpenAI(
@@ -292,6 +305,52 @@ async function callDeepseek(
 
   return {
     content: message.content || '',
+    usage: {
+      promptTokens: response.usage?.prompt_tokens || 0,
+      completionTokens: response.usage?.completion_tokens || 0,
+      totalTokens: response.usage?.total_tokens || 0,
+    },
+    model: response.model,
+    finishReason: choice.finish_reason,
+  };
+}
+
+async function callOpenRouter(
+  messages: ChatMessage[],
+  systemPrompt: string,
+  options: ChatOptions & { model: string },
+  signal: AbortSignal
+): Promise<ChatResponse> {
+  const { maxTokens: defaultMaxTokens, temperature: defaultTemperature } = getLLMConfig();
+  const { temperature = defaultTemperature, maxTokens = defaultMaxTokens } = options;
+
+  const response = await getOpenRouter().chat.completions.create(
+    {
+      model: options.model.trim().slice(OPENROUTER_PREFIX.length),
+      messages: [
+        { role: 'system', content: systemPrompt },
+        // Drop client system roles so they cannot sit beside the server prompt.
+        ...messages
+          .filter((msg) => msg.role !== 'system')
+          .map(({ role, content }) => ({ role, content })),
+      ],
+      temperature,
+      max_tokens: maxTokens,
+    },
+    { signal }
+  );
+
+  // OpenRouter can return HTTP 200 with an error body and no choices, or a
+  // reply with no text. Throw so chat() moves to the next provider.
+  const choice = response.choices?.[0];
+  const content = choice?.message?.content;
+  if (!content) {
+    const upstream = (response as { error?: { message?: string } }).error?.message;
+    throw new Error(`No response from OpenRouter${upstream ? `: ${upstream}` : ''}`);
+  }
+
+  return {
+    content,
     usage: {
       promptTokens: response.usage?.prompt_tokens || 0,
       completionTokens: response.usage?.completion_tokens || 0,
@@ -581,9 +640,9 @@ async function callProviderWithTimeout(
 // Helper function to call the appropriate provider
 async function callProvider(
   provider: Provider,
-  messages: Omit<ChatMessage, 'role'>[] | ChatMessage[],
+  messages: ChatMessage[],
   systemPrompt: string,
-  options: ChatOptions,
+  options: ChatOptions & { model: string },
   signal: AbortSignal
 ): Promise<ChatResponse> {
   switch (provider) {
@@ -595,6 +654,8 @@ async function callProvider(
       return await callGoogle(messages, systemPrompt, options, signal);
     case 'deepseek':
       return await callDeepseek(messages, systemPrompt, options, signal);
+    case 'openrouter':
+      return await callOpenRouter(messages, systemPrompt, options, signal);
     default:
       throw new Error(`Unknown provider: ${provider}`);
   }
