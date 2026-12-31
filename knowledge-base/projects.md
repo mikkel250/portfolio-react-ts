@@ -35,37 +35,36 @@ Next.js 15, React 18, TypeScript 5, Next.js API Routes (Node.js runtime), multip
 - **Modern UI with Aceternity:** Professional, polished interface using Framer Motion animations
 
 ### Business Impact
-Demonstrates full-stack + AI integration capabilities to potential employers while providing a unique differentiator in a competitive job market. Shows pragmatic technical decision-making through MVP strategy and cost optimization. Serves as live portfolio piece that recruiter can interact with. Directly led to paid freelance work: a client saw this assistant, recognized a similar natural-language query (NL-query) use case, and hired Mikkel to build a conversational BI platform (see NL-to-SQL Business Intelligence Analytics Platform below).
+Demonstrates full-stack + AI integration capabilities to potential employers while providing a unique differentiator in a competitive job market. Shows pragmatic technical decision-making through MVP strategy and cost optimization. Serves as live portfolio piece that recruiter can interact with. Directly led to paid freelance work: a client saw this assistant, recognized a similar natural-language query (NL-query) use case, and hired Mikkel on contract to build a natural-language analytics proof of concept (see NL-to-SQL Analytics Proof of Concept below).
 
 ---
 
-## NL-to-SQL Business Intelligence Analytics Platform
-**Type:** Paid Freelance Contract (Time-based MVP)  
-**Status:** Shipped MVP (sole engineer)  
-**Links:** [Live Demo](https://app.budflow.com/)
+## NL-to-SQL Analytics Proof of Concept
+**Type:** Paid Contract  
+**Status:** Proof of concept, delivered on scope and on contract; ran on a staging server
 
 ### Description
-Time-based contract to deliver a working MVP similar in spirit to the AI Recruiting Assistant: executives at a client's customer companies needed to query business intelligence data in plain English and get validated, SQL-backed answers. The client was a profitable bootstrapped stealth startup (real revenue, real users, no VC). Mikkel shipped the full conversational BI platform end-to-end as the sole engineer — Python/FastAPI backend, Remix/React/TypeScript frontend, ClickHouse analytics, PostgreSQL, RAG (ChromaDB) for schema memory, Vanna for the NL-to-SQL layer, LLM tier routing for cost/latency, automatic SQL error recovery, schema-aware validation, multi-tenant architecture, and Docker on Vercel.
+A proof of concept Mikkel built as sole engineer, on contract, for a profitable, bootstrapped startup. A business user asks a question about sales data in plain English and gets a table, a short written answer and, on request, a chart. It ran on a staging server, inside the client's existing React Router app.
 
 ### Technologies
-Python, FastAPI, React, TypeScript, Remix, ClickHouse, PostgreSQL, ChromaDB (RAG), Vanna (NL-to-SQL), Anthropic and other managed LLM APIs, open-source model evaluation (Ollama, SGLang, vLLM, etc.), Pytest, Docker, Vercel
+Python, FastAPI, Vanna (an open-source agent framework), ClickHouse, Claude models, React, TypeScript, Pytest
 
-### Key Features
-- Natural-language querying of BI data with validated SQL-backed answers for non-technical executives
-- Real-time SQL error detection and correction plus schema-aware validation for LLM-generated queries
-- Execution feedback loops to iterate on output quality
-- RAG over schema/context (ChromaDB) so the model stays grounded in the real warehouse
-- LLM tier routing and complexity/error-driven escalation for cost and latency
-- Multi-tenant architecture
-- Pytest evaluation harness for LLM-generated ClickHouse SQL: pre-execution syntax validation, structured checks (execution success, schema/tenant constraints, returned data), and benchmark-style runs across dozens of parametrized NL→SQL cases with optional multi-model comparison
+### What Mikkel Built
+Vanna supplied the agent loop and chat endpoints. Mikkel built:
+- The schema and prompt layer that maps business terms to ClickHouse SQL, for two organizations, each routed to its own database. The schema reaches the model through the prompt.
+- Checks that run before each query (ClickHouse EXPLAIN, row limits, automatic syntax repair), with read-only execution
+- Error recovery: a failed query goes back to the model with the error and a hint
+- A multi-tier model router that starts on the cheapest model and moves to a stronger model after an error
+- A chart tool with 10 chart types
+- Usage logging
+- The tests and benchmark
+- The chat panel, plus the authenticated server-side proxy and role permissions in the client's app
 
-### Technical Highlights
-- **Model evaluation at depth:** Evaluated 15–20 open-source and commercial models on SQL quality, instruction following, tool-use reliability, latency, and hosting tradeoffs (hosted and self-hosted stacks including Anthropic, Ollama, SGLang, vLLM). Recommended managed APIs over self-hosting after cost/ops analysis showed production-viable OSS would need substantial GPU and infra.
-- **Production reliability focus:** Schema-aware validation, automatic error recovery, and execution feedback — not just prompt-and-hope SQL generation.
-- **Sole-engineer delivery:** Designed, built, and shipped the full stack under a time-based MVP contract.
-
-### Business Impact
-Enabled client executives (and their customers' executives) to get trustworthy BI answers in plain English without writing SQL. Validated that the recruiting-assistant pattern (conversational AI over a structured knowledge/data domain) transfers to production analytics for a revenue-generating startup.
+### Results
+- **Model cost:** Estimated at about 73% lower than running everything on Opus, based on 1,685 logged development calls. About 12% of those calls ran above the cheapest tier.
+- **Error recovery:** Of 48 development questions that hit a SQL error, 37 ended with a query that ran.
+- **Accuracy checks:** 103-question benchmark and about 90 SQL accuracy cases. After the automated tests, Mikkel compared results by hand with known-good queries, and every one he checked matched.
+- **Model evaluation:** Evaluated 15+ open-source and commercial models on SQL quality, instruction following, latency and hosting, and recommended managed APIs over self-hosting.
 
 ---
 
@@ -287,7 +286,7 @@ Demonstrates frontend fundamentals without frameworks. Shows understanding of DO
 
 **AI & ML:**
 - AI Recruiting Assistant (LLM integration, production application)
-- NL-to-SQL Business Intelligence Analytics Platform (paid freelance MVP: FastAPI, ClickHouse, RAG, eval harness)
+- NL-to-SQL Analytics Proof of Concept (paid contract: Python, FastAPI, Vanna, ClickHouse, Claude models, React)
 - Face Recognition (ML API integration)
 - Early MCP adopter: Using Model Context Protocol servers for AI workflow orchestration and task management in development environments
 

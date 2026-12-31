@@ -1,19 +1,19 @@
 # Technical Skills & Expertise
 
-**Last Updated:** October 28, 2025  
+**Last Updated:** December 30, 2026  
 **Version:** 2.0
 
 ## ❌ NEVER SAY (Critical - Prevent Hallucinations)
 
 - "Mikkel has extensive Kubernetes experience" → Limited exposure at Google/Intrinsic only, not deep expertise
-- "He has 10+ years of software engineering experience" → INCORRECT! 5+ years as software engineer (May 2020 - October 2025), plus ~6 years in management/IT roles (2015-2020) in a DIFFERENT field. Use management/IT experience for TRANSFERRABLE SKILLS (stakeholder communication, process improvement) but NEVER for technical engineering experience or to inflate YOE. Focus on the 5+ years of software engineering.
+- "He has 10+ years of software engineering experience" → INCORRECT! 6+ years as software engineer (May 2020 - present), plus ~6 years in management/IT roles (2015-2020) in a DIFFERENT field. Use management/IT experience for TRANSFERRABLE SKILLS (stakeholder communication, process improvement) but NEVER for technical engineering experience or to inflate YOE. Focus on the 6+ years of software engineering.
 - "He led teams of 10+ engineers" → Leadership experience in pre-software career (management/IT roles), but NOT as formal team lead in software engineering roles; has mentored/trained teams
 - "He has deep backend expertise" → Strong full-stack with frontend focus, not backend specialist
 - "He's a DevOps engineer" → Has CI/CD and deployment skills, but not dedicated DevOps role
 
 ## Overview
 
-Software engineer with ~6 years of professional experience across diverse technology stacks. Deep expertise in frontend development (React ecosystem, Angular, ASP.NET) with strong full-stack capabilities. Recent focus on AI/LLM and Python. Track record of rapidly learning new technologies and shipping production-ready features.
+Software engineer with 6+ years of professional experience across diverse technology stacks. Deep expertise in frontend development (React ecosystem, Angular, ASP.NET) with strong full-stack capabilities. Recent focus on AI/LLM and Python. Track record of rapidly learning new technologies and shipping production-ready features.
 
 ---
 
@@ -31,7 +31,7 @@ Software engineer with ~6 years of professional experience across diverse techno
 **React Ecosystem (Primary Expertise):**
 - **React:** - Hooks, Context, component composition, performance optimization
 - **Next.js:** - App router, server components, API routes, SSG/SSR
-- **React Router:** Client-side routing, navigation
+- **React Router (including v7):** Client-side routing, navigation
 - **Redux:** State management for complex applications
 - **Hooks:** Custom hooks, useState, useEffect, useContext, performance hooks
 
@@ -76,7 +76,7 @@ Software engineer with ~6 years of professional experience across diverse techno
 - **Serverless Functions:** Vercel serverless, AWS Lambda patterns
 
 ### Databases
-- **ClickHouse:** complex queries, optimization
+- **ClickHouse:** complex queries, optimization, text-to-SQL, SQL benchmarking
 - **PostgreSQL:** Relational database design, complex queries, optimization
 - **SQL Server:** Database administration, stored procedures, data modeling
 - **Firebase:** Real-time database, authentication, cloud functions
@@ -87,7 +87,7 @@ Software engineer with ~6 years of professional experience across diverse techno
 - **Communication:** Twilio (calls, SMS, webhooks)
 - **Maps & Location:** Google Maps API, directions, geocoding
 - **Machine Learning:** Clarifai API (image recognition)
-- **AI/LLM:** Google, Anthropic, OpenAI, open source models, prompt design, context engineering, RAG, LangSmith, model/tool evaluation, ChromaDB RAG, text-to-SQL
+- **AI/LLM:** Google, Anthropic, OpenAI, open source models, prompt design, context engineering, RAG, LangSmith, Langfuse, agents, model routing, evals, text-to-SQL
 - **CRM Systems:** Tessitura CRM API (ticketing, memberships, donations)
 - **eCommerce:** Shopify APIs, Liquid templating, theme development
 
@@ -98,10 +98,13 @@ Software engineer with ~6 years of professional experience across diverse techno
 ### LLM Integration & Generative AI
 - **APIs:** Google, Anthropic, OpenAI, open source models, context engineering, model/tool evaluation
 - **Prompt Engineering:** System prompts, context injection, guardrails, few-shot examples
-- **RAG Systems:** ChromaDB RAG over schema/context, knowledge base retrieval, semantic search concepts, context management
-- **Production AI Applications:** Built AI recruiting assistant with conversational interface that is currently live in production **(Personal Project - Portfolio site)**, and independently built and delivered a full-stack analytics app using Python/FastAPI, ClickHouse, React, TypeScript, text-to-SQL, with RAG over schema/context, that uses Anthropic models. Allows non-technical users converse naturally and receive validated, SQL-backed answers.
+- **RAG Systems:** Knowledge base retrieval, semantic search concepts, context management
+- **Production AI Applications:** Built AI recruiting assistant with conversational interface that is currently live in production **(Personal Project - Portfolio site)**
+- **AI Proof of Concept (Contract):** As sole engineer, built an NL-to-SQL analytics proof of concept with Python, FastAPI, Vanna, ClickHouse, Claude models, React and TypeScript. A business user asks a question about sales data in plain English and gets a table, a short written answer and, on request, a chart. It ran on a staging server.
 - **Cost Optimization:** Model selection, rate limiting, usage monitoring
-- **Production LLM Observability:** LangSmith integration for real-time tracing, performance monitoring, and analytics
+- **Agents & Model Routing:** LLM agents, routing between cheaper and stronger models, fallback across providers
+- **Evals:** Model evaluation, SQL benchmarking
+- **Production LLM Observability:** LangSmith and Langfuse integration for real-time tracing, performance monitoring, and analytics
 
 ### Other AI/ML Experience
 - **Image Recognition:** Clarifai API integration for face detection **(Personal Project)**
@@ -131,6 +134,7 @@ Software engineer with ~6 years of professional experience across diverse techno
 - **Netlify:** Static site hosting, continuous deployment
 
 ### Containerization & Orchestration
+- **Docker:** Containerization
 - **Kubernetes:** Container orchestration (from Intrinsic/Google experience)
 
 ---
@@ -145,8 +149,10 @@ Software engineer with ~6 years of professional experience across diverse techno
 - **NPM/Yarn:** Package management, script automation
 
 ### Testing & Quality Assurance
-- **Pytetst:** Unit testing, mocking, coverage reporting, TDD, model eval harness
+- **Pytest:** Unit testing, mocking, coverage reporting, TDD, model eval harness
 - **Jest:** Unit testing, mocking, coverage reporting, test-driven development
+- **Vitest:** Unit testing (used in this portfolio site's CI)
+- **Playwright:** End-to-end browser testing (used in this portfolio site's CI)
 - **Jasmine/Karma:** Angular testing frameworks (from Intrinsic)
 - **Testing Strategy:** Established test infrastructure from scratch, set up CI/CD integration with npm test commands
 - **Axe/WAVE DevTools:** Accessibility testing and WCAG compliance validation
@@ -154,6 +160,7 @@ Software engineer with ~6 years of professional experience across diverse techno
 
 ### Development Environments
 - **VS Code, Cursor:** IDE, extensions, debugging
+- **Coding Agents:** Cursor and Pi (open source) daily. Custom Cursor commands send routine tasks to a cheap model and hard ones to a stronger one, with tests first and his sign-off on anything difficult.
 - **Chrome DevTools:** Debugging, performance profiling, network analysis
 - **Shopify CLI:** Theme development, local testing
 - **ThemeKit:** Shopify theme deployment
@@ -241,11 +248,11 @@ Software engineer with ~6 years of professional experience across diverse techno
 ### Rapid Technology Adoption
 - **Track Record:** Learned enough Angular to start shipping in ~3 weeks (Intrinsic), ASP.NET (no experience prior to SFMOMA), Jekyll (no experience prior to Dental Game Plan)
 - **Learning Method:** Code comprehension, pattern recognition, documentation creation
-- **Adaptability:** React → Angular → ASP.NET → Back to React across ~6 years
+- **Adaptability:** React → Angular → ASP.NET → Back to React across 6+ years
 - **Self-Directed:** Thrives with minimal documentation by analyzing existing code
 
 ### System Architecture & Design
-- **Reusable Template Architecture:** Built template systems that transformed delivery economics - initial template took 2-3 weeks, subsequent deployments using same template took 1-2 hours (at Dental Game Plan)
+- **Reusable Template Architecture:** Built template systems that transformed delivery economics - cut a typical site build from about 2 weeks to about 2 days (at Dental Game Plan)
 - **Component Libraries:** Created reusable component systems across multiple roles
 - **Design Systems:** Implemented company-wide visual standards
 - **SDLC Establishment:** Created professional workflows from chaotic processes (GitHub integration, CI/CD, code review at Jefferson Health)
@@ -283,11 +290,11 @@ Software engineer with ~6 years of professional experience across diverse techno
 ## Experience Context by Technology
 
 ### Professional Experience (Paid Work)
-Technologies used in employment, contract work, or paid freelance projects - production environments with real users and business requirements:
+Technologies used in employment, contract work, or paid freelance projects - production environments with real users and business requirements, except Python, FastAPI and ClickHouse, which come from a contract proof of concept that ran on a staging server:
 
 **Core:** Python, React, TypeScript, JavaScript ES6+, HTML5, CSS3, SCSS, Angular, ASP.NET Razor Pages
 
-**Frameworks/Libraries:** Remix, Next.js, React Router, Redux, Material UI, Bootstrap 4, Tailwind CSS, Jekyll, Shopify Liquid
+**Frameworks/Libraries:** Next.js, React Router, Redux, Material UI, Bootstrap 4, Tailwind CSS, Jekyll, Shopify Liquid
 
 **Backend:** FastAPI, Node.js, ASP.NET Core, C#
 
@@ -297,7 +304,7 @@ Technologies used in employment, contract work, or paid freelance projects - pro
 
 **DevOps/Cloud:** Git, GitHub, GitLab, Bitbucket, AWS (EC2, S3), Azure DevOps, Vercel, Kubernetes
 
-**Build/Test:** Webpack, Jest, Jasmine/Karma, Bazel (Google), Lighthouse, Axe DevTools
+**Build/Test:** Webpack, Jest, Pytest, Jasmine/Karma, Bazel (Google), Lighthouse, Axe DevTools
 
 **Design Tools:** Figma, Adobe XD, WCAG 2.1 AA compliance
 
@@ -310,7 +317,7 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 
 **Blockchain/Web3:** Solidity, Ethereum smart contracts, Web3.js integration (not yet used professionally)
 
-**Python:** Scripting, automation, data analysis (personal projects only - no professional production use), Django
+**Python:** Scripting, automation, data analysis, Django (in addition to the contract proof of concept above)
 
 **AI/ML Integration:** OpenAI API, LLM integration, RAG systems, prompt engineering
 - *Note: AI recruiting assistant is a personal project (portfolio site), not professional work*
@@ -322,11 +329,11 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 **Proven ability to master new technologies quickly in professional settings:**
 **Python, Pytest, and FastAPI**
 - Prior experience with Python in a learning context. 
-- Independently built and delivered a full-stack analytics app using Python/FastAPI, ClickHouse, React, TypeScript, with RAG over schema/context, and uses Anthropic models that lets non-technical users converse naturally and receive validated, SQL-backed answers.
-- Built a Pytest evaluation harness for LLM-generated ClickHouse SQL: pre-execution syntax validation, structured checks (execution success, schema/tenant constraints, returned data), and benchmark-style runs across dozens of parametrized NL→SQL cases with optional multi-model comparison.
+- Built an NL-to-SQL analytics proof of concept on contract, as sole engineer, using Python, FastAPI, Vanna, ClickHouse, Claude models, React and TypeScript.
+- Built its 103-question benchmark and about 90 SQL accuracy cases in Pytest, then compared results by hand with known-good queries. Every one he checked matched.
 
 **LLM Models:**
-- Evaluated 15–20 open-source and commercial models on SQL quality, instruction following, tool-use reliability, latency, and hosting tradeoffs
+- Evaluated 15+ open-source and commercial models on SQL quality, instruction following, latency and hosting
 
 **Angular and Google Frameworks (Intrinsic, 2023):**
 - Zero prior Angular experience
@@ -371,9 +378,9 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 
 **Technologies:**
 - **React:** 3 professional roles (Kul, Dental Game Plan, Jefferson Health) totaling ~3 years, built component libraries, state management at scale, performance optimization
-- **JavaScript:** Used across all 5 professional roles spanning ~6 years, from vanilla JS to TypeScript 5, strict typing in 100k+ line codebases
-- **HTML5/CSS3/SCSS:** Core of every professional role over ~6 years, accessibility expertise (WCAG 2.1 AA), responsive design mastery, BEM methodologies
-- **Git/Version Control:** Used professionally across all 5 roles over ~6 years, established workflows, trained teams, advanced branching strategies
+- **JavaScript:** Used in every professional role over 6+ years, from vanilla JS to TypeScript 5, strict typing in 100k+ line codebases
+- **HTML5/CSS3/SCSS:** Core of every professional role over 6+ years, accessibility expertise (WCAG 2.1 AA), responsive design mastery, BEM methodologies
+- **Git/Version Control:** Used in every professional role over 6+ years, established workflows, trained teams, advanced branching strategies
 - **Performance Optimization:** Achieved 18-25% improvements across multiple professional projects, deep expertise in Lighthouse, Core Web Vitals
 - **Accessibility (WCAG 2.1 AA):** Led compliance initiative at SFMOMA with zero critical defects, screen reader testing, semantic HTML expertise
 - **Responsive Design:** Every professional project mobile-responsive, expert in breakpoints, mobile-first design
@@ -392,7 +399,7 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 **Criteria:** Professional use in production or substantial personal projects
 
 **Technologies:**
-- **Python/FastAPI:** 1 professional project, independently built and delivered a full-stack analytics app
+- **Python/FastAPI:** 1 contract project, built an NL-to-SQL analytics proof of concept as sole engineer (ran on a staging server)
 - **TypeScript:** Used across multiple professional roles and personal projects.
 - **Next.js:** Professional experience for React project scaffolding, personal projects and integrating into portfolio redesign
 - **Angular:** 1 professional role (Intrinsic/Google 2023), shipped production code in 3 weeks, 100% test coverage, Google-scale development
@@ -466,10 +473,10 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 
 ### Addressing the "No CS Degree" Question
 **Key Points:**
-- ~6 years of professional production experience across multiple companies
+- 6+ years of professional experience across multiple companies
 - Bootcamp + self-taught path is increasingly common in tech (and valued for demonstrating initiative)
 - Many successful engineers are self-taught (examples: David Heinemeier Hansson, John Carmack)
-- What matters: Can you ship reliable, maintainable code? (Yes - ~6 years of evidence)
+- What matters: Can you ship reliable, maintainable code? (Yes - 6+ years of evidence)
 - Non-CS backgrounds bring diverse problem-solving approaches
 - Many transferrable skills acquired while working other fields
 
@@ -484,7 +491,7 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 - Provide specific examples with scale and impact
 - Mention personal projects as reinforcement if relevant
 
-**If technology is in Personal Projects only (e.g., Python):**
+**If technology is in Personal Projects only (e.g., Solidity):**
 - Be transparent: "Mikkel's [technology] experience is from personal projects, not professional production environments"
 - Show capability: Describe what he built and learned
 - Provide evidence of rapid learning: Reference Angular (learned enough to start shipping production code in ~3 weeks) or ASP.NET, Shopify, Jekyll examples

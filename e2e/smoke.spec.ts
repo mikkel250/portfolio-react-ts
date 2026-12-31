@@ -32,7 +32,7 @@ test.describe('smoke', () => {
       page.getByRole('heading', { name: /e-commerce platforms/i }),
     ).toBeVisible();
     await expect(
-      page.getByRole('heading', { name: /NL-to-SQL Business Intelligence Platform/ }),
+      page.getByRole('heading', { name: /NL-to-SQL Analytics Proof of Concept/ }),
     ).toBeVisible();
 
     await page.goto('/portfolio');
