@@ -154,6 +154,9 @@ function isJobDescriptionQuery(query: string): boolean {
     /minimum qualifications:/i,
     /you'll be working on/i,
     /about the role/i,
+    /what you(?:'|’| wi)ll (?:do|need|bring)/i,
+    /years of (?:\w+ ){1,4}experience/i,
+    /who you are/i,
     /experience with the following technologies/i,
     /JD/i,
     /job description/i,
@@ -166,70 +169,61 @@ function isJobDescriptionQuery(query: string): boolean {
   return query.length > 150 && matchCount >= 2;
 }
 
+type KBFile = keyof KnowledgeBaseConfig['files'];
+
+/** Every KB file, in the order they are placed in the prompt. */
+const KB_FILE_ORDER: KBFile[] = [
+  'experience',
+  'skills',
+  'projects',
+  'careerStory',
+  'metaProject',
+];
+
+/** Which KB files one user message calls for. Empty when nothing matches. */
+function selectKBFiles(query: string): KBFile[] {
+  // Job descriptions get everything: matching needs the full background
+  if (isJobDescriptionQuery(query)) {
+    return KB_FILE_ORDER;
+  }
+
+  // Several categories can match: "React experience" loads skills and experience
+  const files: KBFile[] = [];
+  const isContractProject = isContractProjectQuery(query);
+  if (isExperienceQuery(query) || isContractProject) files.push('experience');
+  if (isProjectsQuery(query) || isContractProject) files.push('projects');
+  if (isSkillsQuery(query)) files.push('skills');
+  if (isCareerStoryQuery(query)) files.push('careerStory');
+  if (isMetaQuery(query)) files.push('metaProject');
+  return files;
+}
+
 /**
  * getRelevantContext: The main RAG retrieval function.
  *
- * Given a user query, classifies it and loads the most relevant KB files.
- * This is the function called from the chat API route.
+ * Classifies the latest user message and loads the matching KB files:
+ *   - Job descriptions → ALL files
+ *   - Mixed queries → every matching category
+ *   - No match → experience + skills (safest general fallback)
  *
- * Retrieval strategy:
- *   - Job descriptions → ALL files (need comprehensive background for matching)
- *   - Mixed queries → load matching categories (can load multiple)
- *   - No match → default to experience + skills (safest general fallback)
+ * Files matched by earlier user messages stay loaded. Without them, a follow-up
+ * loses the facts behind the previous answer and the model wrongly retracts them.
  *
- * Sections are joined with "\n\n--\n\n" separators so the LLM can distinguish
- * different content sections (experience vs. skills vs. projects, etc.).
- *
- * Returns the concatenated context string to be injected into the system prompt.
+ * Sections are joined with "\n\n--\n\n" so the LLM can tell them apart.
  */
-export function getRelevantContext(query: string): string {
-  const contexts: string[] = [];
+export function getRelevantContext(
+  query: string,
+  earlierUserMessages: string[] = []
+): string {
+  const selected = new Set([query, ...earlierUserMessages].flatMap(selectKBFiles));
+  const load = (files: KBFile[]) =>
+    files.map((file) => loadKBFile(KB_CONFIG.files[file])).filter((text) => text.length > 0);
 
-  // Job descriptions get EVERYTHING — recruting is comprehensive matching
-  if (isJobDescriptionQuery(query)) {
-    contexts.push(loadKBFile(KB_CONFIG.files.experience));
-    contexts.push(loadKBFile(KB_CONFIG.files.skills));
-    contexts.push(loadKBFile(KB_CONFIG.files.projects));
-    contexts.push(loadKBFile(KB_CONFIG.files.careerStory));
-    contexts.push(loadKBFile(KB_CONFIG.files.metaProject));
-    return contexts.filter(context => context.length > 0).join('\n\n--\n\n');
+  let contexts = load(KB_FILE_ORDER.filter((file) => selected.has(file)));
+  if (contexts.length === 0) {
+    contexts = load(['experience', 'skills']);
   }
-
-  // For other queries, load only the relevant files
-  // Multiple categories can match — a query like "React experience"
-  // matches both skills and experience, both get loaded
-  const isContractProject = isContractProjectQuery(query);
-
-  if (isExperienceQuery(query) || isContractProject) {
-    contexts.push(loadKBFile(KB_CONFIG.files.experience));
-  }
-
-  if (isProjectsQuery(query) || isContractProject) {
-    contexts.push(loadKBFile(KB_CONFIG.files.projects));
-  }
-
-  if (isSkillsQuery(query)) {
-    contexts.push(loadKBFile(KB_CONFIG.files.skills));
-  }
-
-  if (isCareerStoryQuery(query)) {
-    contexts.push(loadKBFile(KB_CONFIG.files.careerStory));
-  }
-
-  if (isMetaQuery(query)) {
-    contexts.push(loadKBFile(KB_CONFIG.files.metaProject));
-  }
-
-  // Safety net: if nothing matched or all loads failed, give experience + skills as default
-  let filteredContexts = contexts.filter(context => context.length > 0);
-
-  if (filteredContexts.length === 0) {
-    filteredContexts.push(loadKBFile(KB_CONFIG.files.experience));
-    filteredContexts.push(loadKBFile(KB_CONFIG.files.skills));
-    filteredContexts = filteredContexts.filter(context => context.length > 0);
-  }
-
-  return filteredContexts.join('\n\n--\n\n');
+  return contexts.join('\n\n--\n\n');
 }
 
 // Job filtering functions moved to lib/input-filter.ts to avoid fs import issues on client side

@@ -240,7 +240,11 @@ export async function POST(request: NextRequest) {
 
       // STEP 4–6: KB → prompt → LLM, with optional parent Langfuse observation.
       const runPipeline = async () => {
-        const context = getRelevantContext(query);
+        const earlierUserMessages = messages
+          .slice(0, -1)
+          .filter((m) => m.role === 'user')
+          .map((m) => m.content);
+        const context = getRelevantContext(query, earlierUserMessages);
         clock.lap('knowledgeBase');
 
         const systemPrompt = await buildChatSystemPrompt(context, {
