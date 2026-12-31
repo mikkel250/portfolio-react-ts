@@ -168,4 +168,20 @@ describe('getRelevantContext', () => {
     expect(context).not.toContain(MARKERS.career);
     expect(context).not.toContain(MARKERS.projects);
   });
+
+  it('treats "What you will do / What you will need" postings as job descriptions', () => {
+    const context = getRelevantContext(
+      'Software Engineer II, Growth. What you will do: build polished React interfaces for sales teams. What you will need: 3+ years of professional software engineering experience and a high bar for UX.',
+    );
+
+    for (const marker of Object.values(MARKERS)) expect(context).toContain(marker);
+  });
+
+  it('keeps the files earlier questions needed, without repeating any', () => {
+    const followUp = 'Which TypeScript frameworks is he proficient with?';
+    const context = getRelevantContext(followUp, [SAMPLE_JD]);
+
+    for (const marker of Object.values(MARKERS)) expect(context).toContain(marker);
+    expect(context.split('\n\n--\n\n')).toHaveLength(5);
+  });
 });
