@@ -54,7 +54,12 @@ async function productionMatchesLocal(
   for (const p of prompts) {
     if (!p.appLabel || !p.compileSmokeVars) continue;
     try {
-      const fetched = await client.prompt.get(p.name, { label: p.appLabel });
+      // Skip the SDK cache: --sync reads the prompt again right after uploading,
+      // and a cached copy of the old version would fail the production build.
+      const fetched = await client.prompt.get(p.name, {
+        label: p.appLabel,
+        cacheTtlSeconds: 0,
+      });
       const remote = typeof fetched.prompt === 'string' ? fetched.prompt : '';
       if (!remote) {
         ok = false;
@@ -230,7 +235,7 @@ async function main(): Promise<void> {
   } else {
     for (const { name, label, compileSmokeVars } of verificationTargets) {
       try {
-        const fetched = await client.prompt.get(name, { label });
+        const fetched = await client.prompt.get(name, { label, cacheTtlSeconds: 0 });
         let injectionInfo = '';
         let injectOk: boolean | null = null;
         if (compileSmokeVars) {
