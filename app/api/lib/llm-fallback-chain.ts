@@ -16,7 +16,10 @@
 // ---------------------------------------------------------------------------
 
 /** Union of all supported LLM providers */
-export type Provider = 'openai' | 'anthropic' | 'google' | 'deepseek';
+export type Provider = 'openai' | 'anthropic' | 'google' | 'deepseek' | 'openrouter';
+
+/** Marks a model as an OpenRouter one: `openrouter/<company>/<model>`. */
+export const OPENROUTER_PREFIX = 'openrouter/';
 
 /** Single entry in the fallback chain — which provider+model to try, and why */
 export interface FallbackChainEntry {
@@ -49,13 +52,18 @@ const TIMEOUT_OR_ABORT_ERROR_NAMES = new Set([
 /**
  * detectProvider: Maps a model name to its provider.
  *
- * Uses simple prefix matching — model names with "claude" → Anthropic,
+ * An `openrouter/` prefix wins, because OpenRouter IDs contain other providers'
+ * names (`openrouter/anthropic/claude-...`). Otherwise model names with "claude" → Anthropic,
  * "gemini" → Google, "deepseek" → DeepSeek, everything else → OpenAI.
  * This is used both for building the fallback chain and for provider
  * detection when calling the LLM.
  */
 export function detectProvider(model: string): Provider {
-  const modelToLower = model.toLowerCase();
+  const modelToLower = model.trim().toLowerCase();
+
+  if (modelToLower.startsWith(OPENROUTER_PREFIX)) {
+    return 'openrouter';
+  }
 
   if (modelToLower.includes('claude')) {
     return 'anthropic';
@@ -83,6 +91,8 @@ function providerHasApiKey(provider: Provider, env: NodeJS.ProcessEnv): boolean 
       return !!env.GOOGLE_API_KEY?.trim();
     case 'deepseek':
       return !!env.DEEPSEEK_API_KEY?.trim();
+    case 'openrouter':
+      return !!env.OPENROUTER_API_KEY?.trim();
     default:
       return false;
   }
@@ -181,6 +191,8 @@ export function buildFallbackChain(
  *   500/502/503 — Server errors (try another provider)
  *   401/403 — Auth errors (maybe a different provider works)
  *   400 with API_KEY_INVALID — Gemini's invalid/expired key (not a 401)
+ *   402, or 400 "credit balance is too low" (Anthropic) — out of credit
+ *   400 "not a valid model ID" — OpenRouter's unknown-model error
  *   Quota exceeded, RESOURCE_EXHAUSTED, MAX_TOKENS
  *   Network errors (ENOTFOUND, ECONNREFUSED, ETIMEDOUT)
  *   Timeouts and aborts (ProviderTimeoutError, AbortError, TimeoutError,
@@ -263,6 +275,16 @@ export function isRetryableError(error: unknown): boolean {
     err.status === 400 &&
     /API_KEY_INVALID|API key not valid|API key expired/i.test(err.message ?? '')
   ) {
+    return true;
+  }
+
+  // Out of credit: OpenRouter and DeepSeek send 402, Anthropic sends a 400.
+  if (err.status === 402 || /credit balance is too low/i.test(err.message ?? '')) {
+    return true;
+  }
+
+  // OpenRouter reports an unknown model as a 400; other providers can still answer.
+  if (err.status === 400 && /not a valid model ID/i.test(err.message ?? '')) {
     return true;
   }
 

@@ -170,6 +170,13 @@ All production API routes use `export const runtime = 'nodejs'`.
 - Credentials: `OPENAI_API_KEY` in `.env.local`
 - Used when a model id is listed in `AI_MODEL_FALLBACKS`. Not part of the code default chain.
 
+### OpenRouter (optional LLM gateway)
+- Purpose: Reach models from other companies through one key
+- SDK: `openai` package with `baseURL: https://openrouter.ai/api/v1`
+- Credentials: `OPENROUTER_API_KEY` in `.env.local` / Vercel
+- Model string: `openrouter/<company>/<model>` in `AI_MODEL` or `AI_MODEL_FALLBACKS`. The prefix is removed before the call. Without it, the id is matched to a direct provider.
+- Not part of the code default chain. Omitted when `OPENROUTER_API_KEY` is unset.
+
 ### LangSmith
 - Purpose: LLM observability — tracing, token usage, performance analytics
 - SDK: `langsmith`
@@ -209,6 +216,7 @@ GOOGLE_API_KEY
 DEEPSEEK_API_KEY
 ANTHROPIC_API_KEY
 OPENAI_API_KEY
+OPENROUTER_API_KEY
 AI_MODEL
 AI_MODEL_FALLBACKS
 AI_MAX_TOKENS
