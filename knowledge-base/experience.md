@@ -105,7 +105,7 @@ Intrinsic, an Alphabet company democratizing industrial robotics, needed to buil
 
 - **Translated Design to Production:** Partnered with product designers to convert Figma prototypes into pixel-perfect, responsive UI components using Material Design system. Components processed real-time robotics telemetry data, displaying complex workflows for non-technical operators managing $1M+ equipment.
 
-- **Accelerated Team Velocity:** Contributed to 2-week sprint cycles with clear technical documentation and proactive communication. Presented technical tradeoffs to PMs that helped prioritize features, resulting in on-time delivery of roadmap.
+- **Accelerated Team Velocity:** Contributed to 2-week sprint cycles with clear technical documentation and proactive communication. Worked with product managers and designers to turn prototypes into features.
 
 ### Technologies & Skills
 Angular 15, TypeScript 5, Material UI, RxJS, Google Piper/Bazel, Kubernetes, Jasmine/Karma, Figma

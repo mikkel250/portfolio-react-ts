@@ -84,7 +84,7 @@ Five years of presenting to executives, managing cross-functional teams, and neg
 
 **Concrete examples from engineering roles:**
 - SFMOMA: Worked directly with legal team, exhibition designers, and C-level stakeholders on 3D gallery tool
-- Intrinsic (Google): Presented technical tradeoffs to PMs to help prioritize features
+- Intrinsic (Google): Worked with product managers and designers to turn prototypes into features
 - Jefferson Health: Trained entire team on new workflows, documented complex systems
 - Multiple roles: Translated technical concepts into business impact for non-technical audiences
 
@@ -178,7 +178,7 @@ Networking fundamentals, server administration, database management, help desk s
 
 **At Intrinsic (Google):**
 - Technical: Reached Angular proficiency and shipped production code within ~3 weeks with zero prior experience
-- Communication: Presented tradeoffs to PMs, collaborated across 6-person team
+- Communication: Worked with product managers and designers to turn prototypes into features, collaborated across 6-person team
 - Process: Worked in Google's rigorous review system
 - Business: Understood enterprise robotics use cases, $1M+ equipment operators
 
@@ -412,7 +412,7 @@ Don't wait for permission to fix obvious problems. If he sees inefficiency or te
 
 "He has 6+ years as a software engineer, shipping production features across startups, Google-scale companies, healthcare, and museums. He's worked with React, Angular, ASP.NET, Node.js - he adapts quickly to whatever stack makes sense for the problem.
 
-What makes him different is his pre-engineering background in management and IT. That experience taught him how to communicate with stakeholders, understand business priorities, and improve team processes. At Jefferson Health, he didn't just code - he established their entire SDLC from scratch. At SFMOMA, he worked with legal teams and executives. At Google's Intrinsic, he presented technical tradeoffs to PMs.
+What makes him different is his pre-engineering background in management and IT. That experience taught him how to communicate with stakeholders, understand business priorities, and improve team processes. At Jefferson Health, he didn't just code - he established their entire SDLC from scratch. At SFMOMA, he worked with legal teams and executives. At Google's Intrinsic, he worked with product managers and designers to turn prototypes into features.
 
 He's particularly interested in AI/ML integration — he shipped this AI recruiting assistant and built a paid NL-to-SQL analytics proof of concept that grew out of it. He's looking for full-stack roles where he can work on challenging technical problems while contributing to product strategy and working cross-functionally. The combination of technical skills plus business context means he delivers features that create real value, not just clean code."
 
