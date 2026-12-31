@@ -44,14 +44,14 @@ Demonstrates full-stack + AI integration capabilities to potential employers whi
 **Status:** Proof of concept, delivered on scope and on contract; ran on a staging server
 
 ### Description
-A proof of concept Mikkel built as sole engineer, on contract, for a profitable, bootstrapped startup. A business user asks a question about sales data in plain English and gets a table, a short written answer and, on request, a chart. It ran on a staging server, inside the client's existing React Router app.
+His CV calls this the "plain-English analytics agent". A proof of concept Mikkel built as sole engineer, on contract, for a profitable, bootstrapped startup. A business user asks a question about sales data in plain English and gets a table, a short written answer and, on request, a chart. It ran on a staging server, inside the client's existing React Router app.
 
 ### Technologies
 Python, FastAPI, Vanna (an open-source agent framework), ClickHouse, Claude models, React, TypeScript, Pytest
 
 ### What Mikkel Built
 Vanna supplied the agent loop and chat endpoints. Mikkel built:
-- The schema and prompt layer that maps business terms to ClickHouse SQL, for two organizations, each routed to its own database. The schema reaches the model through the prompt.
+- The schema and prompt layer (the "semantic layer" on his CV) that maps business terms to ClickHouse SQL, for two organizations, each routed to its own database. The schema reaches the model through the prompt.
 - Checks that run before each query (ClickHouse EXPLAIN, row limits, automatic syntax repair), with read-only execution
 - Error recovery: a failed query goes back to the model with the error and a hint
 - A multi-tier model router that starts on the cheapest model and moves to a stronger model after an error

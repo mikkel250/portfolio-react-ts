@@ -86,6 +86,17 @@ function isProjectsQuery(query: string): boolean {
 }
 
 /**
+ * isContractProjectQuery: Detects questions about the contract analytics work
+ * and the multi-agent workflow, in the words the CV uses for them.
+ * Triggers loading experience.md and projects.md. Without this, "analytics
+ * agent" matched only isMetaQuery and loaded only the notes on this chatbot.
+ */
+function isContractProjectQuery(query: string): boolean {
+  const contractProjectKeywords = /\b(?:agents?|analytics|dashboards?|semantic layer)\b|\bto[- ]sql\b/i;
+  return contractProjectKeywords.test(query);
+}
+
+/**
  * isSkillsQuery: Detects questions about technologies, languages, frameworks.
  * Triggers loading skills.md (technical skills and proficiency levels).
  */
@@ -109,7 +120,8 @@ function isCareerStoryQuery(query: string): boolean {
  * Triggers loading meta-project.md (self-referential documentation).
  */
 function isMetaQuery(query: string): boolean {
-  const metaKeywords = /AI|assistant|chatbot|this (app|tool|bot|system)|how (does this|do you) work|built this|created this|tech stack|architecture|GPT|OpenAI|how are you|agentic|agent|autonomous|LLM|machine learning|prompt engineering/i;
+  // `AI` is whole-word only so "plain" and "detail" do not match.
+  const metaKeywords = /\bAI\b|assistant|chatbot|this (app|tool|bot|system)|how (does this|do you) work|built this|created this|tech stack|architecture|GPT|OpenAI|how are you|agentic|agent|autonomous|LLM|machine learning|prompt engineering/i;
   return metaKeywords.test(query);
 }
 
@@ -186,11 +198,13 @@ export function getRelevantContext(query: string): string {
   // For other queries, load only the relevant files
   // Multiple categories can match — a query like "React experience"
   // matches both skills and experience, both get loaded
-  if (isExperienceQuery(query)) {
+  const isContractProject = isContractProjectQuery(query);
+
+  if (isExperienceQuery(query) || isContractProject) {
     contexts.push(loadKBFile(KB_CONFIG.files.experience));
   }
 
-  if (isProjectsQuery(query)) {
+  if (isProjectsQuery(query) || isContractProject) {
     contexts.push(loadKBFile(KB_CONFIG.files.projects));
   }
 

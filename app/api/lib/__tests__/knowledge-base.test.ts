@@ -93,6 +93,25 @@ describe('getRelevantContext', () => {
     expect(context).not.toContain(MARKERS.experience);
   });
 
+  it.each([
+    'Tell me about the analytics agent',
+    'What is the plain-English analytics agent?',
+    'How did he build the text-to-SQL agent?',
+    'Tell me about the semantic layer',
+  ])('loads the contract project when it is named as on the CV: %s', (query) => {
+    const context = getRelevantContext(query);
+
+    expect(context).toContain(MARKERS.experience);
+    expect(context).toContain(MARKERS.projects);
+  });
+
+  it('does not read "AI" inside other words as a question about this assistant', () => {
+    const context = getRelevantContext('Give me more detail on his time at Kul');
+
+    expect(context).toContain(MARKERS.experience);
+    expect(context).not.toContain(MARKERS.meta);
+  });
+
   it('loads career-story content for transition questions', () => {
     const context = getRelevantContext('Why did you switch to software engineering?');
 
