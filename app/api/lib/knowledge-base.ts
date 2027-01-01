@@ -203,7 +203,7 @@ function selectKBFiles(query: string): KBFile[] {
  *
  * Classifies the latest user message and loads the matching KB files:
  *   - Job descriptions → ALL files
- *   - Mixed queries → every matching category
+ *   - Everything else → experience, plus every matching category
  *   - No match → experience + skills (safest general fallback)
  *
  * Files matched by earlier user messages stay loaded. Without them, a follow-up
@@ -219,11 +219,14 @@ export function getRelevantContext(
   const load = (files: KBFile[]) =>
     files.map((file) => loadKBFile(KB_CONFIG.files[file])).filter((text) => text.length > 0);
 
-  let contexts = load(KB_FILE_ORDER.filter((file) => selected.has(file)));
-  if (contexts.length === 0) {
-    contexts = load(['experience', 'skills']);
-  }
-  return contexts.join('\n\n--\n\n');
+  // No match: add skills as the general fallback
+  if (selected.size === 0) selected.add('skills');
+  // Work history is always loaded. Keywords can't spot every question about a
+  // job ("How much traffic did their sites get?"), and without it the model
+  // says it knows nothing or guesses.
+  selected.add('experience');
+
+  return load(KB_FILE_ORDER.filter((file) => selected.has(file))).join('\n\n--\n\n');
 }
 
 // Job filtering functions moved to lib/input-filter.ts to avoid fs import issues on client side

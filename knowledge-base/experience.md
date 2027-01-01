@@ -20,7 +20,7 @@ Software engineer with about six years of experience: Shopify at Kul, Jekyll and
 - **Performance improvements:** 18% (Kul), 25% (Jefferson Health)
 - **Jefferson Health IT system:** 72 hours → 24 hours (3X improvement), 40,000 employees impacted
 - **Angular learning:** ~3 weeks to working proficiency at Intrinsic/Google
-- **SFMOMA:** $3 million annual online ticket sales, 1 year 8 months tenure, expanded museum accessibility to visitors with disabilities through WCAG 2.1 AA compliance, potentially increasing addressable audience by 15%.
+- **SFMOMA:** $3 million annual online ticket sales, 1 year 8 months tenure, expanded museum accessibility to visitors with disabilities through WCAG 2.1 AA compliance. The effect on audience size was not measured.
 - **Dental Game Plan:** Built 6 sites (40+ pages each), 100% client retention, 8 months tenure
 
 ### ❌ NEVER Say
@@ -29,6 +29,10 @@ Software engineer with about six years of experience: Shopify at Kul, Jekyll and
 - Revenue impact (unless specifically stated above)
 - "Led teams of X engineers" (trained teams, but no formal lead role)
 - Zero or no downtime at Kul or SFMOMA
+- That he was lead developer, or was promoted, at Jefferson Health (he was in charge of the Shopify project)
+- Traffic or patient numbers for Jefferson Health's sites (he was not given figures)
+- A percentage for how much the SFMOMA accessibility work grew the audience
+- That he has used SQL Server (his SQL work is PostgreSQL, ClickHouse and Dune)
 - For the analytics project: that every answer was correct, that the client confirmed the reference answers, that it reached real users or production, or that a question set or benchmark proves accuracy
 
 ---
@@ -69,7 +73,7 @@ SFMOMA, one of the largest modern art museums in the US, needed to modernize the
 
 ### Key Accomplishments
 
-- **Led WCAG 2.1 AA Compliance Initiative:** Spearheaded accessibility overhaul across entire ticketing platform using Axe DevTools and manual screen reader testing. Achieved zero critical defects in pre-audit QA, ensuring legal compliance and expanding access to diverse audiences including visitors with disabilities - potentially increasing addressable market by 15%.
+- **Led WCAG 2.1 AA Compliance Initiative:** Spearheaded accessibility overhaul across entire ticketing platform using Axe DevTools and manual screen reader testing. Achieved zero critical defects in pre-audit QA, ensuring legal compliance and expanding access to diverse audiences including visitors with disabilities.
 
 - **Streamlined Checkout Integration:** Implemented third-party payment widget to replace custom credit card form, adapting fonts and colors to match SFMOMA's design system for visual consistency. Ensured smooth integration with existing ticketing flow while maintaining PCI compliance through vendor-managed payment processing.
 
@@ -85,7 +89,7 @@ SFMOMA, one of the largest modern art museums in the US, needed to modernize the
 ASP.NET Core, Razor Pages, JavaScript ES6+, HTML5, SCSS, Tessitura CRM API, Jest, Axe DevTools, Azure DevOps, Git, Jira, Bitbucket, Gulp, Node.js, NPM, JQuery
 
 ### Business Impact
-Expanded museum accessibility to visitors with disabilities through WCAG 2.1 AA compliance, potentially increasing addressable audience by 15%. Revived dormant technology investment into practical tool routinely used by legal and exhibition teams. Improved internal efficiency by eliminating CRM bottlenecks and reducing JSON-related data errors. Maintained stability of ticketing platform processing ~$3 million in annual online ticket sales with zero critical incidents during tenure.
+Expanded museum accessibility to visitors with disabilities through WCAG 2.1 AA compliance. Revived dormant technology investment into practical tool routinely used by legal and exhibition teams. Improved internal efficiency by eliminating CRM bottlenecks and reducing JSON-related data errors. Maintained stability of ticketing platform processing ~$3 million in annual online ticket sales with zero critical incidents during tenure.
 
 ### Technical Challenges & Solutions
 **Challenge:** Inherited legacy system, with 400+ item backlog, while simultaneously managing critical upgrades (.NET/Tessitura migration, payment provider transition). Tessitura backend - designed for performing arts venues - required constant adaptation for museum use cases, handling ticketing, CRM, donations, and memberships through one tightly-coupled system.
@@ -124,7 +128,7 @@ Contributed to enterprise robotics platform. Delivered Angular/TypeScript compon
 **Location:** Remote (Contract via TekSystems)
 
 ### Context
-Jefferson Health, a 40,000-employee healthcare system and university, needed to modernize their branding. Initially contracted for 4 months as part of a 3-developer team, he was retained for 14 months total and promoted to lead developer after demonstrating exceptional results. Primary focus was the Shopify storefront, with additional contributions to the Marcus Institute website and development of an internal React-based ticket routing system.
+Jefferson Health, a 40,000-employee healthcare system and university, needed to modernize their branding. Initially contracted for 4 months as part of a 3-developer team, he was retained for 14 months total. He was in charge of all the work on the Shopify project, but was not the lead developer of the whole team. Primary focus was the Shopify storefront, with additional contributions to the Marcus Institute website and development of an internal React-based ticket routing system.
 
 ### Key Accomplishments
 
@@ -134,7 +138,7 @@ Jefferson Health, a 40,000-employee healthcare system and university, needed to 
 
 - **Led Shopify 2.0 Migration:** Architected and executed complete platform migration from Shopify 1.x to 2.0. Converted 50+ Liquid templates to JSON schema, refactored legacy code into modular sections, and optimized data loading. Admin panel responsiveness doubled.
 
-- **Implemented Design System:** Collaborated with design team to implement company-wide visual identity on specific digital properties. Delivered pixel-perfect components matching new brand guidelines, ensuring consistency across Jefferson Health web properties serving millions of patients annually.
+- **Implemented Design System:** Collaborated with design team to implement company-wide visual identity on specific digital properties. Delivered pixel-perfect components matching new brand guidelines, keeping the Jefferson Health web properties consistent.
 
 - **Performance Optimization Success:** Reduced storefront load time by 25% using Lighthouse and PageSpeed insights. Implemented critical CSS inlining, tree shaking, image lazy loading, and JavaScript deferral strategies that improved Core Web Vitals scores from "Needs Improvement" to "Good" across all metrics.
 
