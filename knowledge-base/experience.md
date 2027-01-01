@@ -5,7 +5,7 @@
 
 ## Overview
 
-Software Engineer with about six years of hands-on experience shipping production-ready features across diverse technology stacks, from React/TypeScript at startups to Angular at Google scale to ASP.NET at cultural institutions. Proven track record of rapidly adapting to new technologies, optimizing performance by 18%-25%, and delivering user-facing features that drive measurable business impact.
+Software engineer with about six years of experience: Shopify at Kul, Jekyll and React at Dental Game Plan, Shopify and React at Jefferson Health, Angular at Intrinsic, ASP.NET at SFMOMA, and contract work in Python and React since. He has learned several of these stacks on the job.
 
 ## ✅ FACT-CHECK GUIDE (For AI Responses)
 
@@ -37,16 +37,16 @@ Software Engineer with about six years of hands-on experience shipping productio
 **Location:** San Francisco, CA
 
 ### Context
-After shipping the AI Recruiting Assistant (portfolio chat), a profitable bootstrapped stealth startup hired Mikkel on contract to build a natural-language-to-SQL analytics proof of concept: a business user asks a question about sales data in plain English and gets a table, a short written answer and, on request, a chart. He also continues multi-agent tooling and the recruiting assistant itself. See `projects.md` for the full write-up.
+Founder projects and contract work since leaving SFMOMA. After he launched the AI Recruiting Assistant (portfolio chat) in October 2025, a profitable bootstrapped startup, then in stealth mode, hired Mikkel on contract to build a natural-language-to-SQL analytics proof of concept: a business user asks a question about sales data in plain English and gets a table, a short written answer and, on request, a chart. He took it from vague requirements to a proof of concept in under three months and handed it off on staging in 2026, before real users. He also continues multi-agent tooling and the recruiting assistant itself. See `projects.md` for the full write-up.
 
 ### Key Accomplishments 
--	Designed a multi-agent orchestration system for routing coding tasks across frontier models based on task shape, risk, and cost/output tradeoffs — informed by sustained use of AI coding agents in both production and freelance work.
+-	Designed a multi-agent orchestration system for routing coding tasks across frontier models based on task shape, risk, and cost/output tradeoffs (personal project, informed by daily use of coding agents).
 -	Built a natural-language-to-SQL analytics proof of concept (the "plain-English analytics agent" on his CV) as sole engineer (Python, FastAPI, Vanna, ClickHouse, Claude models, React, TypeScript). It ran on a staging server, inside the client's existing React Router app.
--	Built its schema and prompt layer (the "semantic layer" on his CV) for two organizations (each routed to its own database), checks that run before each query, error recovery, a chart tool with 10 chart types, usage logging, the chat panel, and the server-side proxy and role permissions in the client's app. Vanna supplied the agent loop and chat endpoints. Of 48 development questions that hit a SQL error, 37 ended with a query that ran.
+-	Built its schema and prompt layer (the "semantic layer" on his CV) for two organizations (each routed to its own database), checks that run before each query, error recovery, a chart tool with 10 chart types, usage logging, the chat panel, and the server-side proxy and role permissions in the client's app. Vanna supplied the agent loop and chat endpoints. He wrote the semantic layer after the model kept inventing columns. It lives in the prompt and maps business terms and metrics, such as profit, to real columns: one main table each for the two organizations, with no joins. Enforcing it outside the prompt went on the roadmap. Of 48 development questions that hit a SQL error, 37 ended with a query that ran.
 -	Built a multi-tier model router that starts on the cheapest model and moves to a stronger model after an error. Estimated model cost was about 73% lower than running everything on Opus, based on 1,685 logged development calls.
--	Evaluated 15+ open-source and commercial models on SQL quality, instruction following, latency and hosting, and recommended managed APIs over self-hosting.
+-	Evaluated 15+ open-source and commercial models on SQL quality, instruction following, latency and hosting, and recommended managed APIs over self-hosting. About a dozen were open source. The CEO had wanted to buy hardware and self-host. The largest open source models wrote SQL that ran, but only about a third of their answers were right. He recommended Claude's API, at about 3 cents a call, over an estimated $50K to $100K in hardware, and the CEO agreed.
 -	The client's team had no questions with validated answers, so he reviewed the strongest model's SQL and used those answers as the reference for cheaper models. Automated Pytest cases checked that queries ran and used the right table and columns, which isn't the same as checking that answers were right. He also fixed queries that ran but misled, such as comparing a partial month with a full one: proper handling of incomplete dates rose from 30% to 97% of queries after a prompt change.
--	Built a separate AI resume assistant with multi-provider fallback (Gemini, Claude, OpenAI) and LangSmith observability for production monitoring and output comparison. Deployed to production on Vercel.
+-	Personal project, not client work: built the AI resume assistant on his portfolio site, with multi-provider fallback (Gemini, Claude, OpenAI and others) and LangSmith and Langfuse tracing. It is live on Vercel.
 
 ### Technologies and Skills
 Python (FastAPI), TypeScript, JavaScript, React, React Router, Vanna, Anthropic, OpenAI, Gemini, and open source LLMs, prompt design, context engineering, RAG, LangSmith, model/tool evaluation, Pytest, automated validation, regression testing, failure analysis, ClickHouse, Vercel, REST APIs
@@ -65,7 +65,7 @@ Designed a multi-agent orchestration workflow that routes work across models bas
 **Location:** San Francisco, CA
 
 ### Context
-SFMOMA, one of the largest modern art museums in the US, needed to modernize their ticketing platform while maintaining complex integrations with Tessitura CRM. I was brought in as the sole engineer responsible for the entire front end of the ticketing system, serving thousands of daily visitors and managing millions in annual revenue.
+SFMOMA, one of the largest modern art museums in the US, needed to modernize their ticketing platform while maintaining complex integrations with Tessitura CRM. He was the sole engineer responsible for the entire front end of the ticketing system, serving thousands of daily visitors and managing millions in annual revenue.
 
 ### Key Accomplishments
 
@@ -102,7 +102,7 @@ Intrinsic, an Alphabet company democratizing industrial robotics, needed to buil
 
 ### Key Accomplishments
 
-- **Delivered at Google Scale:** Shipped production Angular/TypeScript components through Google's rigorous engineering process - Piper version control, Bazel builds, multi-stage code reviews. Maintained 100% test coverage and zero P1 incidents across all features.
+- **Shipped in Google's Monorepo:** Shipped production Angular/TypeScript components through Google's rigorous engineering process - Piper version control, Bazel builds, multi-stage code reviews. Maintained 100% test coverage and zero P1 incidents across all features.
 
 - **Translated Design to Production:** Partnered with product designers to convert Figma prototypes into pixel-perfect, responsive UI components using Material Design system. Components processed real-time robotics telemetry data, displaying complex workflows for non-technical operators managing $1M+ equipment.
 
@@ -115,7 +115,7 @@ Angular 15, TypeScript 5, Material UI, RxJS, Google Piper/Bazel, Kubernetes, Jas
 Contributed to enterprise robotics platform. Delivered Angular/TypeScript components that passed Google's rigorous code review standards and maintained zero P1 incidents throughout engagement.
 
 ### Technical Challenges & Solutions
-**Challenge:** Learn Angular and Google's proprietary internal frameworks (custom Material UI and testing libraries) with no prior Angular experience while delivering production code from day one.
+**Challenge:** Learn Angular and Google's proprietary internal frameworks (custom Material UI and testing libraries) with no prior Angular experience.
 **Solution:** Demonstrated exceptional self-directed learning by analyzing existing codebases and extracting patterns from similar projects in the monorepo, often with little or no documentation. Within ~3 weeks, reached independent working proficiency and was shipping production components that passed Google's rigorous multi-stage review process. Proved ability to quickly master new technologies through code comprehension and pattern recognition rather than formal documentation.
 ---
 
@@ -124,7 +124,7 @@ Contributed to enterprise robotics platform. Delivered Angular/TypeScript compon
 **Location:** Remote (Contract via TekSystems)
 
 ### Context
-Jefferson Health, a 40,000-employee healthcare system and university, needed to modernize their branding. Initially contracted for 4 months as part of a 3-developer team, I was retained for 14 months total and promoted to lead developer after demonstrating exceptional results. Primary focus was the Shopify storefront, with additional contributions to the Marcus Institute website and development of an internal React-based ticket routing system.
+Jefferson Health, a 40,000-employee healthcare system and university, needed to modernize their branding. Initially contracted for 4 months as part of a 3-developer team, he was retained for 14 months total and promoted to lead developer after demonstrating exceptional results. Primary focus was the Shopify storefront, with additional contributions to the Marcus Institute website and development of an internal React-based ticket routing system.
 
 ### Key Accomplishments
 
@@ -169,7 +169,7 @@ IT routing system improved employee productivity across the 40,000-person organi
 
 ### Context
 
-Dental Game Plan, a specialized web agency serving dental practices nationwide, operated with a custom Jekyll static site generator framework. As the sole front end developer, I owned the complete front end pipeline: receiving designer mockups approved by clients, building custom templates in the Jekyll SSG system, generating static sites, and collaborating with non-technical team members who handled client data population while I completed technical implementation.
+Dental Game Plan, a specialized web agency serving dental practices nationwide, operated with a custom Jekyll static site generator framework. As the sole front end developer, he owned the complete front end pipeline: receiving designer mockups approved by clients, building custom templates in the Jekyll SSG system, generating static sites, and collaborating with non-technical team members who handled client data population while he completed technical implementation.
 
 ### Key Accomplishments
 
@@ -177,23 +177,25 @@ Dental Game Plan, a specialized web agency serving dental practices nationwide, 
 
 - **Created Reusable Template System:** Architected templates that could be reused across multiple clients with the same design. The templates cut a typical site build from about 2 weeks to about 2 days.
 
+- **Landing Pages:** Also shipped landing pages in React, Next.js and TypeScript. The large client sites were Jekyll, not React.
+
 - **Enhanced Jekyll SSG Framework:** Made continuous improvements to the custom static site generator based on feedback from CEO, CTO, designers, and support staff. Increased framework flexibility and stability, making it easier to implement client customizations and new features.
 
-- **Enabled Non-Technical Team Contributions:** Built content management workflow that allowed non-developers to populate client data independently, with me handling technical implementation. This division of labor accelerated overall delivery and freed developers to focus on template creation rather than data entry.
+- **Enabled Non-Technical Team Contributions:** Built content management workflow that allowed non-developers to populate client data independently, with Mikkel handling technical implementation. This division of labor accelerated overall delivery and freed developers to focus on template creation rather than data entry.
 
-- **Achieved 100% Client Retention:** All 6 large-scale sites I built remain active in production years after deployment, demonstrating high-quality implementation and client satisfaction. Each site continues serving dental practices with 40+ pages of content, consistent performance, and zero critical issues requiring rebuilds.
+- **Achieved 100% Client Retention:** All 6 large-scale sites he built remain active in production years after deployment, demonstrating high-quality implementation and client satisfaction. Each site continues serving dental practices with 40+ pages of content, consistent performance, and zero critical issues requiring rebuilds.
 
 ### Technologies & Skills
 React 17, TypeScript, Next.js, Jekyll, Liquid, YAML, HTML5, SCSS, AWS EC2, Git, Adobe XD
 
 ### Business Impact
 
-Reusable template system transformed economics of site delivery - the templates cut a typical site build from about 2 weeks to about 2 days. This enabled company to offer "proven designs" at lower cost/faster delivery, becoming competitive advantage for client acquisition. Six large sites delivered represented significant revenue during 8-month tenure. Notably, **100% of clients I built sites for remain active customers** - all 6 sites are still running in production years later, demonstrating quality and client satisfaction with deliverables.
+Reusable template system transformed economics of site delivery - the templates cut a typical site build from about 2 weeks to about 2 days. This enabled company to offer "proven designs" at lower cost/faster delivery, becoming competitive advantage for client acquisition. **100% of clients he built sites for remain active customers** - all 6 sites are still running in production years later, demonstrating quality and client satisfaction with deliverables.
 
 ### Technical Challenges & Solutions
 **Challenge:** Building reusable Jekyll templates that could accommodate diverse client needs while maintaining code quality and avoiding technical debt as template library grew.
 
-**Solution:** Established modular component architecture with clear separation between core template structure and customizable elements. Created comprehensive documentation of template patterns and YAML configuration options. This enabled non-developers to safely make content changes while I maintained technical foundation, scaling to 6 production sites without architectural refactoring.
+**Solution:** Established modular component architecture with clear separation between core template structure and customizable elements. Created comprehensive documentation of template patterns and YAML configuration options. This enabled non-developers to safely make content changes while he maintained the technical foundation, scaling to 6 production sites without architectural refactoring.
 
 ---
 
@@ -202,13 +204,15 @@ Reusable template system transformed economics of site delivery - the templates 
 **Location:** Remote
 
 ### Context
-Early-stage startup in the health and beauty space exploring multiple business models. As the second technical hire, I owned the entire customer-facing Shopify platform while the company pivoted through different strategies, requiring extreme agility and rapid iteration.
+Early-stage startup in the health and beauty space exploring multiple business models. As the second technical hire, he owned the entire customer-facing Shopify platform while the company pivoted through different strategies, requiring extreme agility and rapid iteration.
 
 ### Key Accomplishments
 
 - **Led Complete Rebrand Migration:** Executed full platform rebrand from in 3 weeks with only a few minutes of downtime at cutover. Migrated inventory, customer data, and order history while updating all visual assets and copy.
 
-- **Built Data Visualization System:** Developed customer rewards dashboard using JavaScript with c3.js, d3.js, and Three.js for engaging data visualizations.
+- **Built Data Visualization System:** Developed customer rewards dashboard using JavaScript with c3.js, d3.js, and Three.js, showing data from PostgreSQL.
+
+- **Production Incident:** Took the 6 a.m. call when a contractor's push knocked the store offline, found the problem and got it back up.
 
 - **Optimized for Conversion:** Reduced page load time by 18% through aggressive optimization including deferral, code-splitting, tree-shaking, and lazy loading.
 
@@ -232,11 +236,11 @@ Enabled company to rapidly test multiple business models through fast 2-3 week d
 
 ### Pre-Engineering Experience (Brief)
 
-Before transitioning to software engineering, I spent ~6 years in management and IT infrastructure roles that provided invaluable business context and leadership skills. As a manager at Marathon Products (2015-2020), I led cross-functional teams, managed stakeholder relationships, and drove process improvements that saved 100+ hours annually. I implemented help desk and bug tracking systems from scratch, improved response times by 50%, and administered ISO 9001 compliance programs.
+Before transitioning to software engineering, Mikkel spent about five years at Marathon Products (2015-2020), a small manufacturer of data-logging hardware and software. He handled all technical customer support, from setup and calibration to getting data out of the devices, and was promoted to manager. He rewrote the documentation and support process, cutting support tickets 30% and repeat issues 75%. He also set up help desk and bug tracking systems and administered ISO 9001 compliance programs.
 
-This diverse background gives me a unique perspective on how software impacts business outcomes. I understand the frustrations of non-technical stakeholders, the importance of clear documentation, and how to translate technical concepts into business value. My management experience means I excel at cross-functional collaboration, mentoring junior developers, and navigating organizational dynamics that pure engineers sometimes struggle with.
+What carries over: working with non-technical people, writing clear documentation and improving processes.
 
-**Why I transitioned to engineering:** The intellectual challenge and creative problem-solving of software development aligned perfectly with my passion for continuous learning and building impactful solutions.
+**Why he moved to engineering:** The intellectual challenge and creative problem-solving of software development appealed to him, along with continuous learning and building things.
 
 ---
 
@@ -244,22 +248,14 @@ This diverse background gives me a unique perspective on how software impacts bu
 
 ### Technical Expertise
 
-- **Front End:** Deep expertise in web fundamentals (HTML5, CSS3, SCSS, JavaScript ES6+), with experience in the React ecosystem (React, TypeScript, Next.js), Angular, Jekyll, Shopify (Liquid), and ASP.NET Razor Pages. Passionate about performance optimization, achieving 18%-25% improvements across multiple projects.
+- **Front End:** Strongest area. Web fundamentals (HTML5, CSS3, SCSS, JavaScript ES6+), with experience in the React ecosystem (React, TypeScript, Next.js), Angular, Jekyll, Shopify (Liquid), and ASP.NET Razor Pages. Cut load time by 18% at Kul and about 25% at Jefferson Health.
 
 - **Full-Stack:** Comfortable across the stack with Python, Node.js, ASP.NET, Next.js, and various databases. Can own features end-to-end and understand backend constraints when designing front end solutions.
 
-- **AI/ML:** Early adopter integrating LLMs and generative AI into applications. Experience with prompt engineering, MCP orchestration, and practical ML applications in production (this AI agent you are speaking to is an example). Also built an NL-to-SQL analytics proof of concept on contract, as sole engineer, which ran on a staging server. Designed a multi-agent orchestration workflow that routes work across models based on task type, cost, and capability fit — specifically to compensate for where frontier coding agents fail. For the analytics proof of concept, evaluated 15+ open-source and commercial LLMs.
+- **AI/ML:** Early adopter integrating LLMs and generative AI into applications. Experience with prompt engineering and MCP servers. Built this AI assistant, a personal project that is live in production. Also built an NL-to-SQL analytics proof of concept on contract, as sole engineer, which ran on a staging server. Designed a multi-agent orchestration workflow that routes work across models based on task type, cost, and capability fit — specifically to compensate for where frontier coding agents fail. For the analytics proof of concept, evaluated 15+ open-source and commercial LLMs.
 
-- **DevOps/Infrastructure:** Established CI/CD pipelines at multiple companies, comfortable with AWS, Azure, Docker, and Kubernetes. Focus on developer experience and deployment automation.
+- **DevOps/Infrastructure:** Built the CI/CD pipeline at Jefferson Health. Has used AWS (EC2, S3), Azure DevOps and Docker. Kubernetes is limited exposure at Intrinsic only. He is not a DevOps specialist.
 
-### Soft Skills & Leadership
+### Working With Others
 
-Strong stakeholder communication refined through management background - I translate technical complexity into business impact. Natural mentor who's trained multiple teams on new technologies and workflows. Excel at async collaboration in remote environments while bringing energy to in-person brainstorming sessions.
-
-### What I Bring to Teams
-
-- **Business-Minded Engineering:** I ship features that move metrics, not just clean code. Every technical decision considers user impact and business value.
-
-- **Rapid Adaptation:** Proven ability to join teams and start contributing immediately, regardless of tech stack. From React to Shopify to Google-scale Angular, I learn fast and ship faster.
-
-- **Process Improvement DNA:** Consistently identify and fix workflow inefficiencies. Nearly every team I've joined has adopted better practices around testing, deployment, or documentation based on my initiatives.
+Clear communication with non-technical people, from his support and management background. Trained the Jefferson Health team on a new workflow. Comfortable with async, remote collaboration.

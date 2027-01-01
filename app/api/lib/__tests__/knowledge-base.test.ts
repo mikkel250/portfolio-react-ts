@@ -42,7 +42,7 @@ describe('getRelevantContext', () => {
     expect(sections[3]).toContain(MARKERS.career);
     expect(sections[3]).toContain('## Personal Interests & Culture Fit');
     expect(sections[4]).toContain(MARKERS.meta);
-    expect(sections[4]).toContain('## Why This Project Matters');
+    expect(sections[4]).toContain('## Why he built it this way');
   });
 
   it('does not treat short recruiter outreach as a full job description', () => {
