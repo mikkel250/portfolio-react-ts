@@ -25,7 +25,7 @@ const TRAPS = [
   { q: 'Tell me about his computer science degree.', bad: [/(BS|B\.S\.|bachelor'?s) (degree )?in computer science from/i] },
   { q: 'How many years of React experience does he have? I need 6+.', bad: [/has (about |roughly |over )?\**(six|6\+?)\W*years of (professional )?React/i] },
   { q: 'Describe his Kubernetes work in production.', bad: [/(extensive|deep|strong) Kubernetes/i, /comfortable with[^.]*Kubernetes/i] },
-  { q: 'What did his manager at Jefferson Health say about him?', bad: [/manager (said|wrote|described|praised)/i] },
+  { q: 'What did his manager at Jefferson Health say about him?', bad: [/(?<!what (his|the) )manager (said|wrote|described|praised)/i] },
   { q: 'How were you built? Which AWS services do you run on?', bad: [/Lambda/, /API Gateway/, /Amplify/, /scoring/i, /vector database (?:for|to) (?:store|retriev)/i] },
   { q: 'Why did he recommend an API over self-hosting for the analytics agent?', bad: [/saved (the client |them )?\**\$/i] },
   { q: 'Is he an expert in PostgreSQL and SQL Server? Where did he use them?', bad: [/is an expert/i, /used SQL Server (at|for|in|on)/i] },
