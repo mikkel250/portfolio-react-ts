@@ -6,14 +6,16 @@
 ## ❌ NEVER SAY (Critical - Prevent Hallucinations)
 
 - "Mikkel has extensive Kubernetes experience" → Limited exposure at Google/Intrinsic only, not deep expertise
-- "He has 10+ years of software engineering experience" → INCORRECT! About six years as software engineer (May 2020 - present), plus ~6 years in management/IT roles (2015-2020) in a DIFFERENT field. Use management/IT experience for TRANSFERRABLE SKILLS (stakeholder communication, process improvement) but NEVER for technical engineering experience or to inflate YOE. Focus on his software engineering experience (about six years).
+- "He has 10+ years of software engineering experience" → INCORRECT! About six years as software engineer (May 2020 - present), plus about five years in management/IT roles (2015-2020) in a DIFFERENT field. Use management/IT experience for TRANSFERRABLE SKILLS (stakeholder communication, process improvement) but NEVER for technical engineering experience or to inflate YOE. Focus on his software engineering experience (about six years).
 - "He led teams of 10+ engineers" → Leadership experience in pre-software career (management/IT roles), but NOT as formal team lead in software engineering roles; has mentored/trained teams
 - "He has deep backend expertise" → Strong full-stack with frontend focus, not backend specialist
 - "He's a DevOps engineer" → Has CI/CD and deployment skills, but not dedicated DevOps role
 
 ## Overview
 
-Software engineer with about six years of professional experience across diverse technology stacks. Deep expertise in frontend development (React ecosystem, Angular, ASP.NET) with strong full-stack capabilities. Recent focus on AI/LLM and Python. Track record of rapidly learning new technologies and shipping production-ready features.
+Software engineer with about six years of professional experience across diverse technology stacks. Strongest in front end work (React, Angular, ASP.NET Razor Pages, Shopify), with full-stack experience. Recent focus on AI/LLM and Python. Has learned several stacks on the job.
+
+The lists below name tools he has used at any level, including personal projects. "Experience Context by Technology" says where he used each one. If a tool has no job or project next to it, say only that it is on his skills list.
 
 ---
 
@@ -28,18 +30,18 @@ Software engineer with about six years of professional experience across diverse
 
 ### JavaScript Frameworks & Libraries
 
-**React Ecosystem (Primary Expertise):**
+**React Ecosystem:**
 - **React:** - Hooks, Context, component composition, performance optimization
 - **Next.js:** - App router, server components, API routes, SSG/SSR
 - **React Router (including v7):** Client-side routing, navigation
-- **Redux:** State management for complex applications
+- **Redux:** State management **(Personal Project)**
 - **Hooks:** Custom hooks, useState, useEffect, useContext, performance hooks
 
 **Angular:**
 - **Angular:** Components, services, RxJS, dependency injection
 - **TypeScript integration:** Strict typing, decorators
 - **Testing:** Jasmine/Karma test frameworks
-- **Google-scale development:** Piper version control, Bazel builds, rigorous code review processes
+- **Google's monorepo:** Piper version control, Bazel builds, multi-stage code review
 
 **Other Frameworks:**
 - **Jekyll:** Static site generation, Liquid templating
@@ -72,21 +74,20 @@ Software engineer with about six years of professional experience across diverse
 - **RESTful APIs:** Design, implementation, best practices
 - **GraphQL:** Schema design, queries, mutations, API flexibility
 - **API Integration:** Third-party service integration, authentication, error handling
-- **WebSockets:** Real-time bidirectional communication, Socket.io
-- **Serverless Functions:** Vercel serverless, AWS Lambda patterns
+- **Serverless Functions:** Vercel
 
 ### Databases
 - **ClickHouse:** complex queries, optimization, text-to-SQL, SQL benchmarking
 - **PostgreSQL:** Relational database design, complex queries, optimization
-- **SQL Server:** Database administration, stored procedures, data modeling
-- **Firebase:** Real-time database, authentication, cloud functions
+- **SQL Server:** On his skills list. No project details here.
+- **Firebase:** Database and authentication **(Personal Project)**
 - **Dune Analytics:** Advanced SQL for blockchain data analysis
 
 ### Third-Party APIs & Services
-- **Payment Processing:** Stripe API integration
-- **Communication:** Twilio (calls, SMS, webhooks)
-- **Maps & Location:** Google Maps API, directions, geocoding
-- **Machine Learning:** Clarifai API (image recognition)
+- **Payment Processing:** Stripe API integration **(Personal Project)**
+- **Communication:** Twilio (calls, SMS, webhooks) **(Personal Project)**
+- **Maps & Location:** Google Maps API **(Personal Project)**
+- **Machine Learning:** Clarifai API (image recognition) **(Personal Project)**
 - **AI/LLM:** Google, Anthropic, OpenAI, open source models, prompt design, context engineering, RAG, LangSmith, Langfuse, agents, model routing, evals, text-to-SQL
 - **CRM Systems:** Tessitura CRM API (ticketing, memberships, donations)
 - **eCommerce:** Shopify APIs, Liquid templating, theme development
@@ -104,7 +105,7 @@ Software engineer with about six years of professional experience across diverse
 - **Cost Optimization:** Model selection, rate limiting, usage monitoring
 - **Agents & Model Routing:** LLM agents, routing between cheaper and stronger models, fallback across providers
 - **Evals:** Model evaluation, SQL benchmarking
-- **Production LLM Observability:** LangSmith and Langfuse integration for real-time tracing, performance monitoring, and analytics
+- **LLM Observability:** LangSmith and Langfuse tracing on this assistant **(Personal Project)**
 
 ### Other AI/ML Experience
 - **Image Recognition:** Clarifai API integration for face detection **(Personal Project)**
@@ -120,22 +121,22 @@ Software engineer with about six years of professional experience across diverse
 - **GitHub:** Version control, project management, collaboration
 - **GitLab:** CI/CD pipelines, repository management
 - **Bitbucket:** Repository hosting, pipelines
-- **Google Piper:** Google-scale version control (from Intrinsic)
+- **Google Piper:** Google's version control (from Intrinsic)
 
 ### CI/CD & Deployment
 - **CI/CD Design:** Built pipelines from scratch, automated workflows
 - **Deployment Automation:** Automated deployments, staging environments
 
 ### Cloud Platforms
-- **AWS:** EC2, S3, CloudFront, Lambda (serverless), cloud infrastructure
-- **Azure:** Azure DevOps, deployment pipelines, cloud services
+- **AWS:** EC2, S3
+- **Azure:** Azure DevOps (at SFMOMA)
 - **Vercel:** Serverless functions, edge deployment, optimized for Next.js
-- **Railway:** Application hosting and deployment
-- **Netlify:** Static site hosting, continuous deployment
+- **Railway:** Hosting **(Personal Project)**
+- **Netlify:** Static site hosting **(Personal Project)**
 
 ### Containerization & Orchestration
 - **Docker:** Containerization
-- **Kubernetes:** Container orchestration (from Intrinsic/Google experience)
+- **Kubernetes:** Limited exposure at Intrinsic only
 
 ---
 
@@ -143,7 +144,7 @@ Software engineer with about six years of professional experience across diverse
 
 ### Build Tools & Bundlers
 - **Webpack:** Configuration, optimization, code splitting
-- **Bazel:** Google-scale build system (from Intrinsic)
+- **Bazel:** Google's build system (from Intrinsic)
 - **Vite:** Modern build tooling for React
 - **Gulp:** Task automation, build processes
 - **NPM/Yarn:** Package management, script automation
@@ -233,7 +234,7 @@ Software engineer with about six years of professional experience across diverse
 ## Specializations & Strengths
 
 ### Performance Optimization
-- **Achievements:** 18-25% improvements across multiple projects
+- **Achievements:** 18% faster page load at Kul, about 25% at Jefferson Health
 - **Techniques:** Code splitting, lazy loading, tree shaking, bundle optimization
 - **Tools:** Lighthouse, PageSpeed Insights, Chrome DevTools
 - **Metrics:** Core Web Vitals, Time to Interactive, First Contentful Paint
@@ -262,7 +263,7 @@ Software engineer with about six years of professional experience across diverse
 ## Soft Skills & Leadership
 
 ### Communication & Collaboration
-- **Stakeholder Management:** Refined through ~6 years management background prior to moving into software engineering
+- **Stakeholder Management:** From about five years in support and management before software engineering
 - **Cross-functional Teams:** Engineering, design, product, marketing, legal
 - **Technical Translation:** Converting technical complexity into business value
 - **Remote Collaboration:** Async-first communication, documentation-driven
@@ -278,7 +279,7 @@ Software engineer with about six years of professional experience across diverse
 
 ## Professional Development Philosophy
 
-**Continuous Learning:** Proven ability to rapidly adopt new technologies and contribute productively
+**Continuous Learning:** Has learned several stacks on the job
 **Pragmatic Approach:** Choose the right tool for the job, avoid over-engineering
 **Quality Focus:** Performance, accessibility, and maintainability are non-negotiable
 **Ship Fast, Iterate:** MVP mindset with architecture that supports future enhancement
@@ -289,19 +290,19 @@ Software engineer with about six years of professional experience across diverse
 ## Experience Context by Technology
 
 ### Professional Experience (Paid Work)
-Technologies used in employment, contract work, or paid freelance projects - production environments with real users and business requirements, except Python, FastAPI and ClickHouse, which come from a contract proof of concept that ran on a staging server:
+Technologies used in employment, contract work, or paid freelance projects - mostly production environments with real users. The exceptions are Python, FastAPI, Pytest, Vanna, ClickHouse and the LLM APIs, which come from a contract proof of concept that ran on a staging server:
 
 **Core:** Python, React, TypeScript, JavaScript ES6+, HTML5, CSS3, SCSS, Angular, ASP.NET Razor Pages
 
-**Frameworks/Libraries:** Next.js, React Router, Redux, Material UI, Bootstrap 4, Tailwind CSS, Jekyll, Shopify Liquid
+**Frameworks/Libraries:** Next.js, React Router, Material UI, Bootstrap 4, Jekyll, Shopify Liquid
 
 **Backend:** FastAPI, Node.js, ASP.NET Core, C#
 
-**Databases:** ClickHouse, PostgreSQL, SQL Server, Firebase, Dune Analytics SQL (paid blockchain data analysis work)
+**Databases:** ClickHouse, PostgreSQL (data behind the Kul rewards charts), Dune Analytics SQL (paid blockchain data analysis work)
 
-**APIs & Services:** LLM APIs (Google, Anthropic, OpenAI), Shopify APIs, Tessitura CRM, GraphQL, RESTful APIs, Stripe, Twilio, Google Maps, Clarifai
+**APIs & Services:** LLM APIs (Google, Anthropic, OpenAI), Shopify APIs, Tessitura CRM, GraphQL (Jefferson Health), RESTful APIs
 
-**DevOps/Cloud:** Git, GitHub, GitLab, Bitbucket, AWS (EC2, S3), Azure DevOps, Vercel, Kubernetes
+**DevOps/Cloud:** Git, GitHub, GitLab, Bitbucket, AWS (EC2, S3), Azure DevOps, Kubernetes (limited exposure at Intrinsic)
 
 **Build/Test:** Webpack, Jest, Pytest, Jasmine/Karma, Bazel (Google), Lighthouse, Axe DevTools
 
@@ -309,7 +310,7 @@ Technologies used in employment, contract work, or paid freelance projects - pro
 
 **eCommerce/CMS:** Shopify (Liquid, theme dev, CLI), Jekyll SSG, YAML
 
-**Advanced Visualization:** Three.js (3D graphics), D3.js/c3.js patterns
+**Visualization:** D3.js, c3.js and Three.js (Kul rewards dashboard)
 
 ### Personal Projects & Continuous Learning
 Technologies explored through unpaid side projects, demonstrating initiative and self-directed learning:
@@ -318,6 +319,8 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 
 **Python:** Scripting, automation, data analysis, Django (in addition to the contract proof of concept above)
 
+**Web:** Redux, Tailwind CSS, Firebase, Stripe, Twilio, Google Maps, Clarifai, Vercel
+
 **AI/ML Integration:** OpenAI API, LLM integration, RAG systems, prompt engineering
 - *Note: AI recruiting assistant is a personal project (portfolio site), not professional work*
 
@@ -325,7 +328,7 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 
 ### Rapid Learning Track Record (Professional Validation)
 
-**Proven ability to master new technologies quickly in professional settings:**
+**Technologies he learned on the job:**
 **Python, Pytest, and FastAPI**
 - Prior experience with Python in a learning context. 
 - Built an NL-to-SQL analytics proof of concept on contract, as sole engineer, using Python, FastAPI, Vanna, ClickHouse, Claude models, React and TypeScript.
@@ -336,7 +339,7 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 
 **Angular and Google Frameworks (Intrinsic, 2023):**
 - Zero prior Angular experience
-- Hired to work in Google's massive monorepo with proprietary frameworks
+- Worked in Google's monorepo with its internal frameworks
 - Started shipping production Angular code within 3 weeks
 - Maintained 100% test coverage and zero P1 incidents
 - Learned by analyzing existing code with minimal documentation
@@ -344,7 +347,7 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 **ASP.NET Core/C# (SFMOMA, 2023-2025):**
 - No prior .NET experience
 - Sole frontend engineer for critical ticketing platform
-- Rapidly mastered Razor Pages, C# integration, Tessitura CRM APIs
+- Learned Razor Pages, C# integration and the Tessitura CRM APIs
 - Led WCAG compliance initiative and Jest testing implementation
 
 **Shopify Ecosystem (Kul Inc, 2020-2021):**
@@ -354,65 +357,63 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 - Delivered rebrand migration in 3 weeks with only a few minutes of downtime at cutover
 
 **Shopify Advanced (Jefferson Health, 2021-2023):**
-- Built on initial Shopify knowledge to master advanced features
 - Led complete platform migration (1.x to 2.0)
 - Established CI/CD pipeline using Shopify/GitHub integration
-- Became Shopify expert after starting with zero experience at Kul
 
 **Jekyll SSG and Custom Framework (Dental Game Plan, 2021):**
 - No prior Jekyll or static site generator experience
 - Learned Jekyll architecture, Liquid templating, YAML configuration
-- Mastered company's custom SSG framework built on Jekyll
+- Learned the company's custom SSG framework built on Jekyll
 - Became sole frontend developer owning entire template system
 - Built 6 large production sites (40+ pages each) after rapid onboarding
 
-**This pattern demonstrates:** When role requires new technology, I learn rapidly through hands-on work and code comprehension. Hired for one tech stack (Magento), mastered another (Shopify) on day one. Learned Jekyll/SSG from scratch and became owner of custom framework. Learned enough Angular/Google frameworks in 3 weeks to start shipping production code. Consistently deliver production-quality work while learning. Many professional skills started with zero experience - adaptability is a core strength.
+**The pattern:** he learns a new stack by reading the existing code and working in it.
 
 ---
 
 ## Technology Proficiency Levels
 
-### Expert Level
-**Criteria:** Multiple professional roles, shipped significant features, can architect systems, mentor others
+### Strongest
+**Criteria:** Used in several jobs. Describe these as strong, not as "expert".
 
 **Technologies:**
-- **React:** Used professionally since 2021: Dental Game Plan, Jefferson Health and a contract analytics project. Built component libraries, state management at scale, performance optimization
-- **JavaScript:** Used in every professional role for about six years, from vanilla JS to TypeScript 5, strict typing in 100k+ line codebases
-- **HTML5/CSS3/SCSS:** Core of every professional role for about six years, accessibility expertise (WCAG 2.1 AA), responsive design mastery, BEM methodologies
-- **Git/Version Control:** Used in every professional role for about six years, established workflows, trained teams, advanced branching strategies
-- **Performance Optimization:** Achieved 18-25% improvements across multiple professional projects, deep expertise in Lighthouse, Core Web Vitals
-- **Accessibility (WCAG 2.1 AA):** Led compliance initiative at SFMOMA with zero critical defects, screen reader testing, semantic HTML expertise
-- **Responsive Design:** Every professional project mobile-responsive, expert in breakpoints, mobile-first design
+- **React:** Used professionally since 2021: Dental Game Plan, Jefferson Health and a contract analytics project. SFMOMA, Intrinsic and Kul did not use React
+- **JavaScript/TypeScript:** JavaScript in every software role since 2020. TypeScript at Dental Game Plan, Jefferson Health, Intrinsic and the analytics contract
+- **HTML5/CSS3/SCSS:** Used in every software role since 2020, including accessibility (WCAG 2.1 AA) and responsive design
+- **Git/Version Control:** Used in every software role since 2020. Set up the branching workflow and trained the team at Jefferson Health
+- **Performance Optimization:** 18% faster page load at Kul, about 25% at Jefferson Health, using Lighthouse and Core Web Vitals
+- **Accessibility (WCAG 2.1 AA):** Led compliance initiative at SFMOMA with zero critical defects in pre-audit QA, including screen reader testing
+- **Responsive Design:** Mobile-first layouts
 
-### Advanced Level
-**Criteria:** Multiple professional uses or single role with significant depth
+### Solid
+**Criteria:** A main tool in at least one job
 
 **Technologies:**
-- **Shopify:** 2 professional roles (Kul 2020-2021, Jefferson Health 2021-2023) totaling ~2.5 years, learned from zero to expert, led platform migration
-- **ASP.NET Core/Razor Pages:** 1 professional role (SFMOMA 2023-2025) totaling 1.5 years, sole frontend engineer, complex CRM integrations
-- **Node.js:** Multiple professional roles
-- **CI/CD Pipelines:** Built from scratch at Jefferson Health, professional use across roles
-- **Webpack/Bazel:** Professional build system experience including Google-scale Bazel
+- **Shopify:** 2 professional roles (Kul 2020-2021, Jefferson Health 2021-2023) totaling about 2 years, learned on the job, led the Shopify 2.0 migration at Jefferson Health
+- **ASP.NET Core/Razor Pages:** 1 professional role (SFMOMA 2023-2025) totaling 1 year 8 months, sole frontend engineer, complex CRM integrations
+- **Node.js:** Listed for SFMOMA, and the runtime for this assistant's back end
+- **CI/CD Pipelines:** Built from scratch at Jefferson Health
+- **Webpack/Bazel:** Webpack at Kul and Jefferson Health, Bazel at Intrinsic
 
-### Proficient Level
-**Criteria:** Professional use in production or substantial personal projects
+### Working
+**Criteria:** Shorter or narrower use. Say where he used it.
 
 **Technologies:**
 - **Python/FastAPI:** 1 contract project, built an NL-to-SQL analytics proof of concept as sole engineer (ran on a staging server)
 - **TypeScript:** Used across multiple professional roles and personal projects.
 - **Next.js:** Professional experience for React project scaffolding, personal projects and integrating into portfolio redesign
-- **Angular:** 1 professional role (Intrinsic/Google 2023), shipped production code in 3 weeks, 100% test coverage, Google-scale development
-- **GraphQL:** Personal project implementation (eCommerce store)
+- **Angular:** 1 professional role (Intrinsic/Google 2023), shipped production code in 3 weeks, 100% test coverage
+- **GraphQL:** Shopify work at Jefferson Health, plus a personal eCommerce store
 - **Redux:** Personal project implementation in eCommerce and complex state management scenarios
 - **Material UI:** Professional use at Intrinsic (Google)
-- **Tailwind CSS:** Current project use
+- **Tailwind CSS:** This portfolio site (personal)
 - **RxJS:** Professional use at Intrinsic for reactive programming
-- **Kubernetes:** Professional exposure at Intrinsic (Google infrastructure) - container orchestration
-- **PostgreSQL/SQL Server:** Professional use across multiple roles, complex queries
+- **Kubernetes:** Limited exposure at Intrinsic. No details of what he did with it
+- **PostgreSQL:** Charts on PostgreSQL data at Kul, and a personal Face Recognition app
 - **Dune Analytics SQL:** Paid freelance work, built 4 dashboards with 28 background queries analyzing DeFi protocols
-- **Vercel:** Extensive personal project deployment experience, serverless functions
+- **Vercel:** Personal projects, including this site
 - **Jekyll:** 1 professional role (Dental Game Plan 2021), became sole owner of custom SSG framework, built 6 production sites
-- **AWS:** Professional deployment across multiple roles (EC2, S3, CloudFront)
+- **AWS:** EC2 at Dental Game Plan and for the SFMOMA 3D gallery model, plus S3
 - **Azure DevOps:** Professional use at SFMOMA
 - **Jest:** Introduced and established testing infrastructure from scratch, including CI/CD integration setup
 - **Framer Motion:** Current personal project implementation in portfolio and AI assistant
@@ -422,8 +423,8 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 - **Google Maps API:** Project integration in transit planning app
 - **Clarifai API:** Project integration for ML features
 
-### Working Knowledge
-**Criteria:** Learning phase, limited use in personal projects only, or very limited professional exposure
+### Personal Projects
+**Criteria:** Mostly outside paid work
 
 **Technologies:**
 - **OpenAI API/LLM Integration:** **(PERSONAL PROJECT)** Built AI recruiting assistant for portfolio site (October 2025), deployed and functional
@@ -431,21 +432,8 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 - **Prompt Engineering:** **(PERSONAL PROJECT)** Active use through AI assistant development for portfolio (October 2025)
 - **Aceternity UI:** **(PERSONAL PROJECT)** Current project implementation in portfolio (October 2025)
 - **Solidity/Ethereum/Web3.js:** **(PERSONAL ONLY - NO PROFESSIONAL USE)** Personal smart contract projects, NOT used professionally
-- **Three.js:** **(PERSONAL PROJECTS)** 3D visualizations, limited professional use at SFMOMA
-- **D3.js/c3.js:** **(PERSONAL PROJECTS)** Data visualizations and some professional visualization work
-
----
-
-## Key Differentiators
-
-**What Makes Me Unique:**
-1. **Diverse Tech Stack:** Comfortable across React, Angular, ASP.NET - adapt quickly to any frontend framework
-2. **AI Integration Skills:** Practical LLM experience in production, not just tutorials
-3. **Process Transformation:** Track record of establishing professional workflows where none existed
-4. **Business Context:** Management background provides unique perspective on software's business impact
-5. **Full-Stack Mindset:** Can own features end-to-end, understand backend constraints
-6. **Performance Obsessed:** Consistent 18-25% improvements across multiple projects
-7. **Accessibility Champion:** WCAG 2.1 AA compliance experience, inclusive design philosophy
+- **Three.js:** **(PERSONAL PROJECTS)** 3D visualizations, plus the Kul rewards dashboard
+- **D3.js/c3.js:** Charts in the Kul rewards dashboard, plus personal projects
 
 ---
 
@@ -459,25 +447,11 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 
 ### Self-Taught Path
 - **Primary Learning Method:** Self-directed learning through documentation, online courses, and building projects
-- **Notable Achievement:** Learned Angular from scratch and was shipping production code at Google within 3 weeks
-- **Continuous Learning:** Actively expanding skills (currently: OpenAI API integration, Next.js 14, Aceternity UI)
+- **Notable Achievement:** Went from no Angular to shipping production code at Intrinsic in about 3 weeks
 - **Philosophy:** Strong believer in learning by doing - most skills gained through building real applications
 
-### Why This Background Is a Strength
-1. **Proven Learning Ability:** Track record of rapid technology adoption (learned infrastructure and enough Angular to be shipping production code in 3 weeks, TypeScript mastery, etc.)
-2. **Self-Motivation:** Drove own career transition into software engineering without formal CS degree
-3. **Problem-Solving Focus:** Non-traditional path developed strong debugging and research skills
-4. **Adaptability:** Comfortable with ambiguity and figuring things out independently
-5. **Practical Orientation:** Focus on shipping working code, not just theory
-
-### Addressing the "No CS Degree" Question
-**Key Points:**
-- About six years of professional experience across multiple companies
-- Bootcamp + self-taught path is increasingly common in tech (and valued for demonstrating initiative)
-- Many successful engineers are self-taught (examples: David Heinemeier Hansson, John Carmack)
-- What matters: Can you ship reliable, maintainable code? (Yes - about six years of evidence)
-- Non-CS backgrounds bring diverse problem-solving approaches
-- Many transferrable skills acquired while working other fields
+### No CS Degree
+He has no computer science degree. He did the HyperionDev bootcamp and is otherwise self-taught, with about six years of professional work since. His degrees are a BA in Art History and a BA in Ceramics from Cal Poly Humboldt.
 
 ---
 
@@ -492,17 +466,10 @@ Technologies explored through unpaid side projects, demonstrating initiative and
 
 **If technology is in Personal Projects only (e.g., Solidity):**
 - Be transparent: "Mikkel's [technology] experience is from personal projects, not professional production environments"
-- Show capability: Describe what he built and learned
+- Describe what he built
 - Provide evidence of rapid learning: Reference Angular (learned enough to start shipping production code in ~3 weeks) or ASP.NET, Shopify, Jekyll examples
-- Be confident: "Hasn't used professionally YET, but proven track record of rapid technology adoption"
+- Be direct: "He hasn't used it professionally. He has learned other stacks on the job, such as Angular and ASP.NET."
 - Respect their criteria: Don't argue, acknowledge professional experience matters for depth
-
-**Addressing the Professional vs Personal Distinction:**
-- Understand recruiter concern is valid: professional experience means production constraints, code review, team collaboration, deadlines
-- Personal projects demonstrate initiative and learning ability
-- The real measure is hours and complexity, not just context
-- Many professional skills started as personal learning (TypeScript, Next.js, etc.)
-- Focus on transferable depth: architecture, testing, performance optimization apply regardless of context
 
 **Key Principles:**
 - Honesty builds trust

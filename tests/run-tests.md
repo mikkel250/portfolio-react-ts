@@ -167,3 +167,14 @@ Verify:
 - [ ] A/B test different prompt variations
 - [ ] Analytics (track query types, response quality)
 
+
+## Trap questions (made-up claims)
+
+Run these after changing the model, the chat prompt or the knowledge base. Start the app first, or pass a deployed URL.
+
+```bash
+npm run eval:traps                       # http://localhost:3000
+npm run eval:traps -- https://your-site  # a deployed site (15 messages an hour per IP)
+```
+
+Local runs use the production prompt from Langfuse when its keys are set. To test prompt edits, start the app with `LANGFUSE_PUBLIC_KEY= LANGFUSE_SECRET_KEY= npm run dev`. The pattern checks only catch known mistakes, so read the replies too.

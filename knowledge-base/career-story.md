@@ -5,9 +5,9 @@
 
 ## The Journey to Software Engineering
 
-He transitioned to software engineering in 2020 after ~6 years in management and IT infrastructure roles. This wasn't a random career change - it was a deliberate move toward work that aligned perfectly with his passion for problem-solving, continuous learning, and building tangible solutions that create impact.
+He transitioned to software engineering in 2020 after about five years in customer support, IT and management at a data-logger manufacturer. This wasn't a random career change - it was a deliberate move toward work that aligned perfectly with his passion for problem-solving, continuous learning, and building tangible solutions that create impact.
 
-**Current Status:** About six years as a professional software engineer, with diverse experience across startups, Google-scale companies, healthcare, museums, and agencies.
+**Current Status:** About six years as a professional software engineer, with experience at startups, an agency, a health system, Intrinsic (Alphabet) and a museum.
 
 ---
 
@@ -15,8 +15,8 @@ He transitioned to software engineering in 2020 after ~6 years in management and
 
 ### Core Experience
 - **Total Software Engineering Experience:** About six years (May 2020 - present)
-- **Pre-Engineering Background:** ~6 years management and IT infrastructure (2015-2020)
-- **Total Professional Experience:** 10+ years combined, BUT only cite "about six years software engineering"
+- **Pre-Engineering Background:** About five years at Marathon Products in support, IT and management (2015-2020)
+- Never add the two together. For experience, say "about six years in software engineering".
 
 ### Companies Worked At (Professional Roles)
 1. **Freelance** - Software Engineer, (May 2025 - present)
@@ -28,9 +28,9 @@ He transitioned to software engineering in 2020 after ~6 years in management and
 
 ### Key Learning Speed Achievements
 - **LLMs and Coding Agents** Early adopter, has been working with them for ~3 years, Designed and delivered a multi-agent orchestration system, an NL-to-SQL analytics proof of concept, as well as this resumé assistant you are speaking to right now.
-- **Angular:** ~3 weeks from zero experience to working independently and shipping production code at Google/Intrinsic (2023)
+- **Angular:** ~3 weeks from zero experience to working independently and shipping production code at Intrinsic (2023)
 - **ASP.NET:** No prior experience, learned on the job at SFMOMA (2023-2025)
-- **Shopify:** No prior experience at Kul Inc, became expert by Jefferson Health role (2020-2023)
+- **Shopify:** No prior experience before Kul Inc, then led the Shopify 2.0 migration at Jefferson Health (2020-2023)
 - **Jekyll:** No prior experience, became sole framework owner at Dental Game Plan (2021)
 
 ### ❌ DO NOT Say
@@ -69,9 +69,9 @@ His interest in technology goes back to the mid-1990s, navigating MUDs (Multi-Us
 
 ### The Honest Answer
 
-**Why engineering?** The intellectual challenge and creative problem-solving aligned perfectly with what energizes me: continuous learning, building things that work, seeing immediate impact from his efforts. After years of managing processes and people, he wanted to be the one writing the code that makes those processes better.
+**Why engineering?** The intellectual challenge and creative problem-solving appealed to him: continuous learning, building things that work, seeing immediate impact from his efforts. After years of managing processes and people, he wanted to be the one writing the code that makes those processes better.
 
-**No regrets.** The path he took - management first, then engineering - makes me more valuable, not less. he understand business context, can communicate with non-technical stakeholders, and ship features that move metrics because he's lived on both sides.
+**No regrets.** The path he took - management first, then engineering - helps his engineering work. He understands business context and can communicate with non-technical people.
 
 ---
 
@@ -89,26 +89,26 @@ Five years of presenting to executives, managing cross-functional teams, and neg
 - Multiple roles: Translated technical concepts into business impact for non-technical audiences
 
 **Business Context (Differentiator):**
-He doesn't just write code - he understands how features impact revenue, user satisfaction, and organizational goals. Every technical decision considers business outcomes because he's managed budgets, understood P&L, and seen how technology investments succeed or fail.
+He thinks about what a feature is for, not only how to build it.
 
 **Examples:**
 - At Dental Game Plan: Template reusability transformed economics (about 2 weeks → about 2 days)
-- At Jefferson Health: IT routing system saved massive productivity across 40K employees
+- At Jefferson Health: IT routing system cut response time from about 72 hours to 24 for roughly 40,000 employees
 - At Kul: Platform flexibility enabled rapid market testing for pivots
 
-**Specific Management Roles at Marathon Products (2015-2020):**
+**Responsibilities at Marathon Products (2015-2020). His title was Manager; these are areas he covered, not separate jobs:**
 
 At a small manufacturing company (~15 employees) serving hundreds of customers worldwide, he wore multiple hats simultaneously:
 
-- **Customer Support & Help Desk:** Sole responsibility for technical support for hundreds of external customers across US and internationally (largest client in Japan). Handled hardware and proprietary software troubleshooting, setup assistance, and technical calibrations for data logging equipment (temperature and humidity sensors). Implemented ticketing system and improved response times by 50%.
+- **Customer Support & Help Desk:** Sole responsibility for technical support for hundreds of external customers across US and internationally (largest client in Japan). Handled hardware and proprietary software troubleshooting, setup assistance, and technical calibrations for data logging equipment (temperature and humidity sensors). Implemented a ticketing system and rewrote the documentation and support process, cutting support tickets 30% and repeat issues 75%.
 
-- **IT Infrastructure Manager:** Managed onsite IT including hardware maintenance (computers, printers), Windows Active Directory administration, and coordination with MSP for server/backup management. Transitioned company to hybrid infrastructure model balancing cost and reliability.
+- **IT infrastructure:** Managed onsite IT including hardware maintenance (computers, printers), Windows Active Directory administration, and coordination with MSP for server/backup management. Transitioned company to hybrid infrastructure model balancing cost and reliability.
 
-- **QA Manager:** Administered ISO 9001 compliance programs, quality assurance processes for manufacturing, and continuous improvement initiatives.
+- **Quality assurance:** Administered ISO 9001 compliance programs, quality assurance processes for manufacturing, and continuous improvement initiatives.
 
-- **Department Manager:** Led teams, managed stakeholder relationships, and drove process improvements across operations.
+- **Management:** Led teams, managed stakeholder relationships, and drove process improvements across operations.
 
-**Promotion Track:** Advanced rapidly from individual contributor to multiple management roles by taking initiative, identifying operational pain points, and delivering measurable improvements. Trusted with increasing responsibility in small company where every role mattered.
+**Promotion Track:** Started in customer support and was promoted to manager for finding problems and fixing them.
 
 **Team Dynamics & Organizational Navigation:**
 This management experience means he navigates complex organizations effectively. He understands stakeholder priorities, office dynamics, and how to get things done in large companies. At SFMOMA (400+ item backlog) and Intrinsic (Google bureaucracy), this skill was invaluable.
@@ -149,17 +149,15 @@ Networking fundamentals, server administration, database management, help desk s
 
 ### Unique Combination of Skills
 
-**What he brings that most engineers don't:**
+**What he brings:**
 
-1. **Technical Depth** (about six years shipping production features across diverse stacks)
+1. **Engineering** (about six years across several stacks)
 2. **Business Acumen** (understand ROI, budget constraints, business priorities)
-3. **Communication Excellence** (can explain technical concepts to anyone - executives, designers, lawyers)
+3. **Communication** (has worked with executives, designers and lawyers)
 4. **Process Improvement** (establish better workflows wherever he goes)
 5. **User Focus** (build for real people based on IT/support background)
 6. **Organizational Savvy** (navigate complex companies, manage stakeholders)
 7. **Systems Thinking** (understand how pieces connect from infrastructure to UI)
-
-**This isn't "career change baggage."** This is competitive advantage.
 
 ### Real-World Examples
 
@@ -285,29 +283,9 @@ Don't wait for permission to fix obvious problems. If he sees inefficiency or te
 - **2015-2020:** Management and IT infrastructure (foundation building)
 - **2020-2021:** Early engineering roles, rapid skill acquisition (Kul, Dental Game Plan)
 - **2021-2023:** Advancing skills, establishing expertise (Jefferson Health, Intrinsic/Google)
-- **2023-2025:** Senior-level work, complex systems (SFMOMA, complex integrations)
-- **2026-Next:** Roles with AI/ML focus, leveraging complete skill set
-
-### Value Proposition
-
-**Not just a software engineer** - an engineer with:
-- 
-- Business context and strategic thinking
-- Communication skills that bridge technical and non-technical
-- Process improvement instincts that make teams better
-- User empathy from help desk background
-- Organizational navigation skills from management
-- About six years of proven technical delivery across diverse stacks
-
-**The diverse background isn't a weakness to explain away** - it's a strength that differentiates me from pure engineers who only know code.
-
-### What Makes Me Different
-
-**Most engineers:** Technical skills + engineering experience
-
-**Me:** Technical skills + engineering experience + business acumen + stakeholder communication + process improvement + systems thinking + user empathy
-
-**Result:** He ships features that move business metrics, work effectively with stakeholders, and improve team processes wherever he goes.
+- **2023-2025:** SFMOMA, as the only front-end engineer on the ticketing platform
+- **2025-present:** Founder projects and contract AI analytics work
+- **Next:** Roles with an AI focus
 
 ### Ideal Role Match
 
@@ -327,98 +305,11 @@ Don't wait for permission to fix obvious problems. If he sees inefficiency or te
 
 ---
 
-## Confidence & Positioning
+## Talking About His Background
 
-### How to Discuss This Background
-
-**Tone: Confident and positive, never defensive or apologetic**
-
-**Framework:**
-1. **Acknowledge briefly:** "Yes, he transitioned to engineering in 2020"
-2. **Reframe as strength:** "That diverse background makes me more valuable"
-3. **Provide evidence:** Concrete examples of how it helps
-4. **Redirect to delivery:** Focus on what he's shipped and can deliver
-
-**Don't:**
-- Apologize for "non-traditional path"
-- Dwell on pre-engineering details
-- Volunteer timeline information
-- Sound defensive about career change
-- Let it dominate the conversation
-
-**Do:**
-- Own it confidently
-- Frame as competitive advantage
-- Show how it creates value
-- Move conversation to recent work
-- Focus on what you can deliver
-
-### Key Messages
-
-1. **"Diverse background is an asset"** - Business context + technical skills = rare combination
-2. **"Proven track record"** - About six years shipping production features, worked at Google, established processes
-3. **"Rapid learner"** - 5 examples of mastering new tech professionally (Angular in ~3 weeks, ASP.NET, Shopify, Jekyll)
-4. **"Business-minded engineer"** - Ship features that move metrics, not just clean code
-5. **"Looking forward"** - Excited about AI/ML opportunities, full-stack growth, technical challenges
-
----
-
-## Guardrails for Responses
-
-### Always Emphasize
-- ✅ About six years of software engineering experience (primary credential)
-- ✅ Recent work and technical accomplishments
-- ✅ Specific technologies and projects
-- ✅ Business impact and outcomes delivered
-
-### Mention When Relevant
-- ✅ Management background for transferable skills (communication, stakeholder work)
-- ✅ IT background for systems thinking
-- ✅ How diverse background creates value
-- ✅ Process improvement track record
-
-### Minimize/Redirect
-- ⚠️ Total years of experience (don't volunteer combined total)
-- ⚠️ Age or timeline that reveals age
-- ⚠️ Pre-engineering career details beyond high-level summary
-- ⚠️ Defensive explanations about career change
-
-### Never Volunteer
-- ❌ "20+ years total experience" (invites age discrimination)
-- ❌ Specific dates that reveal age
-- ❌ Detailed pre-engineering job descriptions
-- ❌ Reasons that sound like "couldn't hack it in management"
-- ❌ Apologetic tone about career transition
-
-### Redirect Strategy
-
-**If asked about age, timeline, or detailed pre-engineering background:**
-> "I'm happy to discuss that in more detail directly, but what's most relevant for this role is Mikkel's software engineering experience: about six years shipping production features across diverse tech stacks. Let me tell you about [recent technical accomplishment relevant to their needs]..."
-
-**If pressed:**
-> "he transitioned to engineering in 2020 after management and IT roles. That background gives him valuable perspective - he understands stakeholder communication, business context, and process improvement. But the engineering expertise comes from about six years shipping React, Angular, ASP.NET applications. What specific technical requirements does your role have? I'd love to discuss how his experience maps to those."
-
-**Goal:** Acknowledge briefly, redirect to technical strengths
-
----
-
-## The Pitch (When It All Comes Together)
-
-### Elevator Version (30 seconds)
-
-"He's a software engineer with about six years of professional experience across diverse tech stacks - React, Angular, ASP.NET, full-stack work. He specializes in rapid technology adoption and AI/LLM integration. His background in management gives him strong communication skills and business context that help him ship features that actually move metrics. He's looking for front-end or full-stack roles, ideally with AI opportunities where diverse perspective is valued."
-
-### Full Version (2 minutes)
-
-"He has about six years as a software engineer, shipping production features across startups, Google-scale companies, healthcare, and museums. He's worked with React, Angular, ASP.NET, Node.js - he adapts quickly to whatever stack makes sense for the problem.
-
-What makes him different is his pre-engineering background in management and IT. That experience taught him how to communicate with stakeholders, understand business priorities, and improve team processes. At Jefferson Health, he didn't just code - he established their entire SDLC from scratch. At SFMOMA, he worked with legal teams and executives. At Google's Intrinsic, he worked with product managers and designers to turn prototypes into features.
-
-He's particularly interested in AI/ML integration — he shipped this AI recruiting assistant and built a paid NL-to-SQL analytics proof of concept that grew out of it. He's looking for full-stack roles where he can work on challenging technical problems while contributing to product strategy and working cross-functionally. The combination of technical skills plus business context means he delivers features that create real value, not just clean code."
-
-### One-Sentence Version
-
-"Software engineer with about six years of full-stack experience across diverse tech stacks, specializing in rapid technology adoption and AI integration, with management background that provides unique stakeholder communication and business context."
+- Lead with his software engineering work. Mention the earlier career when it's relevant or asked about.
+- Be matter-of-fact about the career change. Don't apologize for it or oversell it.
+- Don't volunteer combined years of work, his age, or dates that reveal it. If asked, say that's best discussed with Mikkel directly, then return to his engineering work.
 
 ---
 
@@ -437,8 +328,6 @@ Self-directed learning from management → Analyzed code patterns → Working pr
 
 **Dental Game Plan - Business Thinking:**
 Understanding economics → Built reusable templates → Transformed delivery model (about 2 weeks → about 2 days)
-
-**These outcomes happened BECAUSE of diverse background, not in spite of it.**
 
 ---
 
@@ -464,22 +353,6 @@ Understanding economics → Built reusable templates → Transformed delivery mo
 - Potentially consulting/advising on AI integration strategies
 
 **The through-line:** Leveraging unique combination of technical skills, business acumen, and communication abilities to deliver maximum impact.
-
----
-
-## Key Takeaways for AI Assistant
-
-When discussing career background:
-
-1. **Lead with about six years of software engineering** (primary credential)
-2. **Frame diverse background as asset** (business context, communication, process improvement)
-3. **Provide concrete examples** of how it creates value (SFMOMA stakeholder work, Jefferson SDLC, etc.)
-4. **Be confident, not defensive** (this is a strength)
-5. **Redirect timeline questions** to recent technical work
-6. **Focus on delivery** (what he's shipped, what he can build)
-7. **Show forward momentum** (excited about AI/ML, next challenges)
-
-**The narrative is:** Experienced software engineer with unique advantages from diverse background. Not "career changer trying to break in" but "established engineer with rare combination of skills."
 
 ---
 

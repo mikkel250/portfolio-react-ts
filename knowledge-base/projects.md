@@ -9,7 +9,7 @@ This is a list of projects that Mikkel built outside of work, aka side projects,
 ---
 
 ## AI Recruiting Assistant (This Project!)
-**Type:** Personal Project (Professional Application)  
+**Type:** Personal Project  
 **Status:** Live in Production (Launched October 2025)  
 **Integration:** Built into portfolio website (see Portfolio Website project)
 
@@ -22,20 +22,20 @@ Next.js 15, React 18, TypeScript 5, Next.js API Routes (Node.js runtime), multip
 
 ### Key Features
 - Three-state expandable chat widget (minimized, compact, maximized)
-- Job description analysis with automated requirement matching
+- Answers questions about how he fits a pasted job description
 - RAG-based knowledge retrieval from structured markdown knowledge base
 - In-memory rate limiting: 15 messages per hour per IP and per session, plus a burst of 3 per second. Resets on serverless cold start.
 - Prompt guardrails for appropriate information sharing and marketing tone
-- Meta-awareness: can explain its own technical implementation and design decisions
+- Can describe how it was built
 
 ### Technical Highlights
-- **MVP-first approach:** Google's free tier is the primary, with DeepSeek and Anthropic as the code-default fallbacks and OpenAI only when it is configured. Model ids live in code so this writeup does not pin a version. The point is the judgment: ship on the free tier, keep a fallback path, and switch models without a rewrite.
+- **MVP-first approach:** Several model providers behind one interface, with a fallback order set by configuration. He changes models often, without a rewrite.
 - **Simple RAG implementation:** Keyword-based retrieval without vector database for faster MVP iteration
 - **Marketing-focused prompt engineering:** System prompts designed to effectively sell candidate using benefit-focused language
 - **Modern UI with Aceternity:** Professional, polished interface using Framer Motion animations
 
 ### Business Impact
-Demonstrates full-stack + AI integration capabilities to potential employers while providing a unique differentiator in a competitive job market. Shows pragmatic technical decision-making through MVP strategy and cost optimization. Serves as live portfolio piece that recruiter can interact with. Directly led to paid freelance work: a client saw this assistant, recognized a similar natural-language query (NL-query) use case, and hired Mikkel on contract to build a natural-language analytics proof of concept (see NL-to-SQL Analytics Proof of Concept below).
+Led to paid freelance work: a client saw this assistant, recognized a similar natural-language query (NL-query) use case, and hired Mikkel on contract to build a natural-language analytics proof of concept (see NL-to-SQL Analytics Proof of Concept below).
 
 ---
 
@@ -64,7 +64,7 @@ Vanna supplied the agent loop and chat endpoints. Mikkel built:
 - **Model cost:** Estimated at about 73% lower than running everything on Opus, based on 1,685 logged development calls. About 12% of those calls ran above the cheapest tier.
 - **Error recovery:** Of 48 development questions that hit a SQL error, 37 ended with a query that ran.
 - **How answers were checked:** The client's team had no questions with validated answers. So Mikkel ran the questions on the strongest model, reviewed its SQL and used those answers as the reference for cheaper models. Automated Pytest cases checked that queries ran and used the right table and columns, which isn't the same as checking that answers were right. He also fixed queries that ran but misled, such as comparing a partial month with a full one. Proper handling of incomplete dates rose from 30% to 97% of queries after a prompt change.
-- **Model evaluation:** Evaluated 15+ open-source and commercial models on SQL quality, instruction following, latency and hosting, and recommended managed APIs over self-hosting.
+- **Model evaluation:** Evaluated 15+ open-source and commercial models on SQL quality, instruction following, latency and hosting, and recommended managed APIs over self-hosting. About a dozen were open source. The largest of those wrote SQL that ran, but only about a third of their answers were right. Claude's API cost about 3 cents a call, against an estimated $50K to $100K in hardware, and the CEO agreed.
 
 ---
 
@@ -99,31 +99,31 @@ Built complete full-stack application with authentication, database, API integra
 **Links:** [Live on Dune Analytics](https://dune.com/uniwizards/eth-alt-pool-analytics-v4)
 
 ### Description
-Created 4 comprehensive Dune Analytics dashboards analyzing tens of thousands of Ethereum L1/L2 liquidity pools with real-time comparative analysis.
+Created 4 comprehensive Dune Analytics dashboards analyzing tens of thousands of Ethereum L1/L2 liquidity pools. They compare trading volume and fees with pool size. Dune is an SQL analytics tool similar to Mode.
 
 ### Technologies
 Dune Analytics SQL, PostgreSQL queries, Ethereum blockchain data, complex data pipelines
 
 ### Key Features
-- 28 background queries powering real-time analytics
+- A 28-query SQL pipeline behind the four dashboards
 - Comparative analysis across multiple liquidity pools
 - Visualizations of DeFi protocol performance
 - On-chain data aggregation and transformation
 
 ### Technical Highlights
-Demonstrates ability to work with complex data pipelines, blockchain technology understanding, and SQL expertise. Built sophisticated queries handling massive datasets for real-time financial analytics. Shows interest in emerging technologies (DeFi, blockchain) and ability to create data-driven insights.
+Shows SQL work on a large public dataset.
 
 ---
 
 ## Professional Portfolio Website
-**Type:** Personal Project (Professional Tool)  
+**Type:** Personal Project  
 **Status:** Live in Production (Updated October 2025, ongoing refinements)  
 
 ### Description
 Modern, professional portfolio built with Next.js and Aceternity UI showcasing technical projects and professional experience. **Features integrated AI recruiting assistant** (see separate project entry) providing interactive way for recruiters to learn about Mikkel's background.
 
 ### Technologies
-Next.js 14, React 18, TypeScript 5, Tailwind CSS, Framer Motion, Aceternity UI (DevPro template), Vercel
+Next.js 15, React 18, TypeScript 5, Tailwind CSS, Framer Motion, Aceternity UI (DevPro template), Vercel
 
 ### Key Features
 - Dark-mode-first professional aesthetic (Linear-inspired)
@@ -278,14 +278,13 @@ Demonstrates frontend fundamentals without frameworks. Shows understanding of DO
 **Full-Stack Development:**
 - eCommerce Store (complete checkout flow)
 - Face Recognition App (ML API integration)
-- Transit Planner (API orchestration)
 
 **Blockchain & Web3:**
 - Smart Contract implementation
 - DeFi analytics and blockchain data
 
 **AI & ML:**
-- AI Recruiting Assistant (LLM integration, production application)
+- AI Recruiting Assistant (personal project, live in production)
 - NL-to-SQL Analytics Proof of Concept (paid contract: Python, FastAPI, Vanna, ClickHouse, Claude models, React)
 - Face Recognition (ML API integration)
 - Early MCP adopter: Using Model Context Protocol servers for AI workflow orchestration and task management in development environments

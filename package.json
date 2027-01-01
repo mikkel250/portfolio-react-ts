@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "eval:langfuse": "npx tsx tests/langfuse-evaluation.ts",
+    "eval:traps": "node tests/trap-questions.mjs",
     "migrate:prompts": "npx tsx scripts/migrate-prompts.ts",
     "migrate:prompts:check": "npx tsx scripts/migrate-prompts.ts --check",
     "migrate:prompts:sync": "npx tsx scripts/migrate-prompts.ts --sync"
