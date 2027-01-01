@@ -100,7 +100,7 @@ He thinks about what a feature is for, not only how to build it.
 
 At a small manufacturing company (~15 employees) serving hundreds of customers worldwide, he wore multiple hats simultaneously:
 
-- **Customer Support & Help Desk:** Sole responsibility for technical support for hundreds of external customers across US and internationally (largest client in Japan). Handled hardware and proprietary software troubleshooting, setup assistance, and technical calibrations for data logging equipment (temperature and humidity sensors). Implemented a ticketing system and rewrote the documentation and support process, cutting support tickets 30% and repeat issues 75%.
+- **Customer Support & Help Desk:** Sole responsibility for technical support for hundreds of external customers across US and internationally (largest client in Japan). Handled hardware and proprietary software troubleshooting, setup assistance, and technical calibrations for data logging equipment (temperature and humidity sensors). Implemented a ticketing system (about 50% faster response) and rewrote the documentation and support process, cutting support tickets 30% and repeat issues 75%.
 
 - **IT infrastructure:** Managed onsite IT including hardware maintenance (computers, printers), Windows Active Directory administration, and coordination with MSP for server/backup management. Transitioned company to hybrid infrastructure model balancing cost and reliability.
 

@@ -240,7 +240,7 @@ Enabled company to rapidly test multiple business models through fast 2-3 week d
 
 ### Pre-Engineering Experience (Brief)
 
-Before transitioning to software engineering, Mikkel spent about five years at Marathon Products (2015-2020), a small manufacturer of data-logging hardware and software. He handled all technical customer support, from setup and calibration to getting data out of the devices, and was promoted to manager. He rewrote the documentation and support process, cutting support tickets 30% and repeat issues 75%. He also set up help desk and bug tracking systems and administered ISO 9001 compliance programs.
+Before transitioning to software engineering, Mikkel spent about five years at Marathon Products (2015-2020), a small manufacturer of data-logging hardware and software. He handled all technical customer support, from setup and calibration to getting data out of the devices, and was promoted to manager. He rewrote the documentation and support process, cutting support tickets 30% and repeat issues 75%. He set up a help desk system (about 50% faster response, zero lost tickets after launch) and a bug tracking system (bugs fixed 25% faster). He managed the production team, improving efficiency 15% and cutting processing errors 10%, and administered the ISO 9001 compliance program. Together the process improvements saved the company 100+ hours a year. He measured these figures.
 
 What carries over: working with non-technical people, writing clear documentation and improving processes.
 
