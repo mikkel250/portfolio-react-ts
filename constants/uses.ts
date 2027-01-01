@@ -105,7 +105,7 @@ export const uses = [
       "Led accessibility compliance initiative at SFMOMA with zero critical defects. Expertise in semantic HTML, ARIA attributes, screen reader testing, and keyboard navigation. Building inclusive experiences from the start.",
   },
   {
-    name: "SQL: PostgreSQL, SQL Server, ClickHouse & Dune",
+    name: "SQL: PostgreSQL, ClickHouse & Dune",
     description:
       "Database experience across multiple professional roles. ClickHouse for a contract analytics proof of concept, and Dune for four paid DeFi dashboards. D3.js for data visualization.",
   },

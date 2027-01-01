@@ -79,7 +79,6 @@ The lists below name tools he has used at any level, including personal projects
 ### Databases
 - **ClickHouse:** complex queries, optimization, text-to-SQL, SQL benchmarking
 - **PostgreSQL:** Relational database design, complex queries, optimization
-- **SQL Server:** On his skills list. No project details here.
 - **Firebase:** Database and authentication **(Personal Project)**
 - **Dune Analytics:** Advanced SQL for blockchain data analysis
 

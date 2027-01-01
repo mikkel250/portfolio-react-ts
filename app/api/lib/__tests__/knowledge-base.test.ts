@@ -90,7 +90,7 @@ describe('getRelevantContext', () => {
     expect(context).toContain(MARKERS.projects);
     expect(context).not.toContain(MARKERS.career);
     expect(context).not.toContain(MARKERS.skills);
-    expect(context).not.toContain(MARKERS.experience);
+    expect(context).toContain(MARKERS.experience);
   });
 
   it.each([
@@ -158,15 +158,22 @@ describe('getRelevantContext', () => {
     expect(context).not.toContain(MARKERS.meta);
   });
 
-  it('loads skills.md alone for a stack proficiency question', () => {
+  it('adds only work history to skills.md for a stack proficiency question', () => {
     const context = getRelevantContext(
       'Which TypeScript frameworks is he proficient with?',
     );
 
     expect(context).toContain(MARKERS.skills);
-    expect(context).not.toContain(MARKERS.experience);
+    expect(context).toContain(MARKERS.experience);
     expect(context).not.toContain(MARKERS.career);
     expect(context).not.toContain(MARKERS.projects);
+  });
+
+  it('always loads work history, even when a question only matches another file', () => {
+    const context = getRelevantContext('How much traffic did the Jefferson Health sites get?');
+
+    expect(context).toContain(MARKERS.projects);
+    expect(context).toContain(MARKERS.experience);
   });
 
   it('treats "What you will do / What you will need" postings as job descriptions', () => {
